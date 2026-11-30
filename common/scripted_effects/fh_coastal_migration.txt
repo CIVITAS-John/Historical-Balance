@@ -14,6 +14,24 @@ fh_coastal_migration_try = {
 		cu:han = { save_scope_as = fh_coastal_culture }
 	}
 
+	# Give Hakka communities a share of the existing departure rolls.
+	if = {
+		limit = {
+			OR = {
+				state_region = s:STATE_FUJIAN
+				state_region = s:STATE_GUANGDONG
+			}
+			cu:hakka = {
+				scope:fh_coastal_origin = { "population_by_culture(prev)" >= 100000 }
+			}
+			owner = { NOT = { is_mass_migration_origin_of_culture = cu:hakka } }
+		}
+		random = {
+			chance = 25
+			cu:hakka = { save_scope_as = fh_coastal_culture }
+		}
+	}
+
 	if = {
 		limit = {
 			"population_by_culture(scope:fh_coastal_culture)" >= 100000
@@ -37,13 +55,18 @@ fh_coastal_migration_try = {
 					order_by = total_size
 					position = 0
 					check_range_bounds = no
-					move_partial_pop = {
-						state = scope:fh_coastal_destination
-						population = {
+					save_scope_value_as = {
+						name = fh_coastal_passenger_count
+						value = {
 							value = total_size
 							multiply = 0.05
 							max = 10000
+							floor = yes
 						}
+					}
+					move_partial_pop = {
+						state = scope:fh_coastal_destination
+						population = scope:fh_coastal_passenger_count
 					}
 					scope:fh_coastal_origin = {
 						fh_coastal_migration_finish = { EVENT = fh_coastal_migration.2 }
@@ -72,19 +95,34 @@ fh_coastal_migration_try = {
 }
 
 fh_coastal_migration_find_destination = {
-	# A familiar route gets the first chance, if the island can take arrivals.
-	random = {
-		chance = {
-			value = 30
+	# Hakka departures try their West Borneo homeland first.
+	if = {
+		limit = { scope:fh_coastal_culture = cu:hakka }
+		s:STATE_WEST_BORNEO = {
 			if = {
-				limit = { state_region = s:STATE_FUJIAN }
-				add = 25
+				limit = { is_homeland = cu:hakka }
+				random_scope_state = {
+					limit = { fh_coastal_migration_eligible_destination = yes }
+					save_scope_as = fh_coastal_destination
+				}
 			}
 		}
-		s:STATE_FORMOSA.region_state:TWG ?= {
-			if = {
-				limit = { fh_coastal_migration_eligible_destination = yes }
-				save_scope_as = fh_coastal_destination
+	}
+	if = {
+		limit = { NOT = { exists = scope:fh_coastal_destination } }
+		random = {
+			chance = {
+				value = 30
+				if = {
+					limit = { state_region = s:STATE_FUJIAN }
+					add = 25
+				}
+			}
+			s:STATE_FORMOSA.region_state:TWG ?= {
+				if = {
+					limit = { fh_coastal_migration_eligible_destination = yes }
+					save_scope_as = fh_coastal_destination
+				}
 			}
 		}
 	}
