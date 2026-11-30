@@ -373,6 +373,7 @@ fh_constitution_prepare_zheng_cadet = {
 			set_variable = fh_constitution_zheng_cadet_prepared
 			heir ?= { disinherit_character = yes }
 			set_heir = scope:fh_constitution_zheng_successor
+			fh_show_journal_action_report = { EVENT = 4 }
 		}
 	}
 }

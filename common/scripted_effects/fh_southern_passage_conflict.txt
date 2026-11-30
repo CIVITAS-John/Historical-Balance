@@ -157,7 +157,7 @@ fh_southern_passage_monthly = {
 					has_variable = fh_southern_passage_held
 					has_variable = fh_southern_passage_concessions_due
 				}
-				je:fh_je_southern_passage ?= { "scripted_bar_progress(fh_southern_passage_pressure)" >= 100 }
+				je:fh_je_southern_passage ?= { "scripted_bar_progress(fh_southern_passage_pressure)" >= 200 }
 			}
 			fh_southern_passage_mark_due = yes
 			fh_southern_passage_queue_reconcile = yes
@@ -221,7 +221,7 @@ fh_southern_passage_reconcile = {
 					limit = {
 						OR = {
 							has_variable = fh_southern_passage_concessions_due
-							je:fh_je_southern_passage ?= { "scripted_bar_progress(fh_southern_passage_pressure)" >= 100 }
+							je:fh_je_southern_passage ?= { "scripted_bar_progress(fh_southern_passage_pressure)" >= 200 }
 						}
 					}
 					fh_southern_passage_mark_due = yes

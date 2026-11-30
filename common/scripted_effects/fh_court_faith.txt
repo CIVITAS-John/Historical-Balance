@@ -293,6 +293,7 @@ fh_court_faith_nominate = {
 	}
 	else = { add_modifier = { name = fh_court_faith_academy_consultation months = 6 } }
 	je:fh_je_court_faith ?= { add_progress = { name = fh_court_faith_balance value = $DELTA$ } }
+	fh_show_journal_action_report = { EVENT = $REPORT$ }
 	fh_court_faith_check_endpoint = yes
 }
 

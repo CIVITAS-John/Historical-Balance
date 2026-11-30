@@ -63,6 +63,7 @@ fh_constitution_endorse = {
 		}
 		ig:$OPPONENT$ ?= { add_modifier = { name = fh_constitution_endorsement_disapproval months = 6 } }
 		fh_constitution_refresh_mandates = yes
+		fh_show_journal_action_report = { EVENT = $REPORT$ }
 	}
 }
 

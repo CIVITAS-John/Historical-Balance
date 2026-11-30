@@ -11,6 +11,7 @@
 		ig:ig_industrialists ?= {
 			add_modifier = { name = fh_southern_passage_tariff_support months = 12 }
 		}
+		fh_show_journal_action_report = { EVENT = 9 }
 		fh_southern_passage_apply_action_pressure = { DELTA = -12 }
 	}
 }
@@ -42,6 +43,7 @@ fh_southern_passage_do_military_challenge = {
 				add_modifier = { name = fh_southern_passage_military_protest months = 12 }
 			}
 		}
+		fh_show_journal_action_report = { EVENT = 10 }
 		fh_southern_passage_check_endpoint = yes
 	}
 }

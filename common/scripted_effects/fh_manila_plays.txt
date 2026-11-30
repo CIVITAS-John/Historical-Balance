@@ -45,6 +45,7 @@ fh_manila_provision_expedition_effect = {
 			set_variable = { name = fh_manila_expedition_play value = scope:fh_manila_conflict }
 			set_variable = { name = fh_manila_expedition_timer months = 6 }
 			add_modifier = { name = fh_manila_expedition_stores months = 6 }
+			fh_show_journal_action_report = { EVENT = 12 }
 		}
 	}
 }

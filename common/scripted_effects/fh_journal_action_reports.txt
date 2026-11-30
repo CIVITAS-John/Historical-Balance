@@ -1,0 +1,8 @@
+fh_show_journal_action_report = {
+	hidden_effect = {
+		if = {
+			limit = { is_player = yes }
+			trigger_event = { id = fh_journal_action_report.$EVENT$ popup = yes }
+		}
+	}
+}

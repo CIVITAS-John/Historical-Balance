@@ -110,6 +110,10 @@ fh_taiping_send_arms = {
 		else = {
 			fh_taiping_fund_arms = { COST = fh_taiping_procurement_cost DAYS = 182 }
 		}
+		if = {
+			limit = { has_variable = fh_taiping_arms_cooldown }
+			fh_show_journal_action_report = { EVENT = 24 }
+		}
 	}
 }
 
@@ -146,6 +150,7 @@ fh_taiping_choose_squadron = {
 		limit = { exists = scope:fh_taiping_chosen_fleet }
 		set_variable = { name = fh_taiping_reserved_squadron value = scope:fh_taiping_chosen_fleet }
 		set_variable = fh_taiping_fleet_pending
+		fh_show_journal_action_report = { EVENT = 25 }
 		trigger_event = { id = fh_taiping_aid.4 days = 7 }
 	}
 }
@@ -298,6 +303,7 @@ fh_taiping_donate_combat_ship = {
 				set_variable = fh_taiping_fleet_delivered
 				set_variable = fh_taiping_aid_delivered
 				fh_taiping_activate_trade = yes
+				fh_show_journal_action_report = { EVENT = 26 }
 			}
 		}
 	}
@@ -307,6 +313,7 @@ fh_taiping_back_original_play = {
 	if = {
 		limit = { fh_taiping_can_join_signed_pact = yes }
 		var:fh_mainland_taiping_play = { add_initiator_backers = { prev } }
+		fh_show_journal_action_report = { EVENT = 27 }
 	}
 }
 
@@ -432,6 +439,7 @@ fh_taiping_offer_shanghai = {
 		}
 		set_variable = fh_taiping_shanghai_offered
 		set_variable = { name = fh_taiping_shanghai_pending value = yes days = 30 }
+		fh_show_journal_action_report = { EVENT = 28 }
 		save_scope_as = fh_shanghai_sender
 		var:fh_mainland_taiping = { trigger_event = { id = fh_taiping_aid.5 popup = yes } }
 	}

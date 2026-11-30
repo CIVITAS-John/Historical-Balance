@@ -15,6 +15,10 @@
 	status_desc = {
 		first_valid = {
 			triggered_desc = {
+				trigger = { has_variable = fh_southern_passage_result }
+				desc = fh_southern_passage_settled_status
+			}
+			triggered_desc = {
 				trigger = { fh_southern_passage_pending_rival_transfer = yes }
 				desc = fh_southern_passage_occupation_status
 			}
@@ -23,7 +27,12 @@
 				desc = fh_southern_passage_hold_status
 			}
 			triggered_desc = {
-				trigger = { has_variable = fh_southern_passage_concessions_due }
+				trigger = {
+					OR = {
+						has_variable = fh_southern_passage_concessions_due
+						NOT = { has_variable = fh_southern_passage_deadline }
+					}
+				}
 				desc = fh_southern_passage_due_status
 			}
 			triggered_desc = {

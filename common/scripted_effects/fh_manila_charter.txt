@@ -12,6 +12,7 @@
 			set_variable = { name = fh_manila_charter_kind value = 1 }
 		}
 		else = { set_variable = { name = fh_manila_charter_kind value = 2 } }
+		fh_show_journal_action_report = { EVENT = 11 }
 		save_scope_as = fh_manila_charter_proposer
 		trigger_event = { id = fh_manila_charter.2 days = 30 }
 		c:PHI = { trigger_event = { id = fh_manila_charter.1 popup = yes } }

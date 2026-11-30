@@ -4,7 +4,7 @@
 	second_desc = fh_southern_passage_concession_limit
 	start_value = 10
 	min_value = 0
-	max_value = 100
+	max_value = 200
 	default_bad = yes
 	is_inverted = yes
 

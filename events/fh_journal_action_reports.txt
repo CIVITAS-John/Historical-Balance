@@ -1,0 +1,281 @@
+﻿namespace = fh_journal_action_report
+
+fh_journal_action_report.1 = {
+	type = country_event
+	placement = root
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	title = fh_journal_action_report.1.t
+	desc = fh_journal_action_report.1.d
+	event_image = { texture = "gfx/event_pictures/fictional_history/constitutional_charter.dds" }
+	option = { name = fh_journal_action_report.acknowledge default_option = yes }
+}
+
+fh_journal_action_report.2 = {
+	type = country_event
+	placement = root
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	title = fh_journal_action_report.2.t
+	desc = fh_journal_action_report.2.d
+	event_image = { texture = "gfx/event_pictures/fictional_history/zheng_chronicle.dds" }
+	option = { name = fh_journal_action_report.acknowledge default_option = yes }
+}
+
+fh_journal_action_report.3 = {
+	type = country_event
+	placement = root
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	title = fh_journal_action_report.3.t
+	desc = fh_journal_action_report.3.d
+	event_image = { texture = "gfx/event_pictures/fictional_history/court_petitions.dds" }
+	option = { name = fh_journal_action_report.acknowledge default_option = yes }
+}
+
+fh_journal_action_report.4 = {
+	type = country_event
+	placement = root
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	title = fh_journal_action_report.4.t
+	desc = fh_journal_action_report.4.d
+	event_image = { texture = "gfx/event_pictures/fictional_history/zheng_chronicle.dds" }
+	option = { name = fh_journal_action_report.acknowledge default_option = yes }
+}
+
+fh_journal_action_report.5 = {
+	type = country_event
+	placement = root
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	title = fh_journal_action_report.5.t
+	desc = fh_journal_action_report.5.d
+	event_image = { texture = "gfx/event_pictures/fictional_history/mission_readers.dds" }
+	option = { name = fh_journal_action_report.acknowledge default_option = yes }
+}
+
+fh_journal_action_report.6 = {
+	type = country_event
+	placement = root
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	title = fh_journal_action_report.6.t
+	desc = fh_journal_action_report.6.d
+	event_image = { texture = "gfx/event_pictures/fictional_history/printing_house.dds" }
+	option = { name = fh_journal_action_report.acknowledge default_option = yes }
+}
+
+fh_journal_action_report.7 = {
+	type = country_event
+	placement = root
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	title = fh_journal_action_report.7.t
+	desc = fh_journal_action_report.7.d
+	event_image = { texture = "gfx/event_pictures/fictional_history/court_petitions.dds" }
+	option = { name = fh_journal_action_report.acknowledge default_option = yes }
+}
+
+fh_journal_action_report.8 = {
+	type = country_event
+	placement = root
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	title = fh_journal_action_report.8.t
+	desc = fh_journal_action_report.8.d
+	event_image = { texture = "gfx/event_pictures/fictional_history/academy_courtyard.dds" }
+	option = { name = fh_journal_action_report.acknowledge default_option = yes }
+}
+
+fh_journal_action_report.9 = {
+	type = country_event
+	placement = root
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+	title = fh_journal_action_report.9.t
+	desc = fh_journal_action_report.9.d
+	event_image = { texture = "gfx/event_pictures/fictional_history/anping_harbor.dds" }
+	option = { name = fh_journal_action_report.acknowledge default_option = yes }
+}
+
+fh_journal_action_report.10 = {
+	type = country_event
+	placement = root
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	title = fh_journal_action_report.10.t
+	desc = fh_journal_action_report.10.d
+	event_image = { texture = "gfx/event_pictures/fictional_history/southern_passage.dds" }
+	option = { name = fh_journal_action_report.acknowledge default_option = yes }
+}
+
+fh_journal_action_report.11 = {
+	type = country_event
+	placement = root
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+	title = fh_journal_action_report.11.t
+	desc = fh_journal_action_report.11.d
+	event_image = { texture = "gfx/event_pictures/fictional_history/manila_waterfront.dds" }
+	option = { name = fh_journal_action_report.acknowledge default_option = yes }
+}
+
+fh_journal_action_report.12 = {
+	type = country_event
+	placement = root
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	title = fh_journal_action_report.12.t
+	desc = fh_journal_action_report.12.d
+	event_image = { texture = "gfx/event_pictures/fictional_history/strait_flotilla.dds" }
+	option = { name = fh_journal_action_report.acknowledge default_option = yes }
+}
+
+fh_journal_action_report.13 = {
+	type = country_event
+	placement = root
+	icon = "gfx/interface/icons/event_icons/event_revolutionary_flag.dds"
+	title = fh_journal_action_report.13.t
+	desc = fh_journal_action_report.13.d
+	event_image = { texture = "gfx/event_pictures/fictional_history/taiping_envoys.dds" }
+	option = { name = fh_journal_action_report.acknowledge default_option = yes }
+}
+
+fh_journal_action_report.14 = {
+	type = country_event
+	placement = root
+	icon = "gfx/interface/icons/event_icons/event_revolutionary_flag.dds"
+	title = fh_journal_action_report.14.t
+	desc = fh_journal_action_report.14.d
+	event_image = { texture = "gfx/event_pictures/fictional_history/taiping_envoys.dds" }
+	option = { name = fh_journal_action_report.acknowledge default_option = yes }
+}
+
+fh_journal_action_report.15 = {
+	type = country_event
+	placement = root
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	title = fh_journal_action_report.15.t
+	desc = fh_journal_action_report.15.d
+	event_image = { texture = "gfx/event_pictures/fictional_history/strait_flotilla.dds" }
+	option = { name = fh_journal_action_report.acknowledge default_option = yes }
+}
+
+fh_journal_action_report.16 = {
+	type = country_event
+	placement = root
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	title = fh_journal_action_report.16.t
+	desc = fh_journal_action_report.16.d
+	event_image = { texture = "gfx/event_pictures/fictional_history/strait_flotilla.dds" }
+	option = { name = fh_journal_action_report.acknowledge default_option = yes }
+}
+
+fh_journal_action_report.17 = {
+	type = country_event
+	placement = root
+	icon = "gfx/interface/icons/event_icons/event_revolutionary_flag.dds"
+	title = fh_journal_action_report.17.t
+	desc = fh_journal_action_report.17.d
+	event_image = { texture = "gfx/event_pictures/fictional_history/taiping_envoys.dds" }
+	option = { name = fh_journal_action_report.acknowledge default_option = yes }
+}
+
+fh_journal_action_report.18 = {
+	type = country_event
+	placement = root
+	icon = "gfx/interface/icons/event_icons/event_revolutionary_flag.dds"
+	title = fh_journal_action_report.18.t
+	desc = fh_journal_action_report.18.d
+	event_image = { texture = "gfx/event_pictures/fictional_history/taiping_envoys.dds" }
+	option = { name = fh_journal_action_report.acknowledge default_option = yes }
+}
+
+fh_journal_action_report.19 = {
+	type = country_event
+	placement = root
+	icon = "gfx/interface/icons/event_icons/event_revolutionary_flag.dds"
+	title = fh_journal_action_report.19.t
+	desc = fh_journal_action_report.19.d
+	event_image = { texture = "gfx/event_pictures/fictional_history/taiping_envoys.dds" }
+	option = { name = fh_journal_action_report.acknowledge default_option = yes }
+}
+
+fh_journal_action_report.20 = {
+	type = country_event
+	placement = root
+	icon = "gfx/interface/icons/event_icons/event_revolutionary_flag.dds"
+	title = fh_journal_action_report.20.t
+	desc = fh_journal_action_report.20.d
+	event_image = { texture = "gfx/event_pictures/fictional_history/taiping_envoys.dds" }
+	option = { name = fh_journal_action_report.acknowledge default_option = yes }
+}
+
+fh_journal_action_report.21 = {
+	type = country_event
+	placement = root
+	icon = "gfx/interface/icons/event_icons/event_revolutionary_flag.dds"
+	title = fh_journal_action_report.21.t
+	desc = fh_journal_action_report.21.d
+	event_image = { texture = "gfx/event_pictures/fictional_history/taiping_envoys.dds" }
+	option = { name = fh_journal_action_report.acknowledge default_option = yes }
+}
+
+fh_journal_action_report.22 = {
+	type = country_event
+	placement = root
+	icon = "gfx/interface/icons/event_icons/event_revolutionary_flag.dds"
+	title = fh_journal_action_report.22.t
+	desc = fh_journal_action_report.22.d
+	event_image = { texture = "gfx/event_pictures/fictional_history/taiping_envoys.dds" }
+	option = { name = fh_journal_action_report.acknowledge default_option = yes }
+}
+
+fh_journal_action_report.23 = {
+	type = country_event
+	placement = root
+	icon = "gfx/interface/icons/event_icons/event_revolutionary_flag.dds"
+	title = fh_journal_action_report.23.t
+	desc = fh_journal_action_report.23.d
+	event_image = { texture = "gfx/event_pictures/fictional_history/taiping_envoys.dds" }
+	option = { name = fh_journal_action_report.acknowledge default_option = yes }
+}
+
+fh_journal_action_report.24 = {
+	type = country_event
+	placement = root
+	icon = "gfx/interface/icons/event_icons/event_revolutionary_flag.dds"
+	title = fh_journal_action_report.24.t
+	desc = fh_journal_action_report.24.d
+	event_image = { texture = "gfx/event_pictures/fictional_history/shanghai_roads.dds" }
+	option = { name = fh_journal_action_report.acknowledge default_option = yes }
+}
+
+fh_journal_action_report.25 = {
+	type = country_event
+	placement = root
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	title = fh_journal_action_report.25.t
+	desc = fh_journal_action_report.25.d
+	event_image = { texture = "gfx/event_pictures/fictional_history/strait_flotilla.dds" }
+	option = { name = fh_journal_action_report.acknowledge default_option = yes }
+}
+
+fh_journal_action_report.26 = {
+	type = country_event
+	placement = root
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	title = fh_journal_action_report.26.t
+	desc = fh_journal_action_report.26.d
+	event_image = { texture = "gfx/event_pictures/fictional_history/strait_flotilla.dds" }
+	option = { name = fh_journal_action_report.acknowledge default_option = yes }
+}
+
+fh_journal_action_report.27 = {
+	type = country_event
+	placement = root
+	icon = "gfx/interface/icons/event_icons/event_revolutionary_flag.dds"
+	title = fh_journal_action_report.27.t
+	desc = fh_journal_action_report.27.d
+	event_image = { texture = "gfx/event_pictures/fictional_history/taiping_envoys.dds" }
+	option = { name = fh_journal_action_report.acknowledge default_option = yes }
+}
+
+fh_journal_action_report.28 = {
+	type = country_event
+	placement = root
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+	title = fh_journal_action_report.28.t
+	desc = fh_journal_action_report.28.d
+	event_image = { texture = "gfx/event_pictures/fictional_history/shanghai_roads.dds" }
+	option = { name = fh_journal_action_report.acknowledge default_option = yes }
+}

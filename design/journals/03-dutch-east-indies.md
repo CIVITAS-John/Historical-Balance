@@ -13,7 +13,7 @@ The entry runs alongside the mainland claim and the court faith debate. A victor
 
 ## Dutch pressure
 
-Start at **10/100**. Warn once at **50** and **75**. Sum the monthly factors before clamping the bar to 0–100. Reaching zero buys time; it does not settle the dispute.
+Start at **10/200**. Warn once at **50** and **75**. Sum the monthly factors before clamping the bar to 0–200. Reaching zero buys time; it does not settle the dispute.
 
 | Monthly change | Condition |
 | --- | --- |
@@ -28,7 +28,7 @@ Start at **10/100**. Warn once at **50** and **75**. Sum the monthly factors bef
 
 Use nominal trade center levels. Tungning needs a trade center above level zero; a rival with no trade center in Indonesia has level zero for the comparison. For the fleet, use the greater of the DEI’s naval projection and **25%** of the Netherlands’ while the Netherlands is its direct overlord. Use **25%** of Dutch projection if the Netherlands is the rival itself. Save Tungning’s projection at opening.
 
-At **100 pressure** or on the **fifth anniversary**, check for success before concessions. If a scheduled monthly check falls on the anniversary, run it once before resolving expiry. Show the deadline, each monthly factor, the fleet comparison, and the current demonstration streak.
+At **200 pressure** or on the **fifth anniversary**, check for success before concessions. If a scheduled monthly check falls on the anniversary, run it once before resolving expiry. Show the deadline, each monthly factor, the fleet comparison, and the current demonstration streak.
 
 ## Court actions
 

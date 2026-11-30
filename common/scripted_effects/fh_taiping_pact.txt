@@ -26,8 +26,12 @@ fh_taiping_toggle_term = {
 	if = {
 		limit = { has_variable = $TERM$ }
 		remove_variable = $TERM$
+		fh_show_journal_action_report = { EVENT = $DROP$ }
 	}
-	else = { set_variable = $TERM$ }
+	else = {
+		set_variable = $TERM$
+		fh_show_journal_action_report = { EVENT = $ADD$ }
+	}
 }
 
 fh_taiping_send_offer = {
@@ -73,6 +77,7 @@ fh_taiping_send_offer = {
 		set_variable = fh_taiping_offer_pending
 		set_variable = { name = fh_taiping_offer_window days = 90 }
 		remove_variable = fh_taiping_offer_result
+		fh_show_journal_action_report = { EVENT = $REPORT$ }
 		save_scope_as = fh_taiping_sender
 		save_scope_value_as = { name = fh_taiping_offer_ticket value = var:fh_taiping_offers_sent }
 		var:fh_mainland_taiping ?= {
@@ -164,11 +169,11 @@ fh_taiping_ai_offer = {
 				limit = { fh_taiping_expanded_willingness < 8 }
 				set_variable = fh_taiping_recognition_offer
 			}
-			fh_taiping_send_offer = { EXPANDED = yes RECOGNITION_ONLY = no }
+			fh_taiping_send_offer = { EXPANDED = yes RECOGNITION_ONLY = no REPORT = 22 }
 		}
 		else_if = {
 			limit = { fh_taiping_recognition_only_available = yes }
-			fh_taiping_send_offer = { EXPANDED = no RECOGNITION_ONLY = yes }
+			fh_taiping_send_offer = { EXPANDED = no RECOGNITION_ONLY = yes REPORT = 23 }
 		}
 		else_if = {
 			limit = { fh_taiping_ordinary_commitments_credible = yes }
@@ -178,7 +183,7 @@ fh_taiping_ai_offer = {
 			}
 			if = {
 				limit = { fh_taiping_willingness >= 4 }
-				fh_taiping_send_offer = { EXPANDED = no RECOGNITION_ONLY = no }
+				fh_taiping_send_offer = { EXPANDED = no RECOGNITION_ONLY = no REPORT = 21 }
 			}
 		}
 	}
