@@ -7,7 +7,7 @@ fh_tungning.1 = {
 	title = fh_tungning.1.t
 	desc = fh_tungning.1.d
 
-	event_image = { video = "asia_farmers_market" }
+	event_image = { texture = "gfx/event_pictures/fictional_history/qing_archives.dds" }
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 
 	trigger = {
@@ -54,7 +54,7 @@ fh_tungning.2 = {
 	title = fh_tungning.2.t
 	desc = fh_tungning.2.d
 
-	event_image = { video = "asia_farmers_market" }
+	event_image = { texture = "gfx/event_pictures/fictional_history/tungning_audience.dds" }
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 
 	trigger = {
@@ -117,7 +117,7 @@ fh_tungning.4 = {
 
 	title = fh_tungning.4.t
 	desc = fh_tungning.4.d
-	event_image = { video = "asia_farmers_market" }
+	event_image = { texture = "gfx/event_pictures/fictional_history/zheng_chronicle.dds" }
 
 	option = {
 		name = fh_tungning.4.a
@@ -132,7 +132,7 @@ fh_tungning.5 = {
 
 	title = fh_tungning.5.t
 	desc = fh_tungning.5.d
-	event_image = { video = "asia_farmers_market" }
+	event_image = { texture = "gfx/event_pictures/fictional_history/mission_readers.dds" }
 
 	flavor = {
 		triggered_desc = {
@@ -173,7 +173,7 @@ fh_tungning.6 = {
 
 	title = fh_tungning.6.t
 	desc = fh_tungning.6.d
-	event_image = { video = "asia_farmers_market" }
+	event_image = { texture = "gfx/event_pictures/fictional_history/anping_harbor.dds" }
 
 	option = {
 		name = fh_tungning.6.a
@@ -188,7 +188,7 @@ fh_tungning.7 = {
 
 	title = fh_tungning.7.t
 	desc = fh_tungning.7.d
-	event_image = { video = "asia_farmers_market" }
+	event_image = { texture = "gfx/event_pictures/fictional_history/qing_archives.dds" }
 
 	option = {
 		name = fh_tungning.7.a

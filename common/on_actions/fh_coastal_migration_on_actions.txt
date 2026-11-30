@@ -1,4 +1,4 @@
-﻿on_half_yearly_pulse_state = {
+﻿on_monthly_pulse_state = {
 	on_actions = { fh_coastal_migration_pulse }
 }
 
@@ -9,6 +9,12 @@ fh_coastal_migration_pulse = {
 			state_region = s:STATE_GUANGDONG
 			state_region = s:STATE_ZHEJIANG
 		}
+		OR = { # January, April, July, October
+			month = 0
+			month = 3
+			month = 6
+			month = 9
+		}
 		is_largest_state_in_region = yes
 		is_coastal = yes
 		state_population >= 500000
@@ -18,14 +24,14 @@ fh_coastal_migration_pulse = {
 	effect = {
 		random = {
 			chance = {
-				value = 2
+				value = 20
 				if = {
 					limit = { state_unemployment_rate >= 0.05 }
-					multiply = 3
+					multiply = 2
 				}
 				if = {
 					limit = { turmoil >= 0.15 }
-					multiply = 3
+					multiply = 2
 				}
 				if = {
 					limit = { state_region = s:STATE_ZHEJIANG }

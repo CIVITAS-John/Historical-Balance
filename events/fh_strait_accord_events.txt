@@ -6,6 +6,7 @@ fh_strait_accord.1 = {
 	type = country_event
 	placement = root
 	title = fh_strait_accord.1.t
+	event_image = { texture = "gfx/event_pictures/fictional_history/strait_accord.dds" }
 	desc = fh_strait_accord.1.d
 	icon = "gfx/interface/icons/event_icons/event_trade.dds"
 	duration = 4
@@ -57,6 +58,7 @@ fh_strait_accord.3 = {
 	type = country_event
 	placement = root
 	title = fh_strait_accord.3.t
+	event_image = { texture = "gfx/event_pictures/fictional_history/strait_accord.dds" }
 	desc = {
 		first_valid = {
 			triggered_desc = {

@@ -4,6 +4,7 @@ fh_manila_petitions.1 = {
 	type = country_event
 	placement = root
 	title = fh_manila_petitions.1.t
+	event_image = { texture = "gfx/event_pictures/fictional_history/manila_waterfront.dds" }
 	desc = fh_manila_petitions.1.d
 	icon = "gfx/interface/icons/event_icons/event_trade.dds"
 	duration = 1
@@ -73,6 +74,7 @@ fh_manila_petitions.2 = {
 	type = country_event
 	placement = root
 	title = fh_manila_petitions.2.t
+	event_image = { texture = "gfx/event_pictures/fictional_history/manila_waterfront.dds" }
 	desc = fh_manila_petitions.2.d
 	icon = "gfx/interface/icons/event_icons/event_trade.dds"
 	duration = 1
@@ -138,6 +140,7 @@ fh_manila_petitions.3 = {
 	type = country_event
 	placement = root
 	title = fh_manila_petitions.3.t
+	event_image = { texture = "gfx/event_pictures/fictional_history/manila_mission.dds" }
 	desc = fh_manila_petitions.3.d
 	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 	duration = 1

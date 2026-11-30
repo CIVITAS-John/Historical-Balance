@@ -6,6 +6,7 @@ fh_mainland_registration.1 = {
 	type = country_event
 	placement = root
 	title = fh_mainland_registration.1.t
+	event_image = { texture = "gfx/event_pictures/fictional_history/mainland_registers.dds" }
 	desc = fh_mainland_registration.1.d
 	duration = 1
 

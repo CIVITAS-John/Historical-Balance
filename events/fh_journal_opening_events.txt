@@ -5,6 +5,7 @@ fh_journal_opening.1 = {
 	type = country_event
 	placement = root
 	title = fh_journal_opening.1.t
+	event_image = { texture = "gfx/event_pictures/fictional_history/mission_readers.dds" }
 	desc = fh_journal_opening.1.d
 	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 	option = { name = fh_journal_opening.1.a }
@@ -15,6 +16,7 @@ fh_journal_opening.2 = {
 	type = country_event
 	placement = root
 	title = fh_journal_opening.2.t
+	event_image = { texture = "gfx/event_pictures/fictional_history/anping_harbor.dds" }
 	desc = fh_journal_opening.2.d
 	icon = "gfx/interface/icons/event_icons/event_map.dds"
 	option = { name = fh_journal_opening.2.a }
@@ -25,6 +27,7 @@ fh_journal_opening.3 = {
 	type = country_event
 	placement = root
 	title = fh_journal_opening.3.t
+	event_image = { texture = "gfx/event_pictures/fictional_history/southern_passage.dds" }
 	desc = fh_journal_opening.3.d
 	icon = "gfx/interface/icons/event_icons/event_trade.dds"
 	option = { name = fh_journal_opening.3.a }
@@ -35,6 +38,7 @@ fh_journal_opening.4 = {
 	type = country_event
 	placement = root
 	title = fh_journal_opening.4.t
+	event_image = { texture = "gfx/event_pictures/fictional_history/manila_waterfront.dds" }
 	desc = {
 		first_valid = {
 			triggered_desc = {
@@ -53,6 +57,7 @@ fh_journal_opening.5 = {
 	type = country_event
 	placement = root
 	title = fh_journal_opening.5.t
+	event_image = { texture = "gfx/event_pictures/fictional_history/mainland_registers.dds" }
 	desc = fh_journal_opening.5.d
 	icon = "gfx/interface/icons/event_icons/event_map.dds"
 	option = { name = fh_journal_opening.5.a }
@@ -63,6 +68,7 @@ fh_journal_opening.6 = {
 	type = country_event
 	placement = root
 	title = fh_journal_opening.6.t
+	event_image = { texture = "gfx/event_pictures/fictional_history/constitutional_charter.dds" }
 	desc = {
 		first_valid = {
 			triggered_desc = {
@@ -81,6 +87,7 @@ fh_journal_opening.7 = {
 	type = country_event
 	placement = root
 	title = fh_journal_opening.7.t
+	event_image = { texture = "gfx/event_pictures/fictional_history/constitutional_charter.dds" }
 	desc = fh_journal_opening.7.d
 	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 	option = { name = fh_journal_opening.7.a }
@@ -91,6 +98,7 @@ fh_journal_opening.8 = {
 	type = country_event
 	placement = root
 	title = fh_journal_opening.8.t
+	event_image = { texture = "gfx/event_pictures/fictional_history/zheng_chronicle.dds" }
 	desc = fh_journal_opening.8.d
 	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 	option = { name = fh_journal_opening.8.a }
@@ -101,6 +109,7 @@ fh_journal_opening.9 = {
 	type = country_event
 	placement = root
 	title = fh_journal_opening.9.t
+	event_image = { texture = "gfx/event_pictures/fictional_history/printing_house.dds" }
 	desc = fh_journal_opening.9.d
 	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 	option = { name = fh_journal_opening.9.a }

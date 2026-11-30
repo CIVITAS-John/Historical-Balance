@@ -4,6 +4,7 @@ fh_taiping_settlement.1 = {
 	type = country_event
 	placement = root
 	title = fh_taiping_settlement.1.t
+	event_image = { texture = "gfx/event_pictures/fictional_history/taiping_envoys.dds" }
 	desc = fh_taiping_settlement.1.d
 	icon = "gfx/interface/icons/event_icons/event_map.dds"
 	# UI duration is in months; the explicit 90-day deadline closes it.
@@ -62,6 +63,7 @@ fh_taiping_settlement.4 = {
 	type = country_event
 	placement = root
 	title = fh_taiping_settlement.4.t
+	event_image = { texture = "gfx/event_pictures/fictional_history/taiping_envoys.dds" }
 	desc = fh_taiping_settlement.4.d
 	icon = "gfx/interface/icons/event_icons/event_revolutionary_flag.dds"
 	trigger = { has_variable = fh_taiping_rivalry }

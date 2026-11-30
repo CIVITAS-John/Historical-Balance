@@ -4,6 +4,7 @@ fh_constitution.1 = {
 	type = country_event
 	placement = root
 	title = fh_constitution.1.t
+	event_image = { texture = "gfx/event_pictures/fictional_history/constitutional_charter.dds" }
 	desc = fh_constitution.1.d
 	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 	duration = 1
@@ -58,6 +59,7 @@ fh_constitution.2 = {
 	type = country_event
 	placement = root
 	title = fh_constitution.2.t
+	event_image = { texture = "gfx/event_pictures/fictional_history/constitutional_charter.dds" }
 	desc = fh_constitution.2.d
 	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 	duration = 1
@@ -112,6 +114,7 @@ fh_constitution.3 = {
 	type = country_event
 	placement = root
 	title = fh_constitution.3.t
+	event_image = { texture = "gfx/event_pictures/fictional_history/tungning_audience.dds" }
 	desc = fh_constitution.3.d
 	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 	duration = 1
@@ -166,6 +169,7 @@ fh_constitution.4 = {
 	type = country_event
 	placement = root
 	title = fh_constitution.4.t
+	event_image = { texture = "gfx/event_pictures/fictional_history/constitutional_charter.dds" }
 	desc = fh_constitution.4.d
 	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 	duration = 1
@@ -181,6 +185,7 @@ fh_constitution.5 = {
 	type = country_event
 	placement = root
 	title = fh_constitution.5.t
+	event_image = { texture = "gfx/event_pictures/fictional_history/zheng_chronicle.dds" }
 	desc = fh_constitution.5.d
 	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 	duration = 1
@@ -208,6 +213,7 @@ fh_constitution.11 = {
 	type = country_event
 	placement = root
 	title = fh_constitution.11.t
+	event_image = { texture = "gfx/event_pictures/fictional_history/constitutional_charter.dds" }
 	desc = fh_constitution.11.d
 	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 	duration = 1
@@ -262,6 +268,7 @@ fh_constitution.12 = {
 	type = country_event
 	placement = root
 	title = fh_constitution.12.t
+	event_image = { texture = "gfx/event_pictures/fictional_history/court_petitions.dds" }
 	desc = fh_constitution.12.d
 	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 	duration = 1
@@ -316,6 +323,7 @@ fh_constitution.13 = {
 	type = country_event
 	placement = root
 	title = fh_constitution.13.t
+	event_image = { texture = "gfx/event_pictures/fictional_history/court_petitions.dds" }
 	desc = fh_constitution.13.d
 	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 	duration = 1
@@ -370,6 +378,7 @@ fh_constitution.14 = {
 	type = country_event
 	placement = root
 	title = fh_constitution.14.t
+	event_image = { texture = "gfx/event_pictures/fictional_history/anping_harbor.dds" }
 	desc = fh_constitution.14.d
 	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 	duration = 1

@@ -14,6 +14,7 @@ fh_mainland_mobilization.2 = {
 	type = country_event
 	placement = root
 	title = fh_mainland_mobilization.2.t
+	event_image = { texture = "gfx/event_pictures/fictional_history/strait_flotilla.dds" }
 	desc = fh_mainland_mobilization.2.d
 	icon = "gfx/interface/icons/event_icons/event_military.dds"
 	option = {
@@ -26,6 +27,7 @@ fh_mainland_mobilization.3 = {
 	type = country_event
 	placement = root
 	title = fh_mainland_mobilization.3.t
+	event_image = { texture = "gfx/event_pictures/fictional_history/strait_flotilla.dds" }
 	desc = fh_mainland_mobilization.3.d
 	icon = "gfx/interface/icons/event_icons/event_military.dds"
 	option = {
@@ -38,6 +40,7 @@ fh_mainland_mobilization.4 = {
 	type = country_event
 	placement = root
 	title = fh_mainland_mobilization.4.t
+	event_image = { texture = "gfx/event_pictures/fictional_history/strait_flotilla.dds" }
 	desc = fh_mainland_mobilization.4.d
 	icon = "gfx/interface/icons/event_icons/event_military.dds"
 	duration = 1

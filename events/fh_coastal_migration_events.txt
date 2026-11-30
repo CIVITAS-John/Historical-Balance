@@ -5,7 +5,7 @@ fh_coastal_migration.1 = {
 	placement = root
 	title = fh_coastal_migration.1.t
 	desc = fh_coastal_migration.1.d
-	event_image = { video = "asia_poor_people_moving" }
+	event_image = { texture = "gfx/event_pictures/fictional_history/coastal_departure.dds" }
 
 	option = {
 		name = fh_coastal_migration.a
@@ -18,7 +18,7 @@ fh_coastal_migration.2 = {
 	placement = root
 	title = fh_coastal_migration.2.t
 	desc = fh_coastal_migration.2.d
-	event_image = { video = "asia_poor_people_moving" }
+	event_image = { texture = "gfx/event_pictures/fictional_history/coastal_dawn.dds" }
 
 	option = {
 		name = fh_coastal_migration.a

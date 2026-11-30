@@ -1,4 +1,4 @@
-﻿# Invoked in the coastal state after its semiannual roll succeeds.
+﻿# Invoked in the coastal state after its quarterly roll succeeds.
 fh_coastal_migration_try = {
 	save_scope_as = fh_coastal_origin
 	owner = { save_scope_as = fh_coastal_origin_country }
@@ -26,22 +26,28 @@ fh_coastal_migration_try = {
 			limit = { exists = scope:fh_coastal_destination }
 			if = {
 				limit = { owner = { has_law_or_variant = law_type:law_closed_borders } }
-				# A small group can slip out without opening the national border.
-				random_scope_pop = {
+				# Split off a small group even if the only eligible pops are large.
+				ordered_scope_pop = {
 					limit = {
 						culture = scope:fh_coastal_culture
 						strata = lower
 						NOT = { is_pop_type = slaves }
-						workforce >= 500
-						workforce <= 5000
-						dependents <= 10000
+						total_size >= 20000 # A 5% share sends at least 1,000 people.
 					}
-					save_scope_as = fh_coastal_passengers
-				}
-				if = {
-					limit = { exists = scope:fh_coastal_passengers }
-					scope:fh_coastal_passengers = { move_pop = scope:fh_coastal_destination }
-					fh_coastal_migration_finish = { EVENT = fh_coastal_migration.2 }
+					order_by = total_size
+					position = 0
+					check_range_bounds = no
+					move_partial_pop = {
+						state = scope:fh_coastal_destination
+						population = {
+							value = total_size
+							multiply = 0.05
+							max = 10000
+						}
+					}
+					scope:fh_coastal_origin = {
+						fh_coastal_migration_finish = { EVENT = fh_coastal_migration.2 }
+					}
 				}
 			}
 			else = {

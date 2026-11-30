@@ -4,6 +4,7 @@ fh_southern_passage_action.11 = {
 	type = country_event
 	placement = root
 	title = fh_southern_passage_action.11.t
+	event_image = { texture = "gfx/event_pictures/fictional_history/anping_harbor.dds" }
 	desc = fh_southern_passage_action.11.d
 	icon = "gfx/interface/icons/event_icons/event_trade.dds"
 	duration = 1
@@ -89,6 +90,7 @@ fh_southern_passage_action.12 = {
 	type = country_event
 	placement = root
 	title = fh_southern_passage_action.12.t
+	event_image = { texture = "gfx/event_pictures/fictional_history/southern_passage.dds" }
 	desc = fh_southern_passage_action.12.d
 	icon = "gfx/interface/icons/event_icons/event_trade.dds"
 	duration = 1
