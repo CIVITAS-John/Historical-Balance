@@ -1,6 +1,6 @@
 ﻿l_english:
  fh_manila_petitions.1.t: "Manila Merchants Need Warehouses"
- fh_manila_petitions.1.d: "Merchants from Manila are asking for bonded warehouses on Taiwan. They would keep their cargo under customs seal until they find a buyer, and sleep easier for it. The Maritime Houses want to run the warehouses themselves; the treasury would rather auction the leases and pocket the difference."
+ fh_manila_petitions.1.d: "Merchants from Manila ask for bonded warehouses on Taiwan, where they can keep cargo under customs seal until they find a buyer. The Maritime Houses want to run the warehouses. The treasury would rather auction the leases and keep the proceeds."
  fh_manila_petitions.1.a: "Fit out bonded warehouses"
  fh_manila_petitions.1.a_tt: "Spend @money![ROOT.GetCountry.MakeScope.ScriptValue('fh_manila_petition_cash')|0] (2% of the Gold Reserves cap). Taiwan gains #p +15%#! Trade Advantage for one year."
  fh_manila_petitions.1.b: "Auction the leases"
@@ -12,7 +12,7 @@
  fh_manila_petitions.2.b: "Buy it for Taiwan"
  fh_manila_petitions.2.b_tt: "Spend @money![ROOT.GetCountry.MakeScope.ScriptValue('fh_manila_petition_cash')|0] (2% of the Gold Reserves cap). Taiwan’s lower strata gain #p +1#! Standard of Living for six months. Lose #n 5#! Relations with the Philippines."
  fh_manila_petitions.3.t: "The Sisters Ask for the Old Quarantine Station"
- fh_manila_petitions.3.d: "The Catholic Missions want to turn the old quarantine station into a free hospital. The public works office has put in a competing request on the same paper: the site would make a convenient yard for storing stone and timber."
+ fh_manila_petitions.3.d: "The Catholic Missions want to turn the old quarantine station into a free hospital. The public works office has asked for the same site as a yard for storing stone and timber."
  fh_manila_petitions.3.a: "Grant the site for a free hospital"
  fh_manila_petitions.3.a_tt: "Mortality in Taiwan falls by #p 10%#! for two years. The Catholic Missions gain #p 2#! Approval for one year."
  fh_manila_petitions.3.b: "Reserve the site for a public works yard"

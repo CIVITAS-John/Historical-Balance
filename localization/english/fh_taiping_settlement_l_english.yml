@@ -4,7 +4,7 @@
  fh_taiping_cession_honor_tt: "Cede only signed ordinary holdings that we own and can legally transfer. Recheck the frontier as each state changes hands."
  fh_taiping_cession_refuse_tt: "Any earned transfer we can still legally make will be recorded as a breach."
  fh_taiping_settlement.1.t: "Collect the Promises"
- fh_taiping_settlement.1.d: "The rebellion has ended. [SCOPE.sCountry('fh_taiping_cession_recipient').GetName] has delivered enough aid to earn the cession provision, and its envoys have come to collect the land in the signed schedule. No treaty ports, capital lands or territory outside that schedule may pass under this accord."
+ fh_taiping_settlement.1.d: "The rebellion has ended. [SCOPE.sCountry('fh_taiping_cession_recipient').GetName] has delivered enough aid to earn the cessions, and its envoys now claim the land listed in the signed agreement. The accord excludes treaty ports, capital lands and any territory outside that list."
  fh_taiping_settlement.1.a: "Honor the terms we can deliver."
  fh_taiping_settlement.1.b: "Let them come for it themselves."
  fh_taiping_settlement.4.t: "Two Courts, One China"
