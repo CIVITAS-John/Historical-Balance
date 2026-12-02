@@ -3,6 +3,81 @@ fh_coastal_migration_try = {
 	save_scope_as = fh_coastal_origin
 	owner = { save_scope_as = fh_coastal_origin_country }
 	if = {
+		limit = { state_region = s:STATE_FORMOSA }
+		# Take the culture from the actual Taiwan passengers.
+		fh_coastal_migration_select_passengers = yes
+		if = {
+			limit = { exists = scope:fh_coastal_passengers }
+			scope:fh_coastal_passengers = {
+				culture = { save_scope_as = fh_coastal_culture }
+			}
+		}
+	}
+	else = {
+		fh_coastal_migration_select_mainland_culture = yes
+	}
+
+	if = {
+		limit = {
+			exists = scope:fh_coastal_culture
+			trigger_if = {
+				limit = { NOT = { state_region = s:STATE_FORMOSA } }
+				"population_by_culture(scope:fh_coastal_culture)" >= 100000
+				owner = { NOT = { is_mass_migration_origin_of_culture = scope:fh_coastal_culture } }
+			}
+		}
+		if = {
+			limit = { NOT = { exists = scope:fh_coastal_passengers } }
+			fh_coastal_migration_select_passengers = yes
+		}
+		if = {
+			limit = {
+				NOT = { state_region = s:STATE_FORMOSA }
+				owner = { NOT = { has_law_or_variant = law_type:law_closed_borders } }
+			}
+			save_scope_as = fh_coastal_mass_origin
+		}
+		if = {
+			limit = {
+				OR = {
+					exists = scope:fh_coastal_passengers
+					exists = scope:fh_coastal_mass_origin
+				}
+			}
+			fh_coastal_migration_find_destination = yes
+		}
+		if = {
+			limit = { exists = scope:fh_coastal_destination }
+			if = {
+				limit = {
+					exists = scope:fh_coastal_mass_origin
+					scope:fh_coastal_destination = { fh_coastal_migration_mass_destination = yes }
+				}
+				# The engine keys a mass migration by country and culture.
+				scope:fh_coastal_destination = {
+					create_mass_migration = {
+						origin = scope:fh_coastal_origin_country
+						culture = scope:fh_coastal_culture
+					}
+				}
+				if = {
+					limit = {
+						scope:fh_coastal_destination = {
+							is_mass_migration_target_for_culture = scope:fh_coastal_culture
+						}
+					}
+					fh_coastal_migration_finish = { EVENT = fh_coastal_migration.1 }
+				}
+			}
+			else = {
+				fh_coastal_migration_send_passengers = yes
+			}
+		}
+	}
+}
+
+fh_coastal_migration_select_mainland_culture = {
+	if = {
 		limit = { state_region = s:STATE_FUJIAN }
 		cu:min = { save_scope_as = fh_coastal_culture }
 	}
@@ -31,98 +106,101 @@ fh_coastal_migration_try = {
 			cu:hakka = { save_scope_as = fh_coastal_culture }
 		}
 	}
+}
 
-	if = {
+fh_coastal_migration_select_passengers = {
+	ordered_scope_pop = {
 		limit = {
-			"population_by_culture(scope:fh_coastal_culture)" >= 100000
-			owner = {
-				NOT = { is_mass_migration_origin_of_culture = scope:fh_coastal_culture }
+			trigger_if = {
+				limit = { exists = scope:fh_coastal_culture }
+				culture = scope:fh_coastal_culture
+			}
+			strata = lower
+			NOT = { is_pop_type = slaves }
+			total_size >= 20000 # A 5% share sends at least 1,000 people.
+		}
+		order_by = total_size
+		position = 0
+		check_range_bounds = no
+		save_scope_as = fh_coastal_passengers
+	}
+}
+
+fh_coastal_migration_send_passengers = {
+	scope:fh_coastal_passengers ?= {
+		save_scope_value_as = {
+			name = fh_coastal_passenger_count
+			value = {
+				value = total_size
+				multiply = 0.05
+				max = 10000
+				floor = yes
 			}
 		}
-		fh_coastal_migration_find_destination = yes
-		if = {
-			limit = { exists = scope:fh_coastal_destination }
+		move_partial_pop = {
+			state = scope:fh_coastal_destination
+			population = scope:fh_coastal_passenger_count
+		}
+		scope:fh_coastal_origin = {
 			if = {
-				limit = { owner = { has_law_or_variant = law_type:law_closed_borders } }
-				# Split off a small group even if the only eligible pops are large.
-				ordered_scope_pop = {
-					limit = {
-						culture = scope:fh_coastal_culture
-						strata = lower
-						NOT = { is_pop_type = slaves }
-						total_size >= 20000 # A 5% share sends at least 1,000 people.
-					}
-					order_by = total_size
-					position = 0
-					check_range_bounds = no
-					save_scope_value_as = {
-						name = fh_coastal_passenger_count
-						value = {
-							value = total_size
-							multiply = 0.05
-							max = 10000
-							floor = yes
-						}
-					}
-					move_partial_pop = {
-						state = scope:fh_coastal_destination
-						population = scope:fh_coastal_passenger_count
-					}
-					scope:fh_coastal_origin = {
-						fh_coastal_migration_finish = { EVENT = fh_coastal_migration.2 }
-					}
+				limit = { state_region = s:STATE_FORMOSA }
+				fh_coastal_migration_finish = { EVENT = fh_coastal_migration.3 }
+			}
+			else_if = {
+				limit = {
+					owner = { has_law_or_variant = law_type:law_closed_borders }
+					NOT = { scope:fh_coastal_destination.owner = scope:fh_coastal_origin_country }
 				}
+				fh_coastal_migration_finish = { EVENT = fh_coastal_migration.2 }
 			}
 			else = {
-				# The engine keys a mass migration by country and culture.
-				scope:fh_coastal_destination = {
-					create_mass_migration = {
-						origin = scope:fh_coastal_origin_country
-						culture = scope:fh_coastal_culture
-					}
-				}
-				if = {
-					limit = {
-						scope:fh_coastal_destination = {
-							is_mass_migration_target_for_culture = scope:fh_coastal_culture
-						}
-					}
-					fh_coastal_migration_finish = { EVENT = fh_coastal_migration.1 }
-				}
+				fh_coastal_migration_finish = { EVENT = fh_coastal_migration.4 }
 			}
 		}
 	}
 }
 
 fh_coastal_migration_find_destination = {
-	# Hakka departures try their West Borneo homeland first.
-	if = {
-		limit = { scope:fh_coastal_culture = cu:hakka }
-		s:STATE_WEST_BORNEO = {
-			if = {
-				limit = { is_homeland = cu:hakka }
-				random_scope_state = {
-					limit = { fh_coastal_migration_eligible_destination = yes }
-					save_scope_as = fh_coastal_destination
+	global_var:fh_tungning_founder ?= {
+		ordered_scope_state = {
+			limit = {
+				fh_coastal_migration_overseas_port = yes
+				OR = {
+					state_region = { is_homeland = scope:fh_coastal_culture }
+					AND = {
+						state_has_cultural_community = scope:fh_coastal_culture
+						"population_by_culture(scope:fh_coastal_culture)" > 0
+					}
 				}
+			}
+			order_by = migration_pull
+			position = 0
+			check_range_bounds = no
+			save_scope_as = fh_coastal_destination
+		}
+		if = {
+			limit = { NOT = { exists = scope:fh_coastal_destination } }
+			ordered_scope_state = {
+				limit = { fh_coastal_migration_overseas_port = yes }
+				order_by = migration_pull
+				position = 0
+				check_range_bounds = no
+				save_scope_as = fh_coastal_destination
 			}
 		}
 	}
 	if = {
-		limit = { NOT = { exists = scope:fh_coastal_destination } }
-		random = {
-			chance = {
-				value = 30
-				if = {
-					limit = { state_region = s:STATE_FUJIAN }
-					add = 25
+		limit = {
+			NOT = { exists = scope:fh_coastal_destination }
+			NOT = { state_region = s:STATE_FORMOSA }
+		}
+		global_var:fh_tungning_founder ?= {
+			random_scope_state = {
+				limit = {
+					state_region = s:STATE_FORMOSA
+					fh_coastal_migration_mass_destination = yes
 				}
-			}
-			s:STATE_FORMOSA.region_state:TWG ?= {
-				if = {
-					limit = { fh_coastal_migration_eligible_destination = yes }
-					save_scope_as = fh_coastal_destination
-				}
+				save_scope_as = fh_coastal_destination
 			}
 		}
 	}
@@ -131,10 +209,10 @@ fh_coastal_migration_find_destination = {
 		random_country = {
 			limit = {
 				is_country_alive = yes
-				any_scope_state = { fh_coastal_migration_eligible_destination = yes }
+				any_scope_state = { fh_coastal_migration_mass_destination = yes }
 			}
 			ordered_scope_state = {
-				limit = { fh_coastal_migration_eligible_destination = yes }
+				limit = { fh_coastal_migration_mass_destination = yes }
 				order_by = migration_pull
 				position = 0
 				check_range_bounds = no
@@ -154,7 +232,12 @@ fh_coastal_migration_finish = {
 	}
 	scope:fh_coastal_destination = {
 		if = {
-			limit = { owner = { is_player = yes } }
+			limit = {
+				owner = {
+					is_player = yes
+					NOT = { this = scope:fh_coastal_origin_country }
+				}
+			}
 			trigger_event = { id = $EVENT$ popup = yes }
 		}
 	}

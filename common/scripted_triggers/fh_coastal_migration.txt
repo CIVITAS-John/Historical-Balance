@@ -1,5 +1,37 @@
-﻿fh_coastal_migration_eligible_destination = {
+﻿fh_coastal_migration_available_port = {
 	is_coastal = yes
+	is_treaty_port = no
+	NOT = { state_region = scope:fh_coastal_origin.state_region }
+	migration_pull >= scope:fh_coastal_origin.migration_pull
+	fh_mainland_state_unoccupied = yes
+}
+
+fh_coastal_migration_admits_foreign_culture = {
+	owner = {
+		NOT = { has_law_or_variant = law_type:law_closed_borders }
+		scope:fh_coastal_culture = { culture_can_have_mass_migration_to_country = prev }
+	}
+}
+
+# Tungning's ports take a small group when they cannot receive a mass migration.
+fh_coastal_migration_overseas_port = {
+	fh_coastal_migration_available_port = yes
+	NOT = { is_in_geographic_region = geographic_region_qing_empire }
+	OR = {
+		owner = scope:fh_coastal_origin_country
+		fh_coastal_migration_admits_foreign_culture = yes
+	}
+	OR = {
+		exists = scope:fh_coastal_passengers
+		AND = {
+			exists = scope:fh_coastal_mass_origin
+			fh_coastal_migration_mass_destination = yes
+		}
+	}
+}
+
+fh_coastal_migration_mass_destination = {
+	fh_coastal_migration_available_port = yes
 	OR = {
 		is_in_geographic_region = geographic_region_east_asia
 		is_in_geographic_region = geographic_region_south_east_asia
@@ -10,13 +42,11 @@
 	}
 	state_is_eligible_as_mass_migration_target = yes
 	is_mass_migration_target = no
-	migration_pull >= scope:fh_coastal_origin.migration_pull
 	owner = {
 		NOR = {
 			this = scope:fh_coastal_origin_country
 			market = scope:fh_coastal_origin_country.market
-			has_law_or_variant = law_type:law_closed_borders
 		}
-		scope:fh_coastal_culture = { culture_can_have_mass_migration_to_country = prev }
 	}
+	fh_coastal_migration_admits_foreign_culture = yes
 }

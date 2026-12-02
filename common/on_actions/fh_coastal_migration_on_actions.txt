@@ -5,9 +5,20 @@
 fh_coastal_migration_pulse = {
 	trigger = {
 		OR = {
-			state_region = s:STATE_FUJIAN
-			state_region = s:STATE_GUANGDONG
-			state_region = s:STATE_ZHEJIANG
+			AND = {
+				OR = {
+					state_region = s:STATE_FUJIAN
+					state_region = s:STATE_GUANGDONG
+					state_region = s:STATE_ZHEJIANG
+				}
+				is_largest_state_in_region = yes
+				state_population >= 500000
+			}
+			AND = {
+				state_region = s:STATE_FORMOSA
+				owner = { global_var:fh_tungning_founder ?= this }
+				state_unemployment_rate >= 0.05
+			}
 		}
 		OR = { # January, April, July, October
 			month = 0
@@ -15,9 +26,7 @@ fh_coastal_migration_pulse = {
 			month = 6
 			month = 9
 		}
-		is_largest_state_in_region = yes
 		is_coastal = yes
-		state_population >= 500000
 		state_region = { NOT = { has_variable = fh_coastal_migration_cooldown } }
 	}
 
