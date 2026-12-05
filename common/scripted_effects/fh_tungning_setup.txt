@@ -26,6 +26,13 @@ fh_tungning_release_formosa = {
 				add_technology_researched = academia
 				add_technology_researched = law_enforcement
 				activate_law = law_type:law_fh_anping_trade_charters
+				# The engine initializes literacy from education access before on_game_started.
+				add_technology_researched = empiricism
+				activate_law = law_type:law_fh_standardized_examinations
+				activate_law = law_type:law_tenant_farmers
+				activate_law = law_type:law_religious_schools
+				set_institution_investment_level = { institution = institution_schools level = 1 }
+
 				s:STATE_FORMOSA.region_state:TWG ?= { fh_tungning_formosa_setup = yes }
 				fh_tungning_lanfang_setup = yes
 			}
@@ -69,11 +76,9 @@ fh_tungning_country_setup = {
 	}
 
 	add_technology_researched = mandatory_service
-	add_technology_researched = empiricism
 	add_technology_researched = colonization
 	activate_law = law_type:law_monarchy
 	activate_law = law_type:law_autocracy
-	activate_law = law_type:law_fh_standardized_examinations
 	if = {
 		limit = { NOT = { has_law = law_type:law_subjecthood } }
 		activate_law = law_type:law_subjecthood
@@ -84,9 +89,6 @@ fh_tungning_country_setup = {
 	}
 	activate_law = law_type:law_migration_controls
 	activate_law = law_type:law_colonial_resettlement
-	activate_law = law_type:law_tenant_farmers
-	activate_law = law_type:law_religious_schools
-	set_institution_investment_level = { institution = institution_schools level = 1 }
 	active_law:lawgroup_education_system ?= {
 		add_amendment = { type = amendment_fh_tungning_school_charter sponsor = prev.ig:ig_intelligentsia }
 	}

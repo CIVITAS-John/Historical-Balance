@@ -4,6 +4,7 @@ fh_manila_charter.1 = {
 	type = country_event
 	placement = root
 	title = fh_manila_charter.1.t
+	gui_window = fh_event_window
 	event_image = { texture = "gfx/event_pictures/fictional_history/constitutional_charter.dds" }
 	desc = {
 		first_valid = {
@@ -109,6 +110,7 @@ fh_manila_charter.3 = {
 	type = country_event
 	placement = root
 	title = fh_manila_charter.3.t
+	gui_window = fh_event_window
 	event_image = { texture = "gfx/event_pictures/fictional_history/manila_waterfront.dds" }
 	desc = {
 		first_valid = {

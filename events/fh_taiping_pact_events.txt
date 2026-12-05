@@ -4,6 +4,7 @@ fh_taiping_pact.1 = {
 	type = country_event
 	placement = root
 	title = fh_taiping_pact.1.t
+	gui_window = fh_event_window
 	event_image = { texture = "gfx/event_pictures/fictional_history/taiping_envoys.dds" }
 	desc = {
 		first_valid = {
@@ -38,6 +39,7 @@ fh_taiping_pact.2 = {
 	type = country_event
 	placement = root
 	title = fh_taiping_pact.2.t
+	gui_window = fh_event_window
 	event_image = { texture = "gfx/event_pictures/fictional_history/taiping_envoys.dds" }
 	desc = {
 		first_valid = {
@@ -121,6 +123,7 @@ fh_taiping_pact.5 = {
 	type = country_event
 	placement = root
 	title = fh_taiping_pact.5.t
+	gui_window = fh_event_window
 	event_image = { texture = "gfx/event_pictures/fictional_history/taiping_envoys.dds" }
 	desc = fh_taiping_pact.5.d
 	icon = "gfx/interface/icons/event_icons/event_scales.dds"

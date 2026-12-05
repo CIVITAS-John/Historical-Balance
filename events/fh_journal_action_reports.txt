@@ -6,6 +6,7 @@ fh_journal_action_report.1 = {
 	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 	title = fh_journal_action_report.1.t
 	desc = fh_journal_action_report.1.d
+	gui_window = fh_event_window
 	event_image = { texture = "gfx/event_pictures/fictional_history/constitutional_charter.dds" }
 	option = { name = fh_journal_action_report.acknowledge default_option = yes }
 }
@@ -16,6 +17,7 @@ fh_journal_action_report.2 = {
 	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 	title = fh_journal_action_report.2.t
 	desc = fh_journal_action_report.2.d
+	gui_window = fh_event_window
 	event_image = { texture = "gfx/event_pictures/fictional_history/zheng_chronicle.dds" }
 	option = { name = fh_journal_action_report.acknowledge default_option = yes }
 }
@@ -26,6 +28,7 @@ fh_journal_action_report.3 = {
 	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 	title = fh_journal_action_report.3.t
 	desc = fh_journal_action_report.3.d
+	gui_window = fh_event_window
 	event_image = { texture = "gfx/event_pictures/fictional_history/court_petitions.dds" }
 	option = { name = fh_journal_action_report.acknowledge default_option = yes }
 }
@@ -36,6 +39,7 @@ fh_journal_action_report.4 = {
 	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 	title = fh_journal_action_report.4.t
 	desc = fh_journal_action_report.4.d
+	gui_window = fh_event_window
 	event_image = { texture = "gfx/event_pictures/fictional_history/zheng_chronicle.dds" }
 	option = { name = fh_journal_action_report.acknowledge default_option = yes }
 }
@@ -46,6 +50,7 @@ fh_journal_action_report.5 = {
 	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 	title = fh_journal_action_report.5.t
 	desc = fh_journal_action_report.5.d
+	gui_window = fh_event_window
 	event_image = { texture = "gfx/event_pictures/fictional_history/mission_readers.dds" }
 	option = { name = fh_journal_action_report.acknowledge default_option = yes }
 }
@@ -56,6 +61,7 @@ fh_journal_action_report.6 = {
 	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 	title = fh_journal_action_report.6.t
 	desc = fh_journal_action_report.6.d
+	gui_window = fh_event_window
 	event_image = { texture = "gfx/event_pictures/fictional_history/printing_house.dds" }
 	option = { name = fh_journal_action_report.acknowledge default_option = yes }
 }
@@ -66,6 +72,7 @@ fh_journal_action_report.7 = {
 	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 	title = fh_journal_action_report.7.t
 	desc = fh_journal_action_report.7.d
+	gui_window = fh_event_window
 	event_image = { texture = "gfx/event_pictures/fictional_history/court_petitions.dds" }
 	option = { name = fh_journal_action_report.acknowledge default_option = yes }
 }
@@ -76,6 +83,7 @@ fh_journal_action_report.8 = {
 	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 	title = fh_journal_action_report.8.t
 	desc = fh_journal_action_report.8.d
+	gui_window = fh_event_window
 	event_image = { texture = "gfx/event_pictures/fictional_history/academy_courtyard.dds" }
 	option = { name = fh_journal_action_report.acknowledge default_option = yes }
 }
@@ -86,6 +94,7 @@ fh_journal_action_report.9 = {
 	icon = "gfx/interface/icons/event_icons/event_trade.dds"
 	title = fh_journal_action_report.9.t
 	desc = fh_journal_action_report.9.d
+	gui_window = fh_event_window
 	event_image = { texture = "gfx/event_pictures/fictional_history/anping_harbor.dds" }
 	option = { name = fh_journal_action_report.acknowledge default_option = yes }
 }
@@ -96,6 +105,7 @@ fh_journal_action_report.10 = {
 	icon = "gfx/interface/icons/event_icons/event_military.dds"
 	title = fh_journal_action_report.10.t
 	desc = fh_journal_action_report.10.d
+	gui_window = fh_event_window
 	event_image = { texture = "gfx/event_pictures/fictional_history/southern_passage.dds" }
 	option = { name = fh_journal_action_report.acknowledge default_option = yes }
 }
@@ -106,6 +116,7 @@ fh_journal_action_report.11 = {
 	icon = "gfx/interface/icons/event_icons/event_trade.dds"
 	title = fh_journal_action_report.11.t
 	desc = fh_journal_action_report.11.d
+	gui_window = fh_event_window
 	event_image = { texture = "gfx/event_pictures/fictional_history/manila_waterfront.dds" }
 	option = { name = fh_journal_action_report.acknowledge default_option = yes }
 }
@@ -116,6 +127,7 @@ fh_journal_action_report.12 = {
 	icon = "gfx/interface/icons/event_icons/event_military.dds"
 	title = fh_journal_action_report.12.t
 	desc = fh_journal_action_report.12.d
+	gui_window = fh_event_window
 	event_image = { texture = "gfx/event_pictures/fictional_history/strait_flotilla.dds" }
 	option = { name = fh_journal_action_report.acknowledge default_option = yes }
 }
@@ -126,6 +138,7 @@ fh_journal_action_report.13 = {
 	icon = "gfx/interface/icons/event_icons/event_revolutionary_flag.dds"
 	title = fh_journal_action_report.13.t
 	desc = fh_journal_action_report.13.d
+	gui_window = fh_event_window
 	event_image = { texture = "gfx/event_pictures/fictional_history/taiping_envoys.dds" }
 	option = { name = fh_journal_action_report.acknowledge default_option = yes }
 }
@@ -136,6 +149,7 @@ fh_journal_action_report.14 = {
 	icon = "gfx/interface/icons/event_icons/event_revolutionary_flag.dds"
 	title = fh_journal_action_report.14.t
 	desc = fh_journal_action_report.14.d
+	gui_window = fh_event_window
 	event_image = { texture = "gfx/event_pictures/fictional_history/taiping_envoys.dds" }
 	option = { name = fh_journal_action_report.acknowledge default_option = yes }
 }
@@ -146,6 +160,7 @@ fh_journal_action_report.15 = {
 	icon = "gfx/interface/icons/event_icons/event_military.dds"
 	title = fh_journal_action_report.15.t
 	desc = fh_journal_action_report.15.d
+	gui_window = fh_event_window
 	event_image = { texture = "gfx/event_pictures/fictional_history/strait_flotilla.dds" }
 	option = { name = fh_journal_action_report.acknowledge default_option = yes }
 }
@@ -156,6 +171,7 @@ fh_journal_action_report.16 = {
 	icon = "gfx/interface/icons/event_icons/event_military.dds"
 	title = fh_journal_action_report.16.t
 	desc = fh_journal_action_report.16.d
+	gui_window = fh_event_window
 	event_image = { texture = "gfx/event_pictures/fictional_history/strait_flotilla.dds" }
 	option = { name = fh_journal_action_report.acknowledge default_option = yes }
 }
@@ -166,6 +182,7 @@ fh_journal_action_report.17 = {
 	icon = "gfx/interface/icons/event_icons/event_revolutionary_flag.dds"
 	title = fh_journal_action_report.17.t
 	desc = fh_journal_action_report.17.d
+	gui_window = fh_event_window
 	event_image = { texture = "gfx/event_pictures/fictional_history/taiping_envoys.dds" }
 	option = { name = fh_journal_action_report.acknowledge default_option = yes }
 }
@@ -176,6 +193,7 @@ fh_journal_action_report.18 = {
 	icon = "gfx/interface/icons/event_icons/event_revolutionary_flag.dds"
 	title = fh_journal_action_report.18.t
 	desc = fh_journal_action_report.18.d
+	gui_window = fh_event_window
 	event_image = { texture = "gfx/event_pictures/fictional_history/taiping_envoys.dds" }
 	option = { name = fh_journal_action_report.acknowledge default_option = yes }
 }
@@ -186,6 +204,7 @@ fh_journal_action_report.19 = {
 	icon = "gfx/interface/icons/event_icons/event_revolutionary_flag.dds"
 	title = fh_journal_action_report.19.t
 	desc = fh_journal_action_report.19.d
+	gui_window = fh_event_window
 	event_image = { texture = "gfx/event_pictures/fictional_history/taiping_envoys.dds" }
 	option = { name = fh_journal_action_report.acknowledge default_option = yes }
 }
@@ -196,6 +215,7 @@ fh_journal_action_report.20 = {
 	icon = "gfx/interface/icons/event_icons/event_revolutionary_flag.dds"
 	title = fh_journal_action_report.20.t
 	desc = fh_journal_action_report.20.d
+	gui_window = fh_event_window
 	event_image = { texture = "gfx/event_pictures/fictional_history/taiping_envoys.dds" }
 	option = { name = fh_journal_action_report.acknowledge default_option = yes }
 }
@@ -206,6 +226,7 @@ fh_journal_action_report.21 = {
 	icon = "gfx/interface/icons/event_icons/event_revolutionary_flag.dds"
 	title = fh_journal_action_report.21.t
 	desc = fh_journal_action_report.21.d
+	gui_window = fh_event_window
 	event_image = { texture = "gfx/event_pictures/fictional_history/taiping_envoys.dds" }
 	option = { name = fh_journal_action_report.acknowledge default_option = yes }
 }
@@ -216,6 +237,7 @@ fh_journal_action_report.22 = {
 	icon = "gfx/interface/icons/event_icons/event_revolutionary_flag.dds"
 	title = fh_journal_action_report.22.t
 	desc = fh_journal_action_report.22.d
+	gui_window = fh_event_window
 	event_image = { texture = "gfx/event_pictures/fictional_history/taiping_envoys.dds" }
 	option = { name = fh_journal_action_report.acknowledge default_option = yes }
 }
@@ -226,6 +248,7 @@ fh_journal_action_report.23 = {
 	icon = "gfx/interface/icons/event_icons/event_revolutionary_flag.dds"
 	title = fh_journal_action_report.23.t
 	desc = fh_journal_action_report.23.d
+	gui_window = fh_event_window
 	event_image = { texture = "gfx/event_pictures/fictional_history/taiping_envoys.dds" }
 	option = { name = fh_journal_action_report.acknowledge default_option = yes }
 }
@@ -236,6 +259,7 @@ fh_journal_action_report.24 = {
 	icon = "gfx/interface/icons/event_icons/event_revolutionary_flag.dds"
 	title = fh_journal_action_report.24.t
 	desc = fh_journal_action_report.24.d
+	gui_window = fh_event_window
 	event_image = { texture = "gfx/event_pictures/fictional_history/shanghai_roads.dds" }
 	option = { name = fh_journal_action_report.acknowledge default_option = yes }
 }
@@ -246,6 +270,7 @@ fh_journal_action_report.25 = {
 	icon = "gfx/interface/icons/event_icons/event_military.dds"
 	title = fh_journal_action_report.25.t
 	desc = fh_journal_action_report.25.d
+	gui_window = fh_event_window
 	event_image = { texture = "gfx/event_pictures/fictional_history/strait_flotilla.dds" }
 	option = { name = fh_journal_action_report.acknowledge default_option = yes }
 }
@@ -256,6 +281,7 @@ fh_journal_action_report.26 = {
 	icon = "gfx/interface/icons/event_icons/event_military.dds"
 	title = fh_journal_action_report.26.t
 	desc = fh_journal_action_report.26.d
+	gui_window = fh_event_window
 	event_image = { texture = "gfx/event_pictures/fictional_history/strait_flotilla.dds" }
 	option = { name = fh_journal_action_report.acknowledge default_option = yes }
 }
@@ -266,6 +292,7 @@ fh_journal_action_report.27 = {
 	icon = "gfx/interface/icons/event_icons/event_revolutionary_flag.dds"
 	title = fh_journal_action_report.27.t
 	desc = fh_journal_action_report.27.d
+	gui_window = fh_event_window
 	event_image = { texture = "gfx/event_pictures/fictional_history/taiping_envoys.dds" }
 	option = { name = fh_journal_action_report.acknowledge default_option = yes }
 }
@@ -276,6 +303,7 @@ fh_journal_action_report.28 = {
 	icon = "gfx/interface/icons/event_icons/event_trade.dds"
 	title = fh_journal_action_report.28.t
 	desc = fh_journal_action_report.28.d
+	gui_window = fh_event_window
 	event_image = { texture = "gfx/event_pictures/fictional_history/shanghai_roads.dds" }
 	option = { name = fh_journal_action_report.acknowledge default_option = yes }
 }

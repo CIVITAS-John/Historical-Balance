@@ -4,6 +4,7 @@ fh_mainland_court.1 = {
 	type = country_event
 	placement = root
 	title = fh_mainland_court.1.t
+	gui_window = fh_event_window
 	event_image = { texture = "gfx/event_pictures/fictional_history/zheng_chronicle.dds" }
 	desc = fh_mainland_court.1.d
 	icon = "gfx/interface/icons/event_icons/event_scales.dds"
@@ -38,6 +39,7 @@ fh_mainland_court.2 = {
 	type = country_event
 	placement = root
 	title = fh_mainland_court.2.t
+	gui_window = fh_event_window
 	event_image = { texture = "gfx/event_pictures/fictional_history/court_petitions.dds" }
 	desc = fh_mainland_court.2.d
 	icon = "gfx/interface/icons/event_icons/event_trade.dds"
@@ -72,6 +74,7 @@ fh_mainland_court.11 = {
 	type = country_event
 	placement = root
 	title = fh_mainland_court.11.t
+	gui_window = fh_event_window
 	event_image = { texture = "gfx/event_pictures/fictional_history/court_petitions.dds" }
 	desc = fh_mainland_court.11.d
 	icon = "gfx/interface/icons/event_icons/event_trade.dds"
@@ -124,6 +127,7 @@ fh_mainland_court.12 = {
 	type = country_event
 	placement = root
 	title = fh_mainland_court.12.t
+	gui_window = fh_event_window
 	event_image = { texture = "gfx/event_pictures/fictional_history/strait_accord.dds" }
 	desc = fh_mainland_court.12.d
 	icon = "gfx/interface/icons/event_icons/event_map.dds"
@@ -176,6 +180,7 @@ fh_mainland_court.13 = {
 	type = country_event
 	placement = root
 	title = fh_mainland_court.13.t
+	gui_window = fh_event_window
 	event_image = { texture = "gfx/event_pictures/fictional_history/anping_harbor.dds" }
 	desc = fh_mainland_court.13.d
 	icon = "gfx/interface/icons/event_icons/event_trade.dds"
@@ -228,6 +233,7 @@ fh_mainland_court.14 = {
 	type = country_event
 	placement = root
 	title = fh_mainland_court.14.t
+	gui_window = fh_event_window
 	event_image = { texture = "gfx/event_pictures/fictional_history/court_petitions.dds" }
 	desc = {
 		first_valid = {
@@ -338,6 +344,7 @@ fh_mainland_court.15 = {
 	type = country_event
 	placement = root
 	title = fh_mainland_court.15.t
+	gui_window = fh_event_window
 	event_image = { texture = "gfx/event_pictures/fictional_history/coastal_departure.dds" }
 	desc = fh_mainland_court.15.d
 	icon = "gfx/interface/icons/event_icons/event_protest.dds"
@@ -390,6 +397,7 @@ fh_mainland_court.16 = {
 	type = country_event
 	placement = root
 	title = fh_mainland_court.16.t
+	gui_window = fh_event_window
 	event_image = { texture = "gfx/event_pictures/fictional_history/court_petitions.dds" }
 	desc = fh_mainland_court.16.d
 	icon = "gfx/interface/icons/event_icons/event_scales.dds"

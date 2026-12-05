@@ -14,6 +14,7 @@ fh_court_faith.2 = {
 	type = country_event
 	placement = root
 	title = fh_court_faith.2.t
+	gui_window = fh_event_window
 	event_image = { texture = "gfx/event_pictures/fictional_history/court_petitions.dds" }
 	desc = fh_court_faith.2.d
 	icon = "gfx/interface/icons/event_icons/event_scales.dds"
@@ -68,6 +69,7 @@ fh_court_faith.11 = {
 	type = country_event
 	placement = root
 	title = fh_court_faith.11.t
+	gui_window = fh_event_window
 	event_image = { texture = "gfx/event_pictures/fictional_history/mission_readers.dds" }
 	desc = fh_court_faith.11.d
 	icon = "gfx/interface/icons/event_icons/event_scales.dds"
@@ -133,6 +135,7 @@ fh_court_faith.12 = {
 	type = country_event
 	placement = root
 	title = fh_court_faith.12.t
+	gui_window = fh_event_window
 	event_image = { texture = "gfx/event_pictures/fictional_history/manila_chaplain.dds" }
 	desc = fh_court_faith.12.d
 	icon = "gfx/interface/icons/event_icons/event_trade.dds"
@@ -191,6 +194,7 @@ fh_court_faith.13 = {
 	type = country_event
 	placement = root
 	title = fh_court_faith.13.t
+	gui_window = fh_event_window
 	event_image = { texture = "gfx/event_pictures/fictional_history/printing_house.dds" }
 	desc = fh_court_faith.13.d
 	icon = "gfx/interface/icons/event_icons/event_scales.dds"
@@ -255,6 +259,7 @@ fh_court_faith.14 = {
 	type = country_event
 	placement = root
 	title = fh_court_faith.14.t
+	gui_window = fh_event_window
 	event_image = { texture = "gfx/event_pictures/fictional_history/academy_courtyard.dds" }
 	desc = fh_court_faith.14.d
 	icon = "gfx/interface/icons/event_icons/event_scales.dds"
@@ -306,6 +311,7 @@ fh_court_faith.15 = {
 	type = country_event
 	placement = root
 	title = fh_court_faith.15.t
+	gui_window = fh_event_window
 	event_image = { texture = "gfx/event_pictures/fictional_history/academy_courtyard.dds" }
 	desc = fh_court_faith.15.d
 	icon = "gfx/interface/icons/event_icons/event_scales.dds"
@@ -357,6 +363,7 @@ fh_court_faith.16 = {
 	type = country_event
 	placement = root
 	title = fh_court_faith.16.t
+	gui_window = fh_event_window
 	event_image = { texture = "gfx/event_pictures/fictional_history/mission_readers.dds" }
 	desc = fh_court_faith.16.d
 	icon = "gfx/interface/icons/event_icons/event_trade.dds"

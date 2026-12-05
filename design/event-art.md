@@ -1,6 +1,6 @@
 # Event art
 
-The 22 illustrations in `gfx/event_pictures/fictional_history/` were generated with the built-in image generation tool. The 1700 × 1200 DXT1 textures match the proportions of Victoria 3's event art. The event window puts the description and options over the right side, so the scenes were composed with the focal action on the left.
+The 22 illustrations in `gfx/event_pictures/fictional_history/` were generated with the built-in image generation tool. Use `gui_window = fh_event_window` with these 1700 × 1200 DXT1 textures. The window draws them at 850 × 600 to preserve their proportions as the popup height changes. The description and options cover the right side, so the scenes were composed with the focal action on the left.
 
 ## Prompts
 

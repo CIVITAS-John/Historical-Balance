@@ -21,6 +21,7 @@ fh_reunification_events.1 = {
 fh_reunification_events.2 = {
 	type = country_event
 	title = fh_reunification_events.2.t
+	gui_window = fh_event_window
 	event_image = { texture = "gfx/event_pictures/fictional_history/constitutional_charter.dds" }
 	desc = {
 		first_valid = {
@@ -107,6 +108,7 @@ fh_reunification_events.2 = {
 fh_reunification_events.3 = {
 	type = country_event
 	title = fh_reunification_events.3.t
+	gui_window = fh_event_window
 	event_image = { texture = "gfx/event_pictures/fictional_history/court_petitions.dds" }
 	desc = fh_reunification_events.3.d
 	placement = root
@@ -119,6 +121,7 @@ fh_reunification_events.4 = {
 	placement = root
 	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 	title = fh_reunification_events.4.t
+	gui_window = fh_event_window
 	event_image = { texture = "gfx/event_pictures/fictional_history/reunification.dds" }
 	desc = {
 		first_valid = {
