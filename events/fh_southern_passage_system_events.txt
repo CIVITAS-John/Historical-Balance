@@ -32,7 +32,6 @@ fh_southern_passage_system.50 = {
 	placement = root
 	icon = "gfx/interface/icons/event_icons/event_trade.dds"
 	title = fh_southern_passage_system.50.t
-	gui_window = fh_event_window
 	event_image = { texture = "gfx/event_pictures/fictional_history/borneo_counting_house.dds" }
 	desc = fh_southern_passage_system.50.d
 	option = { name = fh_southern_passage_system.acknowledge default_option = yes }
@@ -43,7 +42,6 @@ fh_southern_passage_system.75 = {
 	placement = root
 	icon = "gfx/interface/icons/event_icons/event_trade.dds"
 	title = fh_southern_passage_system.75.t
-	gui_window = fh_event_window
 	event_image = { texture = "gfx/event_pictures/fictional_history/borneo_counting_house.dds" }
 	desc = fh_southern_passage_system.75.d
 	option = { name = fh_southern_passage_system.acknowledge default_option = yes }
@@ -54,7 +52,6 @@ fh_southern_passage_system.101 = {
 	placement = root
 	icon = "gfx/interface/icons/event_icons/event_trade.dds"
 	title = fh_southern_passage_system.101.t
-	gui_window = fh_event_window
 	event_image = { texture = "gfx/event_pictures/fictional_history/southern_passage.dds" }
 	desc = {
 		first_valid = {
@@ -73,7 +70,6 @@ fh_southern_passage_system.102 = {
 	placement = root
 	icon = "gfx/interface/icons/event_icons/event_trade.dds"
 	title = fh_southern_passage_system.102.t
-	gui_window = fh_event_window
 	event_image = { texture = "gfx/event_pictures/fictional_history/borneo_counting_house.dds" }
 	desc = fh_southern_passage_system.102.d
 	option = { name = fh_southern_passage_system.acknowledge default_option = yes }
@@ -84,7 +80,6 @@ fh_southern_passage_system.103 = {
 	placement = root
 	icon = "gfx/interface/icons/event_icons/event_trade.dds"
 	title = fh_southern_passage_system.103.t
-	gui_window = fh_event_window
 	event_image = { texture = "gfx/event_pictures/fictional_history/southern_passage.dds" }
 	desc = fh_southern_passage_system.103.d
 	option = { name = fh_southern_passage_system.acknowledge default_option = yes }
@@ -95,7 +90,6 @@ fh_southern_passage_system.104 = {
 	placement = root
 	icon = "gfx/interface/icons/event_icons/event_trade.dds"
 	title = fh_southern_passage_system.104.t
-	gui_window = fh_event_window
 	event_image = { texture = "gfx/event_pictures/fictional_history/southern_passage.dds" }
 	desc = {
 		first_valid = {
@@ -114,7 +108,6 @@ fh_southern_passage_system.105 = {
 	placement = root
 	icon = "gfx/interface/icons/event_icons/event_trade.dds"
 	title = fh_southern_passage_system.105.t
-	gui_window = fh_event_window
 	event_image = { texture = "gfx/event_pictures/fictional_history/borneo_counting_house.dds" }
 	desc = {
 		first_valid = {

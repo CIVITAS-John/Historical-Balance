@@ -4,7 +4,6 @@ fh_mainland_claim.1 = {
 	type = country_event
 	placement = root
 	title = fh_mainland_claim.1.t
-	gui_window = fh_event_window
 	event_image = { texture = "gfx/event_pictures/fictional_history/court_petitions.dds" }
 	desc = fh_mainland_claim.1.d
 	icon = "gfx/interface/icons/event_icons/event_scales.dds"
@@ -59,7 +58,6 @@ fh_mainland_claim.2 = {
 	type = country_event
 	placement = root
 	title = fh_mainland_claim.2.t
-	gui_window = fh_event_window
 	event_image = { texture = "gfx/event_pictures/fictional_history/tungning_audience.dds" }
 	desc = fh_mainland_claim.2.d
 	icon = "gfx/interface/icons/event_icons/event_revolutionary_flag.dds"

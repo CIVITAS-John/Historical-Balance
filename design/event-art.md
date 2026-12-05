@@ -1,6 +1,6 @@
 # Event art
 
-The 22 illustrations in `gfx/event_pictures/fictional_history/` were generated with the built-in image generation tool. Use `gui_window = fh_event_window` with these 1700 × 1200 DXT1 textures. The window draws them at 850 × 600 to preserve their proportions as the popup height changes. The description and options cover the right side, so the scenes were composed with the focal action on the left.
+The 22 illustrations in `gfx/event_pictures/fictional_history/` were generated with the built-in image generation tool. The 2220 × 1200 DXT1 textures match the proportions of the standard popup at its minimum height (1120 × 606). The original 1700 × 1200 artwork sits on the left; its right edge extends behind the description and options. Use the standard event window, which still scales the background if longer text makes the popup taller.
 
 ## Prompts
 
