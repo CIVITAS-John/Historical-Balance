@@ -31,7 +31,7 @@ fh_court_faith_on_amendment_repealed = {
 	effect = { fh_court_faith_interrupt = yes }
 }
 
-# Also stop scripted enactment and foreign imposition if they bypass the group check.
+# The church group's change_allowed_trigger blocks enactment; foreign imposition bypasses it.
 on_impose_law = {
 	on_actions = { fh_court_faith_on_impose_law }
 }
@@ -42,18 +42,6 @@ fh_court_faith_on_impose_law = {
 		imposed_law.type ?= { is_same_law_group_as = law_type:law_freedom_of_conscience }
 	}
 	effect = { imposed_law ?= { cancel_imposition = yes } }
-}
-
-on_law_enactment_started = {
-	on_actions = { fh_court_faith_on_enactment_started }
-}
-
-fh_court_faith_on_enactment_started = {
-	trigger = {
-		fh_court_faith_law_lock_active = yes
-		currently_enacting_law.type ?= { is_same_law_group_as = law_type:law_freedom_of_conscience }
-	}
-	effect = { cancel_enactment = yes }
 }
 
 on_state_owner_change = {
