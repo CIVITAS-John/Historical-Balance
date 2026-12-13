@@ -93,6 +93,10 @@ fh_tungning_country_setup = {
 		add_amendment = { type = amendment_fh_tungning_school_charter sponsor = prev.ig:ig_intelligentsia }
 	}
 	set_institution_investment_level = { institution = institution_colonial_affairs level = 1 }
+	ig:ig_landowners ?= {
+		remove_ideology = ideology_paternalistic
+		add_ideology = ideology_scholar_paternalistic
+	}
 	set_ruling_interest_groups = { ig_landowners }
 	create_character = { template = fh_zheng_wenhai_ruler }
 

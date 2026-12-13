@@ -1,0 +1,40 @@
+﻿# Apply education access before the engine initializes starting literacy.
+PRODUCTION_METHODS = {
+	c:KOR ?= {
+		if = {
+			limit = { game_date = 1836.1.1 is_country_alive = yes }
+			if = {
+				limit = { has_law = law_type:law_appointed_bureaucrats }
+				activate_law = law_type:law_fh_yangban_administration
+			}
+			if = {
+				limit = {
+					has_law = law_type:law_no_schools
+					any_law = { type = law_type:law_fh_confucian_academies law_is_available = yes }
+				}
+				activate_law = law_type:law_fh_confucian_academies
+				set_institution_investment_level = { institution = institution_schools level = 1 }
+			}
+		}
+	}
+	c:DAI ?= {
+		if = {
+			limit = { game_date = 1836.1.1 is_country_alive = yes }
+			if = {
+				limit = {
+					has_law = law_type:law_hereditary_bureaucrats
+					any_primary_culture = { has_discrimination_trait = tradition_sinosphere }
+				}
+				activate_law = law_type:law_fh_standardized_examinations
+			}
+			if = {
+				limit = {
+					has_law = law_type:law_no_schools
+					any_law = { type = law_type:law_fh_confucian_academies law_is_available = yes }
+				}
+				activate_law = law_type:law_fh_confucian_academies
+				set_institution_investment_level = { institution = institution_schools level = 1 }
+			}
+		}
+	}
+}
