@@ -25,6 +25,11 @@ fh_southern_passage_send_demand = {
 	else_if = {
 		limit = { NOT = { has_variable = fh_southern_passage_demand_pending } }
 		set_variable = fh_southern_passage_demand_pending
+		# An earlier hold has ended; only the demand's own play may hold now.
+		remove_variable = fh_southern_passage_held
+		remove_variable = fh_southern_passage_hold_play
+		remove_variable = fh_southern_passage_hold_rival
+		remove_variable = fh_southern_passage_hold_ended
 		fh_southern_passage_suspend_preparations = yes
 		trigger_event = { id = fh_southern_passage_system.130 popup = yes }
 		trigger_event = { id = fh_southern_passage_system.132 days = 30 }
@@ -119,6 +124,7 @@ fh_southern_passage_hold_demand_play = {
 	set_variable = { name = fh_southern_passage_hold_play value = $PLAY$ }
 	set_variable = { name = fh_southern_passage_hold_rival value = var:fh_southern_passage_rival }
 	set_variable = fh_southern_passage_held
+	remove_variable = fh_southern_passage_hold_ended
 	fh_southern_passage_suspend_preparations = yes
 }
 
