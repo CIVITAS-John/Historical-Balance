@@ -295,6 +295,7 @@ fh_court_faith_find_sponsor = {
 
 fh_court_faith_nominate = {
 	set_variable = { name = fh_court_faith_nomination_cooldown months = 6 }
+	set_variable = { name = fh_court_faith_active_nomination value = flag:$FAITH$ months = 6 }
 	set_variable = { name = fh_court_faith_$SIDE$_nominee value = rel:$FAITH$ }
 	fh_court_faith_find_sponsor = { BACKING = $BACKING$ RESULT = fh_court_faith_nomination_sponsor }
 	scope:fh_court_faith_nomination_sponsor ?= {

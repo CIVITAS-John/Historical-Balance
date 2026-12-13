@@ -8,6 +8,12 @@
 			fh_taiping_arms_can_send = yes
 		}
 	}
+	selected = {
+		OR = {
+			has_variable = fh_taiping_arms_treaty
+			has_variable = fh_taiping_arms_cooldown
+		}
+	}
 	effect = { hidden_effect = { fh_taiping_send_arms = yes } }
 	ai_chance = { value = 0 }
 }
@@ -20,6 +26,12 @@ fh_taiping_commit_squadron = {
 		custom_tooltip = {
 			text = fh_taiping_commit_squadron_ready
 			fh_taiping_fleet_can_send = yes
+		}
+	}
+	selected = {
+		OR = {
+			has_variable = fh_taiping_fleet_pending
+			has_variable = fh_taiping_fleet_window
 		}
 	}
 	effect = { hidden_effect = { fh_taiping_send_squadron = yes } }
@@ -41,6 +53,7 @@ fh_taiping_donate_ship = {
 			fh_taiping_donation_can_send = yes
 		}
 	}
+	selected = { has_variable = fh_taiping_donation_service }
 	effect = { hidden_effect = { fh_taiping_donate_combat_ship = yes } }
 	ai_chance = { value = 0 }
 }

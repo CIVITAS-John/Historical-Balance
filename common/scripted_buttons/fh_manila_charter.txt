@@ -8,6 +8,7 @@
 		}
 		fh_manila_charter_eligible = yes
 	}
+	selected = { has_variable = fh_manila_charter_pending }
 	effect = {
 		custom_tooltip = fh_manila_charter_offer_tt
 		custom_tooltip = fh_manila_charter_market_terms_tt

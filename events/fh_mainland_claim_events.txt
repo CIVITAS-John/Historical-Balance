@@ -67,7 +67,7 @@ fh_mainland_claim.2 = {
 	cancellation_trigger = { fh_mainland_fork_open = no }
 
 	option = {
-		name = fh_mainland_claim_measured
+		name = fh_mainland_claim.2.measured
 		ai_chance = {
 			base = 80
 			modifier = {
@@ -81,7 +81,7 @@ fh_mainland_claim.2 = {
 	}
 
 	option = {
-		name = fh_mainland_claim_public
+		name = fh_mainland_claim.2.public
 		ai_chance = {
 			base = 0
 			modifier = {

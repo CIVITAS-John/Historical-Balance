@@ -9,5 +9,6 @@
 		}
 	}
 	ai_chance = { value = 0 }
+	selected = { has_variable = fh_mainland_fork_popup }
 	effect = { fh_mainland_show_fork = yes }
 }

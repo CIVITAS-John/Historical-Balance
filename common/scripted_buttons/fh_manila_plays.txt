@@ -25,6 +25,7 @@
 			gold_reserves >= fh_manila_expedition_cost
 		}
 	}
+	selected = { has_variable = fh_manila_expedition_timer }
 	effect = {
 		custom_tooltip = fh_manila_expedition_effect_tt
 		hidden_effect = { fh_manila_provision_expedition_effect = yes }

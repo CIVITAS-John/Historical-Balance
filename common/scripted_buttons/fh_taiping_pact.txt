@@ -17,6 +17,7 @@ fh_taiping_drop_arms = {
 	desc = fh_taiping_drop_arms_desc
 	visible = { fh_taiping_can_prepare = yes has_variable = fh_taiping_pledge_arms }
 	ai_chance = { value = 0 }
+	selected = { has_variable = fh_taiping_pledge_arms }
 	effect = { fh_taiping_toggle_term = { TERM = fh_taiping_pledge_arms ADD = 13 DROP = 14 } }
 }
 
@@ -39,6 +40,7 @@ fh_taiping_drop_fleet = {
 	desc = fh_taiping_drop_fleet_desc
 	visible = { fh_taiping_can_prepare = yes has_variable = fh_taiping_pledge_fleet }
 	ai_chance = { value = 0 }
+	selected = { has_variable = fh_taiping_pledge_fleet }
 	effect = { fh_taiping_toggle_term = { TERM = fh_taiping_pledge_fleet ADD = 15 DROP = 16 } }
 }
 
@@ -61,6 +63,7 @@ fh_taiping_drop_front = {
 	desc = fh_taiping_drop_front_desc
 	visible = { fh_taiping_can_prepare = yes has_variable = fh_taiping_pledge_front }
 	ai_chance = { value = 0 }
+	selected = { has_variable = fh_taiping_pledge_front }
 	effect = { fh_taiping_toggle_term = { TERM = fh_taiping_pledge_front ADD = 17 DROP = 18 } }
 }
 
@@ -77,6 +80,7 @@ fh_taiping_drop_recognition = {
 	desc = fh_taiping_drop_recognition_desc
 	visible = { fh_taiping_can_prepare = yes has_variable = fh_taiping_recognition_offer }
 	ai_chance = { value = 0 }
+	selected = { has_variable = fh_taiping_recognition_offer }
 	effect = { fh_taiping_toggle_term = { TERM = fh_taiping_recognition_offer ADD = 19 DROP = 20 } }
 }
 

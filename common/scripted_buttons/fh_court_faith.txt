@@ -9,6 +9,7 @@
 			any_interest_group = { fh_court_faith_catholic_sponsor = yes }
 		}
 	}
+	selected = { var:fh_court_faith_active_nomination ?= flag:catholic }
 	effect = {
 		fh_court_faith_nominate = {
 			FAITH = catholic
@@ -33,6 +34,7 @@ fh_court_faith_nominate_protestant = {
 			any_interest_group = { fh_court_faith_protestant_sponsor = yes }
 		}
 	}
+	selected = { var:fh_court_faith_active_nomination ?= flag:protestant }
 	effect = {
 		fh_court_faith_nominate = {
 			FAITH = protestant
@@ -54,6 +56,7 @@ fh_court_faith_nominate_confucian = {
 		fh_court_faith_nomination_open = yes
 		any_interest_group = { fh_court_faith_confucian_sponsor = yes }
 	}
+	selected = { var:fh_court_faith_active_nomination ?= flag:confucian }
 	effect = {
 		fh_court_faith_nominate = {
 			FAITH = confucian
@@ -78,6 +81,7 @@ fh_court_faith_nominate_mahayana = {
 			fh_court_faith_taiwan_has_mahayana = yes
 		}
 	}
+	selected = { var:fh_court_faith_active_nomination ?= flag:mahayana }
 	effect = {
 		fh_court_faith_nominate = {
 			FAITH = mahayana

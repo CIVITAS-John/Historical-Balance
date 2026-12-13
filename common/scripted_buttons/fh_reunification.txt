@@ -9,6 +9,7 @@
 		fh_reunification_can_proclaim = yes
 		NOT = { has_variable = fh_reunification_proclamation_pending }
 	}
+	selected = { has_variable = fh_reunification_proclamation_pending }
 	effect = {
 		custom_tooltip = fh_reunification_outcomes_tt
 		hidden_effect = {

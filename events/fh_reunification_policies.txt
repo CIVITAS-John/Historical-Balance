@@ -89,7 +89,7 @@ fh_reunification_policies.2 = {
 		}
 	}
 	option = {
-		name = fh_reunification_defer_policy
+		name = fh_reunification_policies.2.defer
 		default_option = yes
 		ai_chance = { base = 0 }
 		hidden_effect = { remove_variable = fh_reunification_south_audience_pending }

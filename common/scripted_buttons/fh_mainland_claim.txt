@@ -12,6 +12,12 @@
 			fh_mainland_memorial_has_sponsor = yes
 		}
 	}
+	selected = {
+		OR = {
+			fh_mainland_court_action_pending = { ACTION = 1 }
+			var:fh_mainland_court_action_active ?= 1
+		}
+	}
 	effect = {
 		hidden_effect = {
 			fh_mainland_open_court_action = { ACTION = 1 ELIGIBLE = fh_mainland_memorial_has_sponsor }
@@ -38,6 +44,12 @@ fh_hear_strait_merchants = {
 		custom_tooltip = {
 			text = fh_mainland_merchants_have_sponsor_tt
 			fh_mainland_merchants_have_sponsor = yes
+		}
+	}
+	selected = {
+		OR = {
+			fh_mainland_court_action_pending = { ACTION = 2 }
+			var:fh_mainland_court_action_active ?= 2
 		}
 	}
 	effect = {

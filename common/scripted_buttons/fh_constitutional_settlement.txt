@@ -6,6 +6,10 @@
 		fh_constitution_endorsement_open = yes
 		fh_constitution_civic_sponsor = yes
 	}
+	selected = {
+		has_variable = fh_constitution_endorsement_cooldown
+		var:fh_constitution_last_endorsement ?= 1
+	}
 	effect = {
 		custom_tooltip = fh_constitution_endorsement_effect_tt
 		hidden_effect = {
@@ -62,6 +66,10 @@ fh_constitution_invite_zhu = {
 		fh_constitution_endorsement_open = yes
 		fh_constitution_zhu_sponsor = yes
 		fh_constitution_ming_eligible = yes
+	}
+	selected = {
+		has_variable = fh_constitution_endorsement_cooldown
+		var:fh_constitution_last_endorsement ?= 2
 	}
 	effect = {
 		custom_tooltip = fh_constitution_endorsement_effect_tt
@@ -120,6 +128,10 @@ fh_constitution_zheng_petition = {
 	possible = {
 		fh_constitution_endorsement_open = yes
 		fh_constitution_zheng_sponsor = yes
+	}
+	selected = {
+		has_variable = fh_constitution_endorsement_cooldown
+		var:fh_constitution_last_endorsement ?= 3
 	}
 	effect = {
 		custom_tooltip = fh_constitution_endorsement_effect_tt

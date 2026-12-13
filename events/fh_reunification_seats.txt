@@ -130,7 +130,7 @@ fh_reunification_seats.2 = {
 	}
 
 	option = {
-		name = fh_reunification_keep_taiwan
+		name = fh_reunification_seats.2.taiwan
 		trigger = { fh_reunification_can_keep_taiwan = { AUDIENCE = national } }
 		custom_tooltip = fh_reunification_keep_taiwan_tt
 		hidden_effect = { fh_reunification_keep_taiwan = { AUDIENCE = national } }
@@ -143,7 +143,7 @@ fh_reunification_seats.2 = {
 	}
 
 	option = {
-		name = fh_reunification_confirm_capital
+		name = fh_reunification_seats.2.confirm
 		trigger = {
 			fh_reunification_can_confirm_seat = { AUDIENCE = national }
 			NOT = { fh_reunification_can_keep_taiwan = { AUDIENCE = national } }
@@ -192,7 +192,7 @@ fh_reunification_seats.2 = {
 	}
 
 	option = {
-		name = fh_reunification_defer_seat
+		name = fh_reunification_seats.2.defer
 		default_option = yes
 		ai_chance = { base = 1 }
 		hidden_effect = { remove_variable = fh_reunification_seat_audience_pending }
