@@ -166,32 +166,56 @@ fh_court_faith_settle = {
 }
 
 fh_court_faith_update_devout_profile = {
+	if = {
+		limit = { country_has_state_religion = rel:confucian }
+		set_variable = { name = fh_court_faith_devout_profile value = rel:confucian }
+	}
+	else_if = {
+		limit = { country_has_state_religion = rel:mahayana }
+		set_variable = { name = fh_court_faith_devout_profile value = rel:mahayana }
+	}
+	else_if = {
+		limit = { country_has_state_religion = rel:protestant }
+		set_variable = { name = fh_court_faith_devout_profile value = rel:protestant }
+	}
+	else = {
+		set_variable = { name = fh_court_faith_devout_profile value = rel:catholic }
+	}
+	fh_court_faith_apply_devout_profile = yes
+}
+
+# Reads the stored profile, so reapplying it never changes the Devout identity.
+fh_court_faith_apply_devout_profile = {
 	ig:ig_devout ?= {
 		if = {
-			limit = { owner = { country_has_state_religion = rel:confucian } }
+			limit = { owner = { var:fh_court_faith_devout_profile ?= rel:confucian } }
 			set_interest_group_name = fh_ig_ritual_academies
-			owner = { set_variable = { name = fh_court_faith_devout_profile value = rel:confucian } }
 			set_ig_trait = ig_trait:fh_ig_trait_religious_petitions
 			set_ig_trait = ig_trait:fh_ig_trait_county_schools
 			set_ig_trait = ig_trait:fh_ig_trait_keepers_of_the_rites
 		}
 		else_if = {
-			limit = { owner = { country_has_state_religion = rel:mahayana } }
+			limit = { owner = { var:fh_court_faith_devout_profile ?= rel:mahayana } }
 			set_interest_group_name = fh_ig_buddhist_temples
-			owner = { set_variable = { name = fh_court_faith_devout_profile value = rel:mahayana } }
 			set_ig_trait = ig_trait:fh_ig_trait_religious_petitions
 			set_ig_trait = ig_trait:fh_ig_trait_temple_relief
 			set_ig_trait = ig_trait:fh_ig_trait_mediators_of_the_villages
 		}
-		else = {
+		else_if = {
+			limit = {
+				owner = {
+					OR = {
+						var:fh_court_faith_devout_profile ?= rel:protestant
+						var:fh_court_faith_devout_profile ?= rel:catholic
+					}
+				}
+			}
 			if = {
-				limit = { owner = { country_has_state_religion = rel:protestant } }
+				limit = { owner = { var:fh_court_faith_devout_profile ?= rel:protestant } }
 				set_interest_group_name = fh_ig_reformed_congregations
-				owner = { set_variable = { name = fh_court_faith_devout_profile value = rel:protestant } }
 			}
 			else = {
 				set_interest_group_name = fh_ig_catholic_missions
-				owner = { set_variable = { name = fh_court_faith_devout_profile value = rel:catholic } }
 			}
 			set_ig_trait = ig_trait:fh_ig_trait_closed_classrooms
 			set_ig_trait = ig_trait:fh_ig_trait_church_schools

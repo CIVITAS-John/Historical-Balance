@@ -8,7 +8,7 @@
  fh_taiping_settlement.1.a: "Honor the terms we can deliver."
  fh_taiping_settlement.1.b: "Let them come for it themselves."
  fh_taiping_settlement.4.t: "Two Courts, One China"
- fh_taiping_settlement.4.d: "The Qing court is gone. The Heavenly Kingdom and Tungning kept their own banners through the war, and neither can now speak for the other. The treaty closes the accounts of their common struggle and leaves the question of China to another day."
+ fh_taiping_settlement.4.d: "The Qing court is gone. The Heavenly Kingdom and $fh_tungning_name$ kept their own banners through the war, and neither can now speak for the other. The treaty closes the accounts of their common struggle and leaves the question of China to another day."
  fh_taiping_settlement.4.a: "The envoys may go home."
  fh_mainland_squadrons_stand_down: "Squadrons Stand Down"
  fh_mainland_squadrons_stand_down_desc: "The court can spend less on the forces it set aside for the mainland, and the dockyard contracts shrink back to a peacetime footing."

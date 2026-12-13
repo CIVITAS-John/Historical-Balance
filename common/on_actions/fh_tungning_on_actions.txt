@@ -65,3 +65,16 @@ fh_tungning_opening = {
 		}
 	}
 }
+
+# A tag change can reset interest group names and traits, so restore Tungning's.
+on_country_formed = {
+	on_actions = { fh_tungning_restore_interest_groups }
+}
+
+fh_tungning_restore_interest_groups = {
+	trigger = { fh_is_tungning_founder = yes }
+	effect = {
+		fh_tungning_name_interest_groups = yes
+		fh_court_faith_apply_devout_profile = yes
+	}
+}

@@ -2,7 +2,7 @@
 REPLACE:lawgroup_church_and_state = {
 	law_group_category = power_structure
 	ideological_opinion_impact = 1.0
-	affected_by_regime_change = yes
+	regime_change_min_progressiveness_difference = 50
 
 	change_allowed_trigger = {
 		custom_tooltip = {
