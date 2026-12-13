@@ -46,18 +46,22 @@ Keep and Separate leave no unrecognized group to penalize. Use the actual settle
 
 ## [Southern Passage](03-dutch-east-indies.md#outcomes)
 
-| Final result | Modifier on Tungning | Duration | Immediate effects |
-| --- | --- | --- | --- |
-| Secure by naval demonstration | **The Southern Route Secured:** +15 prestige; also +10% trade advantage in Tungning’s West Borneo state while Tungning holds a tracked parcel there | 4 years | −5% radicals among Maritime Houses supporters; +5 relations with the rival if it survives. |
-| Secure by enforced goal against the recorded rival | **The Southern Route Secured:** +20 prestige; also +15% trade advantage in eligible West Borneo | 6 years | −5% radicals among southern-expedition Army and Fleet supporters; +2% among Maritime Houses supporters. |
-| Settle below 50 pressure | **The Passage Kept by Accommodation:** +10 prestige | 3 years | −2% radicals among Maritime Houses supporters. |
-| Settle at 50–124 pressure | **Dutch Terms Accepted:** −5 prestige; also −10% trade advantage in Tungning’s West Borneo state while Tungning holds a tracked parcel there | 4 years | +2% radicals among Maritime Houses supporters. |
-| Settle at 125–199 pressure | **A Parcel Ceded:** −10 prestige | 2 years | +2% radicals among Maritime Houses supporters and southern-expedition Army and Fleet supporters. |
-| Settle at 200 pressure | **Dutch Demands Prevail:** −10 prestige | 3 years | +5% radicals among Maritime Houses supporters and southern-expedition Army and Fleet supporters. |
-| Lose all recorded opening grants before a victory | **Southern Outposts Lost:** −10 prestige | 2 years | +5% radicals among Maritime Houses supporters. |
-| No rival qualifies after checking the Dutch fallback, with a grant still held | **Pressure Relieved:** +10 prestige | 2 years | −2% radicals among Maritime Houses supporters. |
+Tungning’s effects come first. The Dutch rival’s effects apply to the rival recorded at settlement; its local effect sits on its West Java state while it owns that state.
 
-A pressure settlement falls due at 200 pressure, on the deadline, or when the recorded conflict ends. Cessions transfer only eligible Lanfang parcels under the [Southern Passage land rule](03-dutch-east-indies.md#outcomes). Apply the same cession aftermath when only tributaries remain and no parcel changes hands.
+| Final result | Modifier on Tungning | Duration | Immediate effects on Tungning | Effect on the Dutch rival |
+| --- | --- | --- | --- | --- |
+| Secure by enforced goal against the recorded rival | **The Southern Route Secured:** +20 prestige; also +15% trade advantage in eligible West Borneo | 6 years | −5% radicals among southern-expedition Army and Fleet supporters; +2% among Maritime Houses supporters. | Native war goal effects only. |
+| Secure by naval demonstration | **The Southern Route Secured:** +15 prestige; also +10% trade advantage in Tungning’s West Borneo state while Tungning holds a tracked parcel there | 4 years | −5% radicals among Maritime Houses supporters. | **Outmatched in the Indies:** −10 prestige for 4 years; +5 relations with Tungning. |
+| Settle below 50 pressure | **The Passage Kept by Accommodation:** +10 prestige | 3 years | −2% radicals among Maritime Houses supporters. | **A Claim Let Drop:** −5 prestige for 3 years. |
+| Dutch demand defeated after a refusal | **The Passage Kept by Accommodation:** +10 prestige | 3 years | −2% radicals among Maritime Houses supporters. | **Outmatched in the Indies:** −10 prestige for 4 years. |
+| Settle at 50–124 pressure | **Dutch Terms Accepted:** −5 prestige; also −20% trade advantage in Tungning’s West Borneo state while Tungning holds a tracked parcel there | 4 years | +2% radicals among Maritime Houses supporters. | **Southern Tolls:** +20% trade advantage in its West Java state for 4 years. |
+| Cede the demanded parcel | **A Parcel Ceded:** −10 prestige | 2 years | +2% radicals among Maritime Houses supporters and southern-expedition Army and Fleet supporters. | Receives the parcel. |
+| Refuse while protected, or when the rival cannot open a play | **Humiliated by the Dutch:** −20% prestige | 5 years | +2% radicals among Maritime Houses supporters and southern-expedition Army and Fleet supporters. | **A Court Humbled:** +10 prestige for 5 years. |
+| Settle at 200 pressure, or West Borneo taken by force | **Dutch Demands Prevail:** −10 prestige | 3 years | +5% radicals among Maritime Houses supporters and southern-expedition Army and Fleet supporters. | Receives the parcels, by settlement or by its war goal. |
+| Lose all recorded opening grants before a victory | **Southern Outposts Lost:** −10 prestige | 2 years | +5% radicals among Maritime Houses supporters. | None. |
+| No rival qualifies after checking the Dutch fallback, with a grant still held | **Pressure Relieved:** +10 prestige | 2 years | −2% radicals among Maritime Houses supporters. | None. |
+
+Cessions transfer only eligible Lanfang parcels under the [Southern Passage land rule](03-dutch-east-indies.md#outcomes). Apply the same cession aftermath when only tributaries remain and no parcel changes hands.
 
 ## [Manila](04-philippines.md#outcomes-ai-and-static-checks)
 

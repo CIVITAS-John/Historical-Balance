@@ -166,3 +166,116 @@ fh_southern_passage_system.108 = {
 	}
 	option = { name = fh_southern_passage_system.acknowledge default_option = yes }
 }
+
+fh_southern_passage_system.109 = {
+	type = country_event
+	placement = root
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+	title = fh_southern_passage_system.109.t
+	event_image = { texture = "gfx/event_pictures/fictional_history/borneo_counting_house.dds" }
+	desc = fh_southern_passage_system.109.d
+	option = { name = fh_southern_passage_system.acknowledge default_option = yes }
+}
+
+fh_southern_passage_system.110 = {
+	type = country_event
+	placement = root
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+	title = fh_southern_passage_system.110.t
+	event_image = { texture = "gfx/event_pictures/fictional_history/southern_passage.dds" }
+	desc = fh_southern_passage_system.110.d
+	option = { name = fh_southern_passage_system.acknowledge default_option = yes }
+}
+
+fh_southern_passage_system.111 = {
+	type = country_event
+	placement = root
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+	title = fh_southern_passage_system.111.t
+	event_image = { texture = "gfx/event_pictures/fictional_history/borneo_counting_house.dds" }
+	desc = fh_southern_passage_system.111.d
+	option = { name = fh_southern_passage_system.acknowledge default_option = yes }
+}
+
+# The Dutch demand a parcel. Ceding is the default; the timeout below cedes.
+fh_southern_passage_system.130 = {
+	type = country_event
+	placement = root
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	title = fh_southern_passage_system.130.t
+	event_image = { texture = "gfx/event_pictures/fictional_history/borneo_counting_house.dds" }
+	desc = fh_southern_passage_system.130.d
+	duration = 3
+
+	cancellation_trigger = {
+		OR = {
+			NOT = { has_variable = fh_southern_passage_demand_pending }
+			fh_southern_passage_open = no
+		}
+	}
+
+	option = {
+		name = fh_southern_passage_system.130.a
+		default_option = yes
+		custom_tooltip = fh_southern_passage_system.130.a_tt
+		ai_chance = {
+			base = 1
+		}
+		hidden_effect = { fh_southern_passage_cede_demand = yes }
+	}
+
+	option = {
+		name = fh_southern_passage_system.130.b
+		trigger = {
+			has_variable = fh_southern_passage_demand_pending
+			fh_southern_passage_open = yes
+		}
+		if = {
+			limit = { fh_southern_passage_court_protected = yes }
+			custom_tooltip = fh_southern_passage_system.130.b_protected_tt
+		}
+		else_if = {
+			limit = { fh_southern_passage_can_press_demand = yes }
+			custom_tooltip = fh_southern_passage_system.130.b_play_tt
+		}
+		else = { custom_tooltip = fh_southern_passage_system.130.b_blocked_tt }
+		ai_chance = {
+			base = 0
+			modifier = {
+				trigger = { fh_southern_passage_ai_refuses_demand = yes }
+				add = 10
+			}
+		}
+		hidden_effect = { fh_southern_passage_refuse_demand = yes }
+	}
+}
+
+# The day after a refusal: settle as humiliation if no Dutch play was recorded.
+fh_southern_passage_system.131 = {
+	type = country_event
+	hidden = yes
+	trigger = {
+		fh_southern_passage_open = yes
+		has_variable = fh_southern_passage_demand_refused
+	}
+	immediate = {
+		fh_southern_passage_find_demand_play = yes
+		if = {
+			limit = { NOT = { has_variable = fh_southern_passage_held } }
+			remove_variable = fh_southern_passage_demand_refused
+			fh_southern_passage_resolve = { RESULT = 9 }
+		}
+		else = { fh_southern_passage_queue_reconcile = yes }
+	}
+}
+
+# An unanswered demand is ceded.
+fh_southern_passage_system.132 = {
+	type = country_event
+	hidden = yes
+	trigger = {
+		fh_southern_passage_open = yes
+		has_variable = fh_southern_passage_demand_pending
+	}
+	immediate = { fh_southern_passage_cede_demand = yes }
+}

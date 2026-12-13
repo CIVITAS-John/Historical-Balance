@@ -193,9 +193,20 @@ fh_southern_passage_reconcile = {
 				OR = {
 					AND = { has_variable = fh_southern_passage_held fh_southern_passage_hold_active = yes }
 					fh_southern_passage_pending_rival_transfer = yes
+					has_variable = fh_southern_passage_demand_pending
+					# A refused demand's play is recorded or abandoned by the next day.
+					AND = {
+						has_variable = fh_southern_passage_demand_refused
+						NOT = { has_variable = fh_southern_passage_held }
+					}
 				}
 			}
 			remove_variable = fh_southern_passage_month_due
+		}
+		else_if = {
+			# The Dutch play may have taken every grant; settle it as a war first.
+			limit = { has_variable = fh_southern_passage_demand_refused }
+			fh_southern_passage_settle_demand_play = yes
 		}
 		else_if = {
 			limit = { fh_southern_passage_has_grant = no }

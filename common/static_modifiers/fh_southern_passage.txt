@@ -75,7 +75,38 @@ fh_southern_passage_terms_modifier = {
 
 fh_southern_passage_dutch_tolls = {
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds"
-	state_trade_advantage_mult = -0.10
+	state_trade_advantage_mult = -0.20
+}
+
+fh_southern_passage_humiliated_modifier = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	country_prestige_mult = -0.20
+}
+
+fh_southern_passage_demand_defeated_modifier = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_prestige_add = 10
+}
+
+# On the Dutch rival.
+fh_southern_passage_southern_tolls = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds"
+	state_trade_advantage_mult = 0.20
+}
+
+fh_southern_passage_claim_dropped_modifier = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	country_prestige_add = -5
+}
+
+fh_southern_passage_outmatched_modifier = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	country_prestige_add = -10
+}
+
+fh_southern_passage_court_humbled_modifier = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_prestige_add = 10
 }
 
 fh_southern_passage_partial_concede_modifier = {

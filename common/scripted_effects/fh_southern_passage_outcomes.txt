@@ -11,13 +11,129 @@ fh_southern_passage_settle_due = {
 	}
 	else_if = {
 		limit = { fh_southern_passage_pressure_below = { VALUE = 200 } }
-		fh_southern_passage_resolve = { RESULT = 8 }
+		fh_southern_passage_send_demand = yes
 	}
 	else = { fh_southern_passage_resolve = { RESULT = 5 } }
 }
 
+# The dispute stays due while the court answers; reconciliation waits for it.
+fh_southern_passage_send_demand = {
+	if = {
+		limit = { fh_southern_passage_has_parcel = no }
+		fh_southern_passage_resolve = { RESULT = 8 }
+	}
+	else_if = {
+		limit = { NOT = { has_variable = fh_southern_passage_demand_pending } }
+		set_variable = fh_southern_passage_demand_pending
+		fh_southern_passage_suspend_preparations = yes
+		trigger_event = { id = fh_southern_passage_system.130 popup = yes }
+		trigger_event = { id = fh_southern_passage_system.132 days = 30 }
+	}
+}
+
+fh_southern_passage_cede_demand = {
+	if = {
+		limit = {
+			fh_southern_passage_open = yes
+			has_variable = fh_southern_passage_demand_pending
+		}
+		remove_variable = fh_southern_passage_demand_pending
+		fh_southern_passage_resolve = { RESULT = 8 }
+	}
+}
+
+fh_southern_passage_refuse_demand = {
+	if = {
+		limit = {
+			fh_southern_passage_open = yes
+			has_variable = fh_southern_passage_demand_pending
+		}
+		remove_variable = fh_southern_passage_demand_pending
+		if = {
+			limit = {
+				OR = {
+					fh_southern_passage_rival_valid = no
+					fh_southern_passage_has_grant = no
+				}
+			}
+			# Let reconciliation close on the lost rival or grants.
+			fh_southern_passage_queue_reconcile = yes
+		}
+		else_if = {
+			limit = { fh_southern_passage_has_parcel = no }
+			fh_southern_passage_resolve = { RESULT = 8 }
+		}
+		else_if = {
+			limit = {
+				fh_southern_passage_court_protected = no
+				fh_southern_passage_can_press_demand = yes
+			}
+			fh_southern_passage_open_demand_play = yes
+		}
+		else = { fh_southern_passage_resolve = { RESULT = 9 } }
+	}
+}
+
+fh_southern_passage_open_demand_play = {
+	random_scope_state = {
+		limit = { fh_southern_passage_demand_state = yes }
+		save_scope_as = fh_southern_passage_demand_target
+	}
+	save_scope_as = fh_southern_passage_demand_court
+	set_variable = fh_southern_passage_demand_refused
+	var:fh_southern_passage_rival = {
+		create_diplomatic_play = {
+			name = fh_southern_passage_demand_play
+			type = dp_conquer_state
+			target_country = scope:fh_southern_passage_demand_court
+			target_state = scope:fh_southern_passage_demand_target
+		}
+	}
+	fh_southern_passage_find_demand_play = yes
+	# The play-start callback also records it; settle a play that never opened.
+	trigger_event = { id = fh_southern_passage_system.131 days = 1 }
+}
+
+fh_southern_passage_find_demand_play = {
+	if = {
+		limit = {
+			has_variable = fh_southern_passage_demand_refused
+			NOT = { has_variable = fh_southern_passage_held }
+		}
+		random_diplomatic_play = {
+			limit = {
+				initiator_is = global_var:fh_tungning_founder.var:fh_southern_passage_rival
+				target_is = global_var:fh_tungning_founder
+			}
+			save_scope_as = fh_southern_passage_demand_play_scope
+		}
+		if = {
+			limit = { exists = scope:fh_southern_passage_demand_play_scope }
+			fh_southern_passage_hold_demand_play = { PLAY = scope:fh_southern_passage_demand_play_scope }
+		}
+	}
+}
+
+# Founder scope. The refused demand's play becomes the conflict hold.
+fh_southern_passage_hold_demand_play = {
+	set_variable = { name = fh_southern_passage_hold_play value = $PLAY$ }
+	set_variable = { name = fh_southern_passage_hold_rival value = var:fh_southern_passage_rival }
+	set_variable = fh_southern_passage_held
+	fh_southern_passage_suspend_preparations = yes
+}
+
+# After the refused demand's play ends: defeated if a tracked parcel survives.
+fh_southern_passage_settle_demand_play = {
+	if = {
+		limit = { fh_southern_passage_has_parcel = yes }
+		fh_southern_passage_resolve = { RESULT = 10 }
+	}
+	else = { fh_southern_passage_resolve = { RESULT = 11 } }
+}
+
 # 1 permanent goal; 2 no grants; 3 no rival; 4 demonstration; 5 full concession;
-# 6 accommodation; 7 Dutch terms; 8 one parcel ceded.
+# 6 accommodation; 7 Dutch terms; 8 one parcel ceded; 9 humiliated after refusal;
+# 10 Dutch demand defeated; 11 West Borneo taken by force.
 fh_southern_passage_resolve = {
 	if = {
 		limit = { fh_southern_passage_open = yes }
@@ -60,12 +176,14 @@ fh_southern_passage_resolve = {
 				limit = { var:fh_southern_passage_rival ?= { is_country_alive = yes } }
 				change_relations = { country = var:fh_southern_passage_rival value = 5 }
 			}
+			fh_southern_passage_rival_modifier = { MODIFIER = fh_southern_passage_outmatched_modifier YEARS = 4 }
 			trigger_event = { id = fh_southern_passage_system.104 popup = yes }
 		}
 		else_if = {
 			limit = { $RESULT$ = 6 }
 			add_modifier = { name = fh_southern_passage_accommodated_modifier years = 3 }
 			fh_southern_passage_maritime_radicals = { CHANGE = fh_mainland_remove_small_radicals }
+			fh_southern_passage_rival_modifier = { MODIFIER = fh_southern_passage_claim_dropped_modifier YEARS = 3 }
 			trigger_event = { id = fh_southern_passage_system.106 popup = yes }
 		}
 		else_if = {
@@ -73,20 +191,40 @@ fh_southern_passage_resolve = {
 			add_modifier = { name = fh_southern_passage_terms_modifier years = 4 }
 			fh_southern_passage_add_aftermath = { MODIFIER = fh_southern_passage_dutch_tolls YEARS = 4 }
 			fh_southern_passage_maritime_radicals = { CHANGE = small_radicals }
+			fh_southern_passage_add_southern_tolls = yes
 			trigger_event = { id = fh_southern_passage_system.107 popup = yes }
 		}
 		else_if = {
 			limit = { $RESULT$ = 8 }
 			add_modifier = { name = fh_southern_passage_partial_concede_modifier years = 2 }
-			fh_southern_passage_maritime_radicals = { CHANGE = small_radicals }
-			fh_southern_passage_southern_radicals = { CHANGE = small_radicals }
+			fh_southern_passage_cession_radicals = { CHANGE = small_radicals }
 			fh_southern_passage_cede_parcels = { MAX = 1 }
 			trigger_event = { id = fh_southern_passage_system.108 popup = yes }
 		}
+		else_if = {
+			limit = { $RESULT$ = 9 }
+			add_modifier = { name = fh_southern_passage_humiliated_modifier years = 5 }
+			fh_southern_passage_cession_radicals = { CHANGE = small_radicals }
+			fh_southern_passage_rival_modifier = { MODIFIER = fh_southern_passage_court_humbled_modifier YEARS = 5 }
+			trigger_event = { id = fh_southern_passage_system.109 popup = yes }
+		}
+		else_if = {
+			limit = { $RESULT$ = 10 }
+			add_modifier = { name = fh_southern_passage_demand_defeated_modifier years = 3 }
+			fh_southern_passage_maritime_radicals = { CHANGE = fh_mainland_remove_small_radicals }
+			fh_southern_passage_rival_modifier = { MODIFIER = fh_southern_passage_outmatched_modifier YEARS = 4 }
+			trigger_event = { id = fh_southern_passage_system.110 popup = yes }
+		}
+		else_if = {
+			limit = { $RESULT$ = 11 }
+			# The Dutch war goal has already moved the land.
+			add_modifier = { name = fh_southern_passage_concede_modifier years = 3 }
+			fh_southern_passage_cession_radicals = { CHANGE = medium_radicals }
+			trigger_event = { id = fh_southern_passage_system.111 popup = yes }
+		}
 		else = {
 			add_modifier = { name = fh_southern_passage_concede_modifier years = 3 }
-			fh_southern_passage_maritime_radicals = { CHANGE = medium_radicals }
-			fh_southern_passage_southern_radicals = { CHANGE = medium_radicals }
+			fh_southern_passage_cession_radicals = { CHANGE = medium_radicals }
 			fh_southern_passage_cede_parcels = { MAX = 3 }
 			trigger_event = { id = fh_southern_passage_system.105 popup = yes }
 		}
@@ -106,6 +244,8 @@ fh_southern_passage_resolve = {
 		remove_variable = fh_southern_passage_due_fallback_play
 		remove_variable = fh_southern_passage_month_due
 		remove_variable = fh_southern_passage_irreversible_goal
+		remove_variable = fh_southern_passage_demand_pending
+		remove_variable = fh_southern_passage_demand_refused
 		fh_southern_passage_clear_goal_candidate = yes
 	}
 }
@@ -175,6 +315,58 @@ fh_southern_passage_southern_radicals = {
 	if = {
 		limit = { fh_mainland_officers_southern = yes }
 		add_radicals = { interest_group = ig:ig_armed_forces value = $CHANGE$ }
+	}
+}
+
+# Losing or being humbled over the parcels angers the Maritime Houses, the
+# whole Army and Fleet, and the Hakka, whose kongsi settled West Borneo.
+fh_southern_passage_cession_radicals = {
+	fh_southern_passage_maritime_radicals = { CHANGE = $CHANGE$ }
+	if = {
+		limit = { exists = ig:ig_armed_forces }
+		add_radicals = { interest_group = ig:ig_armed_forces value = $CHANGE$ }
+	}
+	add_radicals = { culture = cu:hakka value = $CHANGE$ }
+}
+
+fh_southern_passage_rival_modifier = {
+	var:fh_southern_passage_rival ?= {
+		if = {
+			limit = { is_country_alive = yes }
+			add_modifier = { name = $MODIFIER$ years = $YEARS$ }
+		}
+	}
+}
+
+# The rival's tolls sit on its own West Java state and leave with it.
+fh_southern_passage_add_southern_tolls = {
+	var:fh_southern_passage_rival ?= {
+		if = {
+			limit = { is_country_alive = yes }
+			save_scope_as = fh_southern_passage_tolls_holder
+			every_scope_state = {
+				limit = {
+					state_region = s:STATE_WEST_JAVA
+					is_treaty_port = no
+				}
+				add_modifier = { name = fh_southern_passage_southern_tolls years = 4 }
+			}
+		}
+	}
+	if = {
+		limit = { exists = scope:fh_southern_passage_tolls_holder }
+		set_variable = { name = fh_southern_passage_tolls_holder value = scope:fh_southern_passage_tolls_holder years = 4 }
+	}
+}
+
+# State scope.
+fh_southern_passage_clean_southern_tolls = {
+	if = {
+		limit = {
+			has_modifier = fh_southern_passage_southern_tolls
+			NOT = { owner ?= global_var:fh_tungning_founder.var:fh_southern_passage_tolls_holder }
+		}
+		remove_modifier = fh_southern_passage_southern_tolls
 	}
 }
 

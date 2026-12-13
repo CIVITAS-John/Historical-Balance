@@ -6,7 +6,10 @@
 
 fh_southern_passage_active = {
 	fh_southern_passage_open = yes
-	NOT = { has_variable = fh_southern_passage_held }
+	NOR = {
+		has_variable = fh_southern_passage_held
+		has_variable = fh_southern_passage_demand_pending
+	}
 	fh_southern_passage_rival_valid = yes
 	fh_southern_passage_has_grant = yes
 }
@@ -174,9 +177,59 @@ fh_southern_passage_naval_ready = {
 
 fh_southern_passage_can_finish_demonstration = {
 	has_variable = fh_southern_passage_deadline
-	var:fh_southern_passage_month_checks <= 36
+	var:fh_southern_passage_month_checks <= 96
 }
 
 fh_southern_passage_pressure_below = {
 	je:fh_je_southern_passage ?= { "scripted_bar_progress(fh_southern_passage_pressure)" < $VALUE$ }
+}
+
+# A court whose direct overlord is a major or great power cannot be pressed by force.
+fh_southern_passage_court_protected = {
+	overlord ?= { country_rank >= rank_value:major_power }
+}
+
+fh_southern_passage_demand_state = {
+	fh_southern_passage_borneo_parcel_state = yes
+	is_treaty_port = no
+}
+
+# Evaluate in the founder's scope. Whether the rival can open a play against it.
+fh_southern_passage_can_press_demand = {
+	fh_southern_passage_rival_valid = yes
+	any_scope_state = { fh_southern_passage_demand_state = yes }
+	var:fh_southern_passage_rival ?= {
+		is_at_war = no
+		NOT = { has_truce_with = prev }
+		NOT = { is_subject_of = prev }
+		NOT = { is_country_type = decentralized }
+		NOT = {
+			any_diplomatic_play = {
+				OR = {
+					initiator_is = prev
+					target_is = prev
+				}
+			}
+		}
+	}
+	is_at_war = no
+	NOT = {
+		any_diplomatic_play = {
+			OR = {
+				initiator_is = prev
+				target_is = prev
+			}
+		}
+	}
+}
+
+# The AI refuses only if refusal cannot cost it land, or it can meet the rival.
+fh_southern_passage_ai_refuses_demand = {
+	OR = {
+		fh_southern_passage_court_protected = yes
+		AND = {
+			fh_southern_passage_own_navy >= fh_southern_passage_dutch_navy
+			var:fh_southern_passage_rival ?= { army_power_projection <= prev.army_power_projection }
+		}
+	}
 }

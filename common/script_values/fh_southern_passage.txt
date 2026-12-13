@@ -10,12 +10,12 @@ fh_southern_passage_demonstration_min_navy = {
 # The Dutch squadron that can be kept in the Indies, not the whole home fleet.
 fh_southern_passage_netherlands_share = {
 	value = naval_power_projection
-	multiply = 0.10
+	multiply = 0.20
 }
 
 fh_southern_passage_netherlands_fallback_share = {
 	value = naval_power_projection
-	multiply = 0.20
+	multiply = 0.40
 }
 
 fh_southern_passage_dutch_navy = {

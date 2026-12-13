@@ -26,11 +26,11 @@
 				set_variable = { name = fh_southern_passage_opening_navy value = naval_power_projection }
 				set_variable = { name = fh_southern_passage_demonstration_streak value = 0 }
 				set_variable = { name = fh_southern_passage_month_checks value = 0 }
-				set_variable = { name = fh_southern_passage_deadline years = 5 }
+				set_variable = { name = fh_southern_passage_deadline years = 10 }
 				add_journal_entry = { type = fh_je_southern_passage }
 				fh_southern_passage_reconcile_grants = yes
 				fh_southern_passage_refresh_borneo = yes
-				trigger_event = { id = fh_southern_passage_system.1 years = 5 }
+				trigger_event = { id = fh_southern_passage_system.1 years = 10 }
 			}
 		}
 		if = {
@@ -162,4 +162,26 @@ fh_southern_passage_clean_borneo = {
 			remove_modifier = fh_southern_passage_merchant_trade
 		}
 	}
+}
+
+# DEI scope, from history: reinforce the colonial squadron the Southern Passage
+# measures. Vanilla gives it one frigate and six troopships.
+fh_southern_passage_dutch_fleet_setup = {
+	random_scope_fleet = {
+		limit = { any_scope_ship = { is_ship_type = ship_type:ship_type_frigate } }
+		save_scope_as = fh_southern_passage_dutch_fleet
+	}
+	if = {
+		limit = { exists = scope:fh_southern_passage_dutch_fleet }
+		fh_southern_passage_add_dutch_ships = { TYPE = ship_type_frigate }
+		fh_southern_passage_add_dutch_ships = { TYPE = ship_type_early_troop_ship }
+	}
+}
+
+fh_southern_passage_add_dutch_ships = {
+	create_ship = { type = ship_type:$TYPE$ fleet = scope:fh_southern_passage_dutch_fleet }
+	create_ship = { type = ship_type:$TYPE$ fleet = scope:fh_southern_passage_dutch_fleet }
+	create_ship = { type = ship_type:$TYPE$ fleet = scope:fh_southern_passage_dutch_fleet }
+	create_ship = { type = ship_type:$TYPE$ fleet = scope:fh_southern_passage_dutch_fleet }
+	create_ship = { type = ship_type:$TYPE$ fleet = scope:fh_southern_passage_dutch_fleet }
 }
