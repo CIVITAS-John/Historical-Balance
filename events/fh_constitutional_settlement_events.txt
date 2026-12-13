@@ -13,7 +13,7 @@ fh_constitution.1 = {
 	cancellation_trigger = { NOT = { fh_constitution_choose_tone = { ROUTE = 1 READY = fh_constitution_republic_ready } } }
 
 	option = {
-		name = fh_constitution_compact
+		name = fh_constitution.1.compact
 		ai_chance = {
 			base = 100
 			modifier = {
@@ -28,7 +28,7 @@ fh_constitution.1 = {
 		hidden_effect = { fh_constitution_confirm = { ROUTE = 1 READY = fh_constitution_republic_ready TONE = 1 } }
 	}
 	option = {
-		name = fh_constitution_proclamation
+		name = fh_constitution.1.proclamation
 		ai_chance = {
 			base = 0
 			modifier = {
@@ -43,7 +43,7 @@ fh_constitution.1 = {
 		hidden_effect = { fh_constitution_confirm = { ROUTE = 1 READY = fh_constitution_republic_ready TONE = 2 } }
 	}
 	option = {
-		name = fh_constitution_defer
+		name = fh_constitution.1.defer
 		default_option = yes
 		ai_chance = { base = 0 }
 		hidden_effect = {
@@ -68,7 +68,7 @@ fh_constitution.2 = {
 	cancellation_trigger = { NOT = { fh_constitution_choose_tone = { ROUTE = 2 READY = fh_constitution_ming_ready } } }
 
 	option = {
-		name = fh_constitution_compact
+		name = fh_constitution.2.compact
 		ai_chance = {
 			base = 100
 			modifier = {
@@ -83,7 +83,7 @@ fh_constitution.2 = {
 		hidden_effect = { fh_constitution_confirm = { ROUTE = 2 READY = fh_constitution_ming_ready TONE = 1 } }
 	}
 	option = {
-		name = fh_constitution_proclamation
+		name = fh_constitution.2.proclamation
 		ai_chance = {
 			base = 0
 			modifier = {
@@ -98,7 +98,7 @@ fh_constitution.2 = {
 		hidden_effect = { fh_constitution_confirm = { ROUTE = 2 READY = fh_constitution_ming_ready TONE = 2 } }
 	}
 	option = {
-		name = fh_constitution_defer
+		name = fh_constitution.2.defer
 		default_option = yes
 		ai_chance = { base = 0 }
 		hidden_effect = {
@@ -123,7 +123,7 @@ fh_constitution.3 = {
 	cancellation_trigger = { NOT = { fh_constitution_choose_tone = { ROUTE = 3 READY = fh_constitution_zheng_ready } } }
 
 	option = {
-		name = fh_constitution_compact
+		name = fh_constitution.3.compact
 		ai_chance = {
 			base = 100
 			modifier = {
@@ -138,7 +138,7 @@ fh_constitution.3 = {
 		hidden_effect = { fh_constitution_confirm = { ROUTE = 3 READY = fh_constitution_zheng_ready TONE = 1 } }
 	}
 	option = {
-		name = fh_constitution_proclamation
+		name = fh_constitution.3.proclamation
 		ai_chance = {
 			base = 0
 			modifier = {
@@ -153,7 +153,7 @@ fh_constitution.3 = {
 		hidden_effect = { fh_constitution_confirm = { ROUTE = 3 READY = fh_constitution_zheng_ready TONE = 2 } }
 	}
 	option = {
-		name = fh_constitution_defer
+		name = fh_constitution.3.defer
 		default_option = yes
 		ai_chance = { base = 0 }
 		hidden_effect = {
@@ -221,7 +221,7 @@ fh_constitution.11 = {
 	cancellation_trigger = { NOT = { fh_constitution_petition_valid = { PETITION = 11 ELIGIBLE = fh_constitution_civic_electorate } } }
 
 	option = {
-		name = fh_constitution_petition_back
+		name = fh_constitution.11.back
 		custom_tooltip = fh_constitution_petition_back_tt
 		ai_chance = {
 			base = 50
@@ -242,7 +242,7 @@ fh_constitution.11 = {
 		}
 	}
 	option = {
-		name = fh_constitution_petition_reject
+		name = fh_constitution.11.reject
 		custom_tooltip = fh_constitution_petition_reject_tt
 		ai_chance = {
 			base = 50
@@ -276,7 +276,7 @@ fh_constitution.12 = {
 	cancellation_trigger = { NOT = { fh_constitution_petition_valid = { PETITION = 12 ELIGIBLE = fh_constitution_ming_eligible } } }
 
 	option = {
-		name = fh_constitution_petition_back
+		name = fh_constitution.12.back
 		custom_tooltip = fh_constitution_petition_back_tt
 		ai_chance = {
 			base = 50
@@ -297,7 +297,7 @@ fh_constitution.12 = {
 		}
 	}
 	option = {
-		name = fh_constitution_petition_reject
+		name = fh_constitution.12.reject
 		custom_tooltip = fh_constitution_petition_reject_tt
 		ai_chance = {
 			base = 50
@@ -331,7 +331,7 @@ fh_constitution.13 = {
 	cancellation_trigger = { NOT = { fh_constitution_petition_valid = { PETITION = 13 ELIGIBLE = fh_constitution_zheng_officers } } }
 
 	option = {
-		name = fh_constitution_petition_back
+		name = fh_constitution.13.back
 		custom_tooltip = fh_constitution_petition_back_tt
 		ai_chance = {
 			base = 50
@@ -352,7 +352,7 @@ fh_constitution.13 = {
 		}
 	}
 	option = {
-		name = fh_constitution_petition_reject
+		name = fh_constitution.13.reject
 		custom_tooltip = fh_constitution_petition_reject_tt
 		ai_chance = {
 			base = 50
@@ -386,7 +386,7 @@ fh_constitution.14 = {
 	cancellation_trigger = { NOT = { fh_constitution_petition_valid = { PETITION = 14 ELIGIBLE = fh_constitution_southern_support } } }
 
 	option = {
-		name = fh_constitution_petition_back
+		name = fh_constitution.14.back
 		custom_tooltip = fh_constitution_petition_back_tt
 		ai_chance = {
 			base = 50
@@ -407,7 +407,7 @@ fh_constitution.14 = {
 		}
 	}
 	option = {
-		name = fh_constitution_petition_reject
+		name = fh_constitution.14.reject
 		custom_tooltip = fh_constitution_petition_reject_tt
 		ai_chance = {
 			base = 50

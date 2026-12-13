@@ -5,7 +5,10 @@
 	start_value = 90
 	min_value = 0
 	max_value = 200
-	default = yes
+	progress_texture = "gfx/interface/progressbar/progressbar_default.dds"
+	background_texture = "gfx/interface/progressbar/progressbar_gold.dds"
+	glow_texture = "gfx/interface/progressbar/progressbar_default_glow.dds"
+	glow_line_texture = "gfx/interface/progressbar/progressbar_default_glow_line.dds"
 	marker = yes
 
 	monthly_progress = {

@@ -63,7 +63,7 @@ fh_manila_petitions.1 = {
 		}
 	}
 	option = {
-		name = fh_manila_petitions.dismiss
+		name = fh_manila_petitions.1.dismiss
 		default_option = yes
 		ai_chance = { base = 0 }
 		hidden_effect = { fh_manila_clear_pending_petition = { PETITION = warehouses } }
@@ -126,7 +126,7 @@ fh_manila_petitions.2 = {
 		ai_chance = { base = 40 }
 	}
 	option = {
-		name = fh_manila_petitions.dismiss
+		name = fh_manila_petitions.2.dismiss
 		default_option = yes
 		ai_chance = {
 			base = 0
@@ -192,7 +192,7 @@ fh_manila_petitions.3 = {
 		}
 	}
 	option = {
-		name = fh_manila_petitions.dismiss
+		name = fh_manila_petitions.3.dismiss
 		default_option = yes
 		ai_chance = { base = 0 }
 		hidden_effect = { fh_manila_clear_pending_petition = { PETITION = sisters } }

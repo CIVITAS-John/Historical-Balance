@@ -28,7 +28,10 @@ fh_court_faith_nominate_protestant = {
 	visible = { fh_court_faith_debate_active = yes }
 	possible = {
 		fh_court_faith_nomination_open = yes
-		any_interest_group = { fh_court_faith_protestant_sponsor = yes }
+		OR = {
+			fh_court_faith_protestant_overlord = yes
+			any_interest_group = { fh_court_faith_protestant_sponsor = yes }
+		}
 	}
 	effect = {
 		fh_court_faith_nominate = {

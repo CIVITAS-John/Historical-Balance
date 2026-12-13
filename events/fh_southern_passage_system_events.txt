@@ -34,7 +34,7 @@ fh_southern_passage_system.50 = {
 	title = fh_southern_passage_system.50.t
 	event_image = { texture = "gfx/event_pictures/fictional_history/borneo_counting_house.dds" }
 	desc = fh_southern_passage_system.50.d
-	option = { name = fh_southern_passage_system.acknowledge default_option = yes }
+	option = { name = fh_southern_passage_system.50.a default_option = yes }
 }
 
 fh_southern_passage_system.125 = {
@@ -44,7 +44,7 @@ fh_southern_passage_system.125 = {
 	title = fh_southern_passage_system.125.t
 	event_image = { texture = "gfx/event_pictures/fictional_history/borneo_counting_house.dds" }
 	desc = fh_southern_passage_system.125.d
-	option = { name = fh_southern_passage_system.acknowledge default_option = yes }
+	option = { name = fh_southern_passage_system.125.a default_option = yes }
 }
 
 fh_southern_passage_system.101 = {
@@ -62,7 +62,7 @@ fh_southern_passage_system.101 = {
 			desc = fh_southern_passage_system.101.d
 		}
 	}
-	option = { name = fh_southern_passage_system.acknowledge default_option = yes }
+	option = { name = fh_southern_passage_system.101.a default_option = yes }
 }
 
 fh_southern_passage_system.102 = {
@@ -72,7 +72,7 @@ fh_southern_passage_system.102 = {
 	title = fh_southern_passage_system.102.t
 	event_image = { texture = "gfx/event_pictures/fictional_history/borneo_counting_house.dds" }
 	desc = fh_southern_passage_system.102.d
-	option = { name = fh_southern_passage_system.acknowledge default_option = yes }
+	option = { name = fh_southern_passage_system.102.a default_option = yes }
 }
 
 fh_southern_passage_system.103 = {
@@ -82,7 +82,7 @@ fh_southern_passage_system.103 = {
 	title = fh_southern_passage_system.103.t
 	event_image = { texture = "gfx/event_pictures/fictional_history/southern_passage.dds" }
 	desc = fh_southern_passage_system.103.d
-	option = { name = fh_southern_passage_system.acknowledge default_option = yes }
+	option = { name = fh_southern_passage_system.103.a default_option = yes }
 }
 
 fh_southern_passage_system.104 = {
@@ -100,7 +100,7 @@ fh_southern_passage_system.104 = {
 			desc = fh_southern_passage_system.104.d
 		}
 	}
-	option = { name = fh_southern_passage_system.acknowledge default_option = yes }
+	option = { name = fh_southern_passage_system.104.a default_option = yes }
 }
 
 fh_southern_passage_system.105 = {
@@ -118,7 +118,7 @@ fh_southern_passage_system.105 = {
 			desc = fh_southern_passage_system.105.d
 		}
 	}
-	option = { name = fh_southern_passage_system.acknowledge default_option = yes }
+	option = { name = fh_southern_passage_system.105.a default_option = yes }
 }
 
 fh_southern_passage_system.106 = {
@@ -128,7 +128,7 @@ fh_southern_passage_system.106 = {
 	title = fh_southern_passage_system.106.t
 	event_image = { texture = "gfx/event_pictures/fictional_history/southern_passage.dds" }
 	desc = fh_southern_passage_system.106.d
-	option = { name = fh_southern_passage_system.acknowledge default_option = yes }
+	option = { name = fh_southern_passage_system.106.a default_option = yes }
 }
 
 fh_southern_passage_system.107 = {
@@ -146,7 +146,7 @@ fh_southern_passage_system.107 = {
 			desc = fh_southern_passage_system.107.d
 		}
 	}
-	option = { name = fh_southern_passage_system.acknowledge default_option = yes }
+	option = { name = fh_southern_passage_system.107.a default_option = yes }
 }
 
 fh_southern_passage_system.108 = {
@@ -164,7 +164,7 @@ fh_southern_passage_system.108 = {
 			desc = fh_southern_passage_system.108.d
 		}
 	}
-	option = { name = fh_southern_passage_system.acknowledge default_option = yes }
+	option = { name = fh_southern_passage_system.108.a default_option = yes }
 }
 
 fh_southern_passage_system.109 = {
@@ -174,7 +174,7 @@ fh_southern_passage_system.109 = {
 	title = fh_southern_passage_system.109.t
 	event_image = { texture = "gfx/event_pictures/fictional_history/borneo_counting_house.dds" }
 	desc = fh_southern_passage_system.109.d
-	option = { name = fh_southern_passage_system.acknowledge default_option = yes }
+	option = { name = fh_southern_passage_system.109.a default_option = yes }
 }
 
 fh_southern_passage_system.110 = {
@@ -184,7 +184,7 @@ fh_southern_passage_system.110 = {
 	title = fh_southern_passage_system.110.t
 	event_image = { texture = "gfx/event_pictures/fictional_history/southern_passage.dds" }
 	desc = fh_southern_passage_system.110.d
-	option = { name = fh_southern_passage_system.acknowledge default_option = yes }
+	option = { name = fh_southern_passage_system.110.a default_option = yes }
 }
 
 fh_southern_passage_system.111 = {
@@ -194,7 +194,7 @@ fh_southern_passage_system.111 = {
 	title = fh_southern_passage_system.111.t
 	event_image = { texture = "gfx/event_pictures/fictional_history/borneo_counting_house.dds" }
 	desc = fh_southern_passage_system.111.d
-	option = { name = fh_southern_passage_system.acknowledge default_option = yes }
+	option = { name = fh_southern_passage_system.111.a default_option = yes }
 }
 
 # The Dutch demand a parcel. Ceding is the default; the timeout below cedes.

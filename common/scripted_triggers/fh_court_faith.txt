@@ -114,6 +114,17 @@ fh_court_faith_christian_overlord = {
 	overlord ?= { religion = { has_discrimination_trait = heritage_christian } }
 }
 
+# Any non-Catholic Christian overlord counts as a Protestant patron.
+fh_court_faith_protestant_overlord = {
+	is_subject = yes
+	overlord ?= {
+		religion = {
+			has_discrimination_trait = heritage_christian
+			NOT = { this = rel:catholic }
+		}
+	}
+}
+
 fh_court_faith_can_answer_event = {
 	fh_court_faith_debate_active = yes
 	var:fh_court_faith_pending_event ?= $EVENT$

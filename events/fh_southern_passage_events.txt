@@ -74,7 +74,7 @@ fh_southern_passage_action.11 = {
 	}
 
 	option = {
-		name = fh_southern_passage_action.dismiss
+		name = fh_southern_passage_action.11.dismiss
 		default_option = yes
 		ai_chance = { base = 1 }
 		hidden_effect = {
@@ -179,7 +179,7 @@ fh_southern_passage_action.12 = {
 	}
 
 	option = {
-		name = fh_southern_passage_action.dismiss
+		name = fh_southern_passage_action.12.dismiss
 		default_option = yes
 		ai_chance = { base = 1 }
 		hidden_effect = {

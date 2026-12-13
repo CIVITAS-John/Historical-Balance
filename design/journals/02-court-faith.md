@@ -36,13 +36,13 @@ The four nominations share a six-month cooldown. Give the qualifying domestic sp
 | Nominate | Backing | Opposition |
 | --- | --- | --- |
 | Catholic | Governing Catholic Missions, or the active Manila Compact | Ming Estates |
-| Protestant | A governing Reformer or Market Liberal; or the governing School of Practical Learning with a Taiwan university | Catholic Missions |
+| Protestant | A governing Reformer or Market Liberal; the governing School of Practical Learning with a Taiwan university; or a direct overlord whose state religion is Christian but not Catholic | Catholic Missions |
 | Confucian | Governing Ming Estates or a governing Traditionalist | Catholic Missions |
 | Mahayana Buddhist | A governing Traditionalist or at least 10% Mahayana Buddhist population in Tungning’s Taiwan | Catholic Missions |
 
 - **Hear the Missions** adds **+12** and nominates Catholicism or Protestantism. For six months, Taiwan gains 5 percentage points of education access and Tungning loses 5% bureaucracy to oversight of mission schools.
 - **Consult the Academies and Temples** adds **−12** and nominates Confucianism or Mahayana Buddhism. For six months, Tungning gains 5% bureaucracy from local academies and loses 5% technology spread.
-- The Manila Compact or the Buddhist population can sponsor a nomination without a domestic group.
+- The Manila Compact, a non-Catholic Christian overlord, or the Buddhist population can sponsor a nomination without a domestic group.
 
 ## Court events
 

@@ -27,7 +27,7 @@ fh_mainland_court.1 = {
 		}
 	}
 	option = {
-		name = fh_mainland_court.cancel
+		name = fh_mainland_court.1.cancel
 		default_option = yes
 		ai_chance = { base = 0 }
 		hidden_effect = { fh_mainland_cancel_court_action = { ACTION = 1 } }
@@ -61,7 +61,7 @@ fh_mainland_court.2 = {
 		}
 	}
 	option = {
-		name = fh_mainland_court.cancel
+		name = fh_mainland_court.2.cancel
 		default_option = yes
 		ai_chance = { base = 0 }
 		hidden_effect = { fh_mainland_cancel_court_action = { ACTION = 2 } }

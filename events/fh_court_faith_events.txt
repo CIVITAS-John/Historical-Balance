@@ -123,7 +123,7 @@ fh_court_faith.11 = {
 		}
 	}
 	option = {
-		name = fh_court_faith_event_no_response
+		name = fh_court_faith.11.dismiss
 		default_option = yes
 		ai_chance = { base = 0 }
 	}
@@ -181,7 +181,7 @@ fh_court_faith.12 = {
 		}
 	}
 	option = {
-		name = fh_court_faith_event_no_response
+		name = fh_court_faith.12.dismiss
 		default_option = yes
 		ai_chance = { base = 0 }
 	}
@@ -245,7 +245,7 @@ fh_court_faith.13 = {
 		}
 	}
 	option = {
-		name = fh_court_faith_event_no_response
+		name = fh_court_faith.13.dismiss
 		default_option = yes
 		ai_chance = { base = 0 }
 	}
@@ -296,7 +296,7 @@ fh_court_faith.14 = {
 		}
 	}
 	option = {
-		name = fh_court_faith_event_no_response
+		name = fh_court_faith.14.dismiss
 		default_option = yes
 		ai_chance = { base = 0 }
 	}
@@ -347,7 +347,7 @@ fh_court_faith.15 = {
 		}
 	}
 	option = {
-		name = fh_court_faith_event_no_response
+		name = fh_court_faith.15.dismiss
 		default_option = yes
 		ai_chance = { base = 0 }
 	}
@@ -409,7 +409,7 @@ fh_court_faith.16 = {
 		}
 	}
 	option = {
-		name = fh_court_faith_event_no_response
+		name = fh_court_faith.16.dismiss
 		default_option = yes
 		ai_chance = { base = 0 }
 	}
