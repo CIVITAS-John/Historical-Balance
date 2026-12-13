@@ -63,6 +63,26 @@ fh_southern_passage_secured_goal_trade = {
 	state_trade_advantage_mult = 0.15
 }
 
+fh_southern_passage_accommodated_modifier = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_prestige_add = 10
+}
+
+fh_southern_passage_terms_modifier = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	country_prestige_add = -5
+}
+
+fh_southern_passage_dutch_tolls = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds"
+	state_trade_advantage_mult = -0.10
+}
+
+fh_southern_passage_partial_concede_modifier = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	country_prestige_add = -10
+}
+
 fh_southern_passage_concede_modifier = {
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
 	country_prestige_add = -10

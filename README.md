@@ -16,7 +16,7 @@ All departures first look for a suitable port in Tungning's overseas provinces, 
 
 **The Claim Across the Strait** opens in 1836. The council can hear the Ming memorials or the Strait merchants, and each hearing opens an event for the court to answer. Reasserting the claim opens the mainland campaign. Renouncing it first tests whether Qing will accept a tributary and trade settlement; if the Taiping Rebellion starts while the claim is unsettled, the court faces a different choice.
 
-**The Southern Passage** opens after the first week if Tungning still holds an opening grant and has a Dutch rival. The court can lower export tariffs to buy time, sustain a naval demonstration, or enforce a qualifying demand in Indonesia. If the dispute ends in concessions, only the tracked West Borneo parcels can change hands.
+**The Southern Passage** opens after the first week if Tungning still holds an opening grant and has a Dutch rival. The court can lower export tariffs to buy time, sustain a naval demonstration, or enforce a qualifying demand in Indonesia. Otherwise the dispute settles by the Dutch pressure it has reached: low pressure ends in accommodation, moderate pressure in Dutch tolls, and high pressure in the loss of one or all of the tracked West Borneo parcels.
 
 **The Manila Question** gives Tungning eight years from the moment an independent Philippines holds Manila. Offer protection with Manila's market intact, seek submission through ordinary diplomacy, or use a diplomatic play to pursue direct rule. A qualifying conflict already underway can outlast the deadline.
 

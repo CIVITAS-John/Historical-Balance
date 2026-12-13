@@ -1,4 +1,23 @@
-﻿# 1 permanent goal; 2 no grants; 3 no rival; 4 demonstration; 5 concessions.
+﻿# Pick the settlement from the pressure when the dispute falls due. A hold
+# freezes the bar, so this reads the pressure reached before the conflict.
+fh_southern_passage_settle_due = {
+	if = {
+		limit = { fh_southern_passage_pressure_below = { VALUE = 50 } }
+		fh_southern_passage_resolve = { RESULT = 6 }
+	}
+	else_if = {
+		limit = { fh_southern_passage_pressure_below = { VALUE = 125 } }
+		fh_southern_passage_resolve = { RESULT = 7 }
+	}
+	else_if = {
+		limit = { fh_southern_passage_pressure_below = { VALUE = 200 } }
+		fh_southern_passage_resolve = { RESULT = 8 }
+	}
+	else = { fh_southern_passage_resolve = { RESULT = 5 } }
+}
+
+# 1 permanent goal; 2 no grants; 3 no rival; 4 demonstration; 5 full concession;
+# 6 accommodation; 7 Dutch terms; 8 one parcel ceded.
 fh_southern_passage_resolve = {
 	if = {
 		limit = { fh_southern_passage_open = yes }
@@ -43,14 +62,32 @@ fh_southern_passage_resolve = {
 			}
 			trigger_event = { id = fh_southern_passage_system.104 popup = yes }
 		}
+		else_if = {
+			limit = { $RESULT$ = 6 }
+			add_modifier = { name = fh_southern_passage_accommodated_modifier years = 3 }
+			fh_southern_passage_maritime_radicals = { CHANGE = fh_mainland_remove_small_radicals }
+			trigger_event = { id = fh_southern_passage_system.106 popup = yes }
+		}
+		else_if = {
+			limit = { $RESULT$ = 7 }
+			add_modifier = { name = fh_southern_passage_terms_modifier years = 4 }
+			fh_southern_passage_add_aftermath = { MODIFIER = fh_southern_passage_dutch_tolls YEARS = 4 }
+			fh_southern_passage_maritime_radicals = { CHANGE = small_radicals }
+			trigger_event = { id = fh_southern_passage_system.107 popup = yes }
+		}
+		else_if = {
+			limit = { $RESULT$ = 8 }
+			add_modifier = { name = fh_southern_passage_partial_concede_modifier years = 2 }
+			fh_southern_passage_maritime_radicals = { CHANGE = small_radicals }
+			fh_southern_passage_southern_radicals = { CHANGE = small_radicals }
+			fh_southern_passage_cede_parcels = { MAX = 1 }
+			trigger_event = { id = fh_southern_passage_system.108 popup = yes }
+		}
 		else = {
 			add_modifier = { name = fh_southern_passage_concede_modifier years = 3 }
 			fh_southern_passage_maritime_radicals = { CHANGE = medium_radicals }
 			fh_southern_passage_southern_radicals = { CHANGE = medium_radicals }
-			set_variable = { name = fh_southern_passage_ceded_parcels value = 0 }
-			fh_southern_passage_cede_parcel = { PROVINCE = x1C7417 KEY = x1c7417 }
-			fh_southern_passage_cede_parcel = { PROVINCE = x2A3D46 KEY = x2a3d46 }
-			fh_southern_passage_cede_parcel = { PROVINCE = xE02CB6 KEY = xe02cb6 }
+			fh_southern_passage_cede_parcels = { MAX = 3 }
 			trigger_event = { id = fh_southern_passage_system.105 popup = yes }
 		}
 
@@ -100,9 +137,18 @@ fh_southern_passage_record_secured_parcel = {
 	}
 }
 
+# Cede at most MAX of the tracked parcels Tungning still owns, in a fixed order.
+fh_southern_passage_cede_parcels = {
+	set_variable = { name = fh_southern_passage_ceded_parcels value = 0 }
+	fh_southern_passage_cede_parcel = { PROVINCE = x1C7417 KEY = x1c7417 MAX = $MAX$ }
+	fh_southern_passage_cede_parcel = { PROVINCE = x2A3D46 KEY = x2a3d46 MAX = $MAX$ }
+	fh_southern_passage_cede_parcel = { PROVINCE = xE02CB6 KEY = xe02cb6 MAX = $MAX$ }
+}
+
 fh_southern_passage_cede_parcel = {
 	if = {
 		limit = {
+			var:fh_southern_passage_ceded_parcels < $MAX$
 			fh_southern_passage_rival_valid = yes
 			fh_southern_passage_keep_parcel = { PROVINCE = $PROVINCE$ KEY = $KEY$ }
 		}
@@ -158,6 +204,10 @@ fh_southern_passage_clean_aftermath = {
 		if = {
 			limit = { has_modifier = fh_southern_passage_secured_demo_trade }
 			remove_modifier = fh_southern_passage_secured_demo_trade
+		}
+		if = {
+			limit = { has_modifier = fh_southern_passage_dutch_tolls }
+			remove_modifier = fh_southern_passage_dutch_tolls
 		}
 	}
 }

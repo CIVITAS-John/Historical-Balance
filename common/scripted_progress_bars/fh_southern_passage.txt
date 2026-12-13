@@ -23,6 +23,28 @@
 		progress_condition = {
 			limit = {
 				fh_southern_passage_pressure_can_drift = yes
+				fh_southern_passage_dutch_navy > fh_southern_passage_own_navy_margin
+			}
+			add = { desc = fh_southern_passage_drift_navy_far value = 1 }
+		}
+		progress_condition = {
+			limit = {
+				fh_southern_passage_pressure_can_drift = yes
+				fh_southern_passage_own_navy >= fh_southern_passage_dutch_navy_margin
+			}
+			add = { desc = fh_southern_passage_drift_navy_ahead value = -1 }
+		}
+		progress_condition = {
+			limit = {
+				fh_southern_passage_pressure_can_drift = yes
+				has_variable = fh_southern_passage_demonstration
+				fh_southern_passage_naval_ready = yes
+			}
+			add = { desc = fh_southern_passage_drift_demonstration value = -1 }
+		}
+		progress_condition = {
+			limit = {
+				fh_southern_passage_pressure_can_drift = yes
 				OR = {
 					in_default = yes
 					scaled_debt >= 0.75

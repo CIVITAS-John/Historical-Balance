@@ -209,7 +209,7 @@ fh_southern_passage_reconcile = {
 			}
 			else_if = {
 				limit = { has_variable = fh_southern_passage_held }
-				fh_southern_passage_resolve = { RESULT = 5 }
+				fh_southern_passage_settle_due = yes
 			}
 			else = {
 				fh_southern_passage_pressure_warnings = yes
@@ -228,7 +228,7 @@ fh_southern_passage_reconcile = {
 					fh_southern_passage_start_hold = yes
 					if = {
 						limit = { NOT = { has_variable = fh_southern_passage_held } }
-						fh_southern_passage_resolve = { RESULT = 5 }
+						fh_southern_passage_settle_due = yes
 					}
 				}
 				else_if = {
@@ -251,11 +251,11 @@ fh_southern_passage_pressure_warnings = {
 		}
 		if = {
 			limit = {
-				NOT = { has_variable = fh_southern_passage_warned_75 }
-				je:fh_je_southern_passage ?= { "scripted_bar_progress(fh_southern_passage_pressure)" >= 75 }
+				NOT = { has_variable = fh_southern_passage_warned_125 }
+				je:fh_je_southern_passage ?= { "scripted_bar_progress(fh_southern_passage_pressure)" >= 125 }
 			}
-			set_variable = fh_southern_passage_warned_75
-			trigger_event = { id = fh_southern_passage_system.75 popup = yes }
+			set_variable = fh_southern_passage_warned_125
+			trigger_event = { id = fh_southern_passage_system.125 popup = yes }
 		}
 	}
 }

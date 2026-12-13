@@ -29,7 +29,7 @@
 			}
 			add = 5
 			if = {
-				limit = { je:fh_je_southern_passage ?= { "scripted_bar_progress(fh_southern_passage_pressure)" >= 65 } }
+				limit = { je:fh_je_southern_passage ?= { "scripted_bar_progress(fh_southern_passage_pressure)" >= 45 } }
 				add = 10
 			}
 			if = {

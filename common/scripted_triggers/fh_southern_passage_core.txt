@@ -176,3 +176,7 @@ fh_southern_passage_can_finish_demonstration = {
 	has_variable = fh_southern_passage_deadline
 	var:fh_southern_passage_month_checks <= 36
 }
+
+fh_southern_passage_pressure_below = {
+	je:fh_je_southern_passage ?= { "scripted_bar_progress(fh_southern_passage_pressure)" < $VALUE$ }
+}

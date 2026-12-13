@@ -37,13 +37,13 @@ fh_southern_passage_system.50 = {
 	option = { name = fh_southern_passage_system.acknowledge default_option = yes }
 }
 
-fh_southern_passage_system.75 = {
+fh_southern_passage_system.125 = {
 	type = country_event
 	placement = root
 	icon = "gfx/interface/icons/event_icons/event_trade.dds"
-	title = fh_southern_passage_system.75.t
+	title = fh_southern_passage_system.125.t
 	event_image = { texture = "gfx/event_pictures/fictional_history/borneo_counting_house.dds" }
-	desc = fh_southern_passage_system.75.d
+	desc = fh_southern_passage_system.125.d
 	option = { name = fh_southern_passage_system.acknowledge default_option = yes }
 }
 
@@ -116,6 +116,52 @@ fh_southern_passage_system.105 = {
 				desc = fh_southern_passage_system.105.land
 			}
 			desc = fh_southern_passage_system.105.d
+		}
+	}
+	option = { name = fh_southern_passage_system.acknowledge default_option = yes }
+}
+
+fh_southern_passage_system.106 = {
+	type = country_event
+	placement = root
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+	title = fh_southern_passage_system.106.t
+	event_image = { texture = "gfx/event_pictures/fictional_history/southern_passage.dds" }
+	desc = fh_southern_passage_system.106.d
+	option = { name = fh_southern_passage_system.acknowledge default_option = yes }
+}
+
+fh_southern_passage_system.107 = {
+	type = country_event
+	placement = root
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+	title = fh_southern_passage_system.107.t
+	event_image = { texture = "gfx/event_pictures/fictional_history/borneo_counting_house.dds" }
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { has_variable = fh_southern_passage_recapped_local_reward }
+				desc = fh_southern_passage_system.107.local
+			}
+			desc = fh_southern_passage_system.107.d
+		}
+	}
+	option = { name = fh_southern_passage_system.acknowledge default_option = yes }
+}
+
+fh_southern_passage_system.108 = {
+	type = country_event
+	placement = root
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+	title = fh_southern_passage_system.108.t
+	event_image = { texture = "gfx/event_pictures/fictional_history/borneo_counting_house.dds" }
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { var:fh_southern_passage_ceded_parcels > 0 }
+				desc = fh_southern_passage_system.108.land
+			}
+			desc = fh_southern_passage_system.108.d
 		}
 	}
 	option = { name = fh_southern_passage_system.acknowledge default_option = yes }

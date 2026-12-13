@@ -50,11 +50,14 @@ Keep and Separate leave no unrecognized group to penalize. Use the actual settle
 | --- | --- | --- | --- |
 | Secure by naval demonstration | **The Southern Route Secured:** +15 prestige; also +10% trade advantage in Tungning’s West Borneo state while Tungning holds a tracked parcel there | 4 years | −5% radicals among Maritime Houses supporters; +5 relations with the rival if it survives. |
 | Secure by enforced goal against the recorded rival | **The Southern Route Secured:** +20 prestige; also +15% trade advantage in eligible West Borneo | 6 years | −5% radicals among southern-expedition Army and Fleet supporters; +2% among Maritime Houses supporters. |
-| Concede at the pressure limit, deadline, or end of the recorded conflict | **Dutch Demands Prevail:** −10 prestige | 3 years | +5% radicals among Maritime Houses supporters and southern-expedition Army and Fleet supporters. |
+| Settle below 50 pressure | **The Passage Kept by Accommodation:** +10 prestige | 3 years | −2% radicals among Maritime Houses supporters. |
+| Settle at 50–124 pressure | **Dutch Terms Accepted:** −5 prestige; also −10% trade advantage in Tungning’s West Borneo state while Tungning holds a tracked parcel there | 4 years | +2% radicals among Maritime Houses supporters. |
+| Settle at 125–199 pressure | **A Parcel Ceded:** −10 prestige | 2 years | +2% radicals among Maritime Houses supporters and southern-expedition Army and Fleet supporters. |
+| Settle at 200 pressure | **Dutch Demands Prevail:** −10 prestige | 3 years | +5% radicals among Maritime Houses supporters and southern-expedition Army and Fleet supporters. |
 | Lose all recorded opening grants before a victory | **Southern Outposts Lost:** −10 prestige | 2 years | +5% radicals among Maritime Houses supporters. |
 | No rival qualifies after checking the Dutch fallback, with a grant still held | **Pressure Relieved:** +10 prestige | 2 years | −2% radicals among Maritime Houses supporters. |
 
-Concessions transfer only eligible Lanfang parcels under the [Southern Passage land rule](03-dutch-east-indies.md#outcomes). Apply the same concession aftermath when only tributaries remain and no parcel changes hands.
+A pressure settlement falls due at 200 pressure, on the deadline, or when the recorded conflict ends. Cessions transfer only eligible Lanfang parcels under the [Southern Passage land rule](03-dutch-east-indies.md#outcomes). Apply the same cession aftermath when only tributaries remain and no parcel changes hands.
 
 ## [Manila](04-philippines.md#outcomes-ai-and-static-checks)
 

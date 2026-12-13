@@ -74,7 +74,7 @@ on_country_formed = {
 fh_tungning_restore_interest_groups = {
 	trigger = { fh_is_tungning_founder = yes }
 	effect = {
-		fh_tungning_name_interest_groups = yes
+		fh_tungning_set_interest_group_profiles = yes
 		fh_court_faith_apply_devout_profile = yes
 	}
 }
