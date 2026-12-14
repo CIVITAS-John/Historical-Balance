@@ -163,25 +163,3 @@ fh_southern_passage_clean_borneo = {
 		}
 	}
 }
-
-# DEI scope, from history: reinforce the colonial squadron the Southern Passage
-# measures. Vanilla gives it one frigate and six troopships.
-fh_southern_passage_dutch_fleet_setup = {
-	random_scope_fleet = {
-		limit = { any_scope_ship = { is_ship_type = ship_type:ship_type_frigate } }
-		save_scope_as = fh_southern_passage_dutch_fleet
-	}
-	if = {
-		limit = { exists = scope:fh_southern_passage_dutch_fleet }
-		fh_southern_passage_add_dutch_ships = { TYPE = ship_type_frigate }
-		fh_southern_passage_add_dutch_ships = { TYPE = ship_type_early_troop_ship }
-	}
-}
-
-fh_southern_passage_add_dutch_ships = {
-	create_ship = { type = ship_type:$TYPE$ fleet = scope:fh_southern_passage_dutch_fleet }
-	create_ship = { type = ship_type:$TYPE$ fleet = scope:fh_southern_passage_dutch_fleet }
-	create_ship = { type = ship_type:$TYPE$ fleet = scope:fh_southern_passage_dutch_fleet }
-	create_ship = { type = ship_type:$TYPE$ fleet = scope:fh_southern_passage_dutch_fleet }
-	create_ship = { type = ship_type:$TYPE$ fleet = scope:fh_southern_passage_dutch_fleet }
-}

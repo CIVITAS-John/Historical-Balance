@@ -1,9 +1,0 @@
-﻿# Runs after vanilla creates the Koloniale Marine, so the new ships join it.
-MILITARY_FORMATIONS = {
-	c:DEI ?= {
-		if = {
-			limit = { c:TWG ?= { has_variable = fh_tungning_history_started } }
-			fh_southern_passage_dutch_fleet_setup = yes
-		}
-	}
-}
