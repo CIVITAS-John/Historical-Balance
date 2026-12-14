@@ -53,12 +53,63 @@ fh_southern_passage_on_demand_play = {
 		scope:initiator ?= { global_var:fh_tungning_founder.var:fh_southern_passage_rival ?= this }
 	}
 	effect = {
-		global_var:fh_tungning_founder = { fh_southern_passage_hold_demand_play = { PLAY = root } }
+		global_var:fh_tungning_founder = { fh_southern_passage_begin_hold = { PLAY = root } }
+	}
+}
+
+on_diplo_play_war_start = {
+	on_actions = { fh_southern_passage_on_war_start }
+}
+
+fh_southern_passage_on_war_start = {
+	trigger = {
+		global_var:fh_tungning_founder ?= { fh_southern_passage_can_start_hold = yes }
+		fh_southern_passage_opposed_in_play = { RIVAL = global_var:fh_tungning_founder.var:fh_southern_passage_rival }
+	}
+	effect = {
+		global_var:fh_tungning_founder = { fh_southern_passage_begin_hold = { PLAY = root } }
 	}
 }
 
 on_wargoal_enforced = {
-	on_actions = { fh_southern_passage_confirm_permanent_goal }
+	on_actions = {
+		fh_southern_passage_confirm_permanent_goal
+		fh_southern_passage_record_hold_concession
+	}
+}
+
+# Note which side conceded a goal in the held conflict. Timer goals count
+# only once the peace confirms them here.
+fh_southern_passage_record_hold_concession = {
+	trigger = {
+		global_var:fh_tungning_founder ?= {
+			fh_southern_passage_open = yes
+			has_variable = fh_southern_passage_held
+			var:fh_southern_passage_hold_play ?= scope:diplomatic_play
+		}
+	}
+	effect = {
+		global_var:fh_tungning_founder = {
+			if = {
+				limit = {
+					OR = {
+						scope:actor ?= this
+						var:fh_southern_passage_hold_rival ?= scope:target
+					}
+				}
+				set_variable = fh_southern_passage_hold_gain
+			}
+			if = {
+				limit = {
+					OR = {
+						scope:target ?= this
+						var:fh_southern_passage_hold_rival ?= scope:actor
+					}
+				}
+				set_variable = fh_southern_passage_hold_loss
+			}
+		}
+	}
 }
 
 on_wargoal_enforced_by_timer = {

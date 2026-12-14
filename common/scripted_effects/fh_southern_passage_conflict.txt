@@ -52,6 +52,92 @@ fh_southern_passage_find_hold = {
 	}
 }
 
+# Hold the earliest war in which the court and the rival itself are opposed.
+fh_southern_passage_start_war_hold = {
+	if = {
+		limit = { fh_southern_passage_can_start_hold = yes }
+		remove_variable = fh_southern_passage_war_play
+		every_in_list = {
+			variable = fh_southern_passage_play_order
+			limit = {
+				is_war = yes
+				save_temporary_scope_as = fh_southern_passage_possible_hold
+				fh_southern_passage_play_is_current = {
+					PLAY = scope:fh_southern_passage_possible_hold
+					RIVAL = global_var:fh_tungning_founder.var:fh_southern_passage_rival
+				}
+			}
+			global_var:fh_tungning_founder = {
+				if = {
+					limit = { NOT = { has_variable = fh_southern_passage_war_play } }
+					set_variable = { name = fh_southern_passage_war_play value = prev }
+				}
+			}
+		}
+		if = {
+			limit = { has_variable = fh_southern_passage_war_play }
+			fh_southern_passage_begin_hold = { PLAY = var:fh_southern_passage_war_play }
+			remove_variable = fh_southern_passage_war_play
+		}
+	}
+}
+
+# Founder scope. Freeze the dispute on this play until it ends.
+fh_southern_passage_begin_hold = {
+	set_variable = { name = fh_southern_passage_hold_play value = $PLAY$ }
+	set_variable = { name = fh_southern_passage_hold_rival value = var:fh_southern_passage_rival }
+	set_variable = fh_southern_passage_held
+	remove_variable = fh_southern_passage_hold_ended
+	fh_southern_passage_suspend_preparations = yes
+}
+
+# The saved conflict ended without a qualifying goal. A peace that only one
+# side paid for moves the pressure; then the dispute resumes, or settles if
+# it fell due in the meantime.
+fh_southern_passage_end_hold = {
+	if = {
+		limit = {
+			has_variable = fh_southern_passage_hold_gain
+			NOT = { has_variable = fh_southern_passage_hold_loss }
+		}
+		je:fh_je_southern_passage ?= {
+			add_progress = { name = fh_southern_passage_pressure value = -24 }
+		}
+	}
+	else_if = {
+		limit = {
+			has_variable = fh_southern_passage_hold_loss
+			NOT = { has_variable = fh_southern_passage_hold_gain }
+		}
+		je:fh_je_southern_passage ?= {
+			add_progress = { name = fh_southern_passage_pressure value = 24 }
+		}
+	}
+	fh_southern_passage_clear_hold = yes
+	fh_southern_passage_start_war_hold = yes
+	if = {
+		limit = { NOT = { has_variable = fh_southern_passage_held } }
+		if = {
+			limit = { fh_southern_passage_is_due = yes }
+			set_variable = fh_southern_passage_concessions_due
+			fh_southern_passage_settle_due = yes
+		}
+		else = {
+			fh_southern_passage_resume_preparations = yes
+			fh_southern_passage_pressure_warnings = yes
+		}
+	}
+}
+
+fh_southern_passage_clear_hold = {
+	remove_variable = fh_southern_passage_held
+	remove_variable = fh_southern_passage_hold_play
+	remove_variable = fh_southern_passage_hold_rival
+	remove_variable = fh_southern_passage_hold_ended
+	remove_variable = fh_southern_passage_hold_gain
+	remove_variable = fh_southern_passage_hold_loss
+}
+
 fh_southern_passage_start_hold = {
 	if = {
 		limit = { exists = var:fh_southern_passage_due_fallback_play }
@@ -142,6 +228,8 @@ fh_southern_passage_queue_reconcile = {
 fh_southern_passage_monthly = {
 	if = {
 		limit = { fh_southern_passage_open = yes }
+		# Backstop for a war the start callback could not hold.
+		fh_southern_passage_start_war_hold = yes
 		if = {
 			limit = {
 				fh_southern_passage_active = yes
@@ -220,7 +308,7 @@ fh_southern_passage_reconcile = {
 			}
 			else_if = {
 				limit = { has_variable = fh_southern_passage_held }
-				fh_southern_passage_settle_due = yes
+				fh_southern_passage_end_hold = yes
 			}
 			else = {
 				fh_southern_passage_pressure_warnings = yes

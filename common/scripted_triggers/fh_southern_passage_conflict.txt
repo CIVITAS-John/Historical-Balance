@@ -59,6 +59,27 @@ fh_southern_passage_play_is_current = {
 	}
 }
 
+# Founder scope. A war between the court and the rival holds the dispute
+# whenever it is fought; a play short of war holds it only once it is due.
+fh_southern_passage_can_start_hold = {
+	fh_southern_passage_open = yes
+	fh_southern_passage_rival_valid = yes
+	NOR = {
+		has_variable = fh_southern_passage_held
+		has_variable = fh_southern_passage_demand_pending
+		has_variable = fh_southern_passage_demand_refused
+	}
+}
+
+# The anniversary variable expires on its own, including during a hold.
+fh_southern_passage_is_due = {
+	OR = {
+		has_variable = fh_southern_passage_concessions_due
+		NOT = { has_variable = fh_southern_passage_deadline }
+		je:fh_je_southern_passage ?= { "scripted_bar_progress(fh_southern_passage_pressure)" >= 200 }
+	}
+}
+
 # Use the recorded rival even if the effects of this settlement have already
 # eliminated it. Never let another play settle a held dispute.
 fh_southern_passage_relevant_enforcement = {

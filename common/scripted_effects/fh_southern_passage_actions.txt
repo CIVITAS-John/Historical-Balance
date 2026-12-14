@@ -144,6 +144,17 @@ fh_southern_passage_suspend_preparations = {
 	}
 }
 
+# A running demonstration picks up its cost again once a war hold lifts.
+fh_southern_passage_resume_preparations = {
+	if = {
+		limit = {
+			has_variable = fh_southern_passage_demonstration
+			NOT = { has_modifier = fh_southern_passage_demonstration_cost }
+		}
+		add_modifier = { name = fh_southern_passage_demonstration_cost }
+	}
+}
+
 fh_southern_passage_cleanup_preparations = {
 	fh_southern_passage_suspend_preparations = yes
 	if = {
