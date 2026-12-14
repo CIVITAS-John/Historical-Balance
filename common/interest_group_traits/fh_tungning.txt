@@ -2,12 +2,15 @@
 fh_ig_trait_estate_exemptions = {
 	icon = "gfx/interface/icons/ig_trait_icons/tax_avoidance.dds"
 	max_approval = unhappy
-	modifier = { building_group_bg_plantations_tax_mult = -0.10 }
+	modifier = {
+		building_group_bg_agriculture_tax_mult = -0.10
+		building_group_bg_plantations_tax_mult = -0.10
+	}
 }
 fh_ig_trait_exiles_correspondence = {
 	icon = "gfx/interface/icons/ig_trait_icons/family_ties.dds"
 	min_approval = happy
-	modifier = { country_influence_mult = 0.05 }
+	modifier = { country_influence_mult = 0.10 }
 }
 fh_ig_trait_plantation_patrons = {
 	icon = "gfx/interface/icons/ig_trait_icons/noblesse_oblige.dds"
@@ -19,12 +22,18 @@ fh_ig_trait_plantation_patrons = {
 fh_ig_trait_withdrawn_shipping_credit = {
 	icon = "gfx/interface/icons/ig_trait_icons/treasury_bonds.dds"
 	max_approval = unhappy
-	modifier = { state_trade_advantage_mult = -0.05 }
+	modifier = {
+		state_trade_advantage_mult = -0.10
+		country_tech_spread_mult = -0.05
+	}
 }
 fh_ig_trait_strait_network = {
 	icon = "gfx/interface/icons/ig_trait_icons/middle_managers.dds"
 	min_approval = happy
-	modifier = { state_trade_advantage_mult = 0.08 }
+	modifier = {
+		state_trade_advantage_mult = 0.10
+		country_tech_spread_mult = 0.05
+	}
 }
 fh_ig_trait_profits_back_into_port = {
 	icon = "gfx/interface/icons/ig_trait_icons/job_creators.dds"
@@ -36,35 +45,35 @@ fh_ig_trait_profits_back_into_port = {
 fh_ig_trait_public_criticism = {
 	icon = "gfx/interface/icons/ig_trait_icons/social_criticism.dds"
 	max_approval = unhappy
-	modifier = { country_prestige_mult = -0.05 }
+	modifier = { country_prestige_mult = -0.10 }
 }
 fh_ig_trait_surveyors_and_translators = {
 	icon = "gfx/interface/icons/ig_trait_icons/engines_of_progress.dds"
 	min_approval = happy
-	modifier = { country_tech_spread_mult = 0.08 }
+	modifier = { building_university_throughput_add = 0.10 }
 }
 fh_ig_trait_open_examinations = {
 	icon = "gfx/interface/icons/ig_trait_icons/avant_garde.dds"
 	min_approval = loyal
-	modifier = { state_pop_qualifications_mult = 0.08 }
+	modifier = { state_pop_qualifications_mult = 0.20 }
 }
 
 # Army and Fleet
 fh_ig_trait_waste_in_the_arsenals = {
 	icon = "gfx/interface/icons/ig_trait_icons/materiel_waste.dds"
 	max_approval = unhappy
-	modifier = { country_military_goods_cost_mult = 0.10 }
+	modifier = { country_military_goods_cost_mult = 0.15 }
 }
 fh_ig_trait_joint_staff_college = {
 	icon = "gfx/interface/icons/ig_trait_icons/veteran_consultation.dds"
 	min_approval = happy
-	modifier = { country_military_tech_research_speed_mult = 0.08 }
+	modifier = { country_military_tech_research_speed_mult = 0.10 }
 }
 fh_ig_trait_overseas_service = {
 	icon = "gfx/interface/icons/ig_trait_icons/patriotic_fervor.dds"
 	min_approval = loyal
 	modifier = {
-		ship_power_projection_mult = 0.08
-		unit_army_offense_mult = 0.05
+		unit_offense_mult = 0.10
+		unit_defense_mult = 0.10
 	}
 }

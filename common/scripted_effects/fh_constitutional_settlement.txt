@@ -121,6 +121,10 @@ fh_constitution_answer_petition = {
 		fh_constitution_clamp_mandates = yes
 		change_variable = { name = $MANDATE$ add = $DELTA$ }
 		ig:$IG$ ?= { add_modifier = { name = $APPROVAL$ months = 6 } }
+		if = {
+			limit = { $DELTA$ > 0 }
+			add_modifier = { name = fh_constitution_petition_concessions months = 6 }
+		}
 		fh_constitution_refresh_mandates = yes
 	}
 }
@@ -286,6 +290,7 @@ fh_constitution_finish_followup = {
 			# The charter is final before its citizenship consequences can change legitimacy.
 			fh_restore_southern_ming_citizenship = yes
 			add_modifier = { name = fh_constitution_southern_court_reborn years = 5 }
+			fh_constitution_radicals = { IG = ig_intelligentsia VALUE = small_radicals }
 			fh_constitution_radicals = { IG = ig_landowners VALUE = fh_constitution_remove_medium_radicals }
 			if = {
 				limit = { var:fh_constitution_founding_bloc ?= ig:ig_industrialists }

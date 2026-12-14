@@ -12,6 +12,7 @@ fh_manila_rice_purchase = {
 
 fh_manila_free_hospital = {
 	state_mortality_mult = -0.10
+	state_construction_mult = -0.05
 }
 
 fh_manila_works_yard = {

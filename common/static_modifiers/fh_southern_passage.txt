@@ -25,7 +25,7 @@ fh_southern_passage_military_support = {
 
 fh_southern_passage_demonstration_cost = {
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds"
-	country_navy_goods_cost_mult = 0.25
+	country_navy_goods_cost_mult = 0.20
 }
 
 fh_southern_passage_escort_cost = {
@@ -45,12 +45,12 @@ fh_southern_passage_merchant_support = {
 
 fh_southern_passage_secured_demo_modifier = {
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
-	country_prestige_add = 15
+	country_prestige_add = 10
 }
 
 fh_southern_passage_secured_goal_modifier = {
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
-	country_prestige_add = 20
+	country_prestige_add = 15
 }
 
 fh_southern_passage_secured_demo_trade = {
@@ -65,7 +65,7 @@ fh_southern_passage_secured_goal_trade = {
 
 fh_southern_passage_accommodated_modifier = {
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
-	country_prestige_add = 10
+	country_prestige_add = 5
 }
 
 fh_southern_passage_terms_modifier = {
@@ -126,5 +126,5 @@ fh_southern_passage_lost_grants_modifier = {
 
 fh_southern_passage_lost_rival_modifier = {
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
-	country_prestige_add = 10
+	country_prestige_add = 5
 }

@@ -5,8 +5,9 @@ The memorials laid before Zheng Wenhai still speak in the name of Great Ming. Th
 ## Opening effects
 
 - **Starting forces:** Tungning has ten early troopships and five frigates, plus five marine, eight line infantry, and two cannon artillery battalions raised in Taiwan. Qing has three frigates. These are part of the [1836 setup](../../common/scripted_effects/fh_tungning_setup.txt).
-- **Disputed mandate:** While the court debates the claim, Tungning gets **−10 base legitimacy** and **−50% naval goods costs**. Established suppliers keep the fleet provisioned cheaply, but maintaining the army and paying both services still strain the indebted treasury.
-- **Ends:** Remove both effects when the court reasserts, opens renunciation talks, or reaches the Taiping fork. The Qing offer and reassertion mobilization have their own effects.
+- **Legacy of the Zheng Fleet:** +15 prestige, fading over ten years independently of the debate.
+- **Disputed mandate:** Tungning gets **−10 base legitimacy** until the court reasserts, opens renunciation talks, or reaches the Taiping fork.
+- **Established Naval Suppliers:** **−50% naval goods costs** independently of the debate. The first mainland foothold or victory in [The Southern Passage](03-dutch-east-indies.md#outcomes) starts a five-year decline to zero. Ownership counts immediately, without waiting for incorporation. Losing land or reaching the other milestone cannot restart the discount.
 
 ## Mainland foothold
 
@@ -44,23 +45,23 @@ Both actions share a six-month cooldown. The starting government can use either 
   - **Balance:** +12.
   - **Approval:** +2 for the supporter for six months.
   - **Disapproval:** −2 for the Maritime Houses for six months.
-  - **Modifier:** +5% military goods costs for six months.
+  - **Modifier:** +10% military goods costs for six months.
 - **Hear the Strait Merchants**
   - **Requires:** The governing Maritime Houses, governing Petite Bourgeoisie, governing southern-expedition Army and Fleet, another governing group led by a Pacifist or Market Liberal (highest clout, fixed order on ties), or the governing Ming Estates while Qing’s embargo is in force.
   - **Balance:** −12.
   - **Approval:** +2 for the supporter for six months.
   - **Disapproval:** −2 for the Ming Estates for six months; skip that penalty if they sponsored the action to protect their exports.
-  - **Modifier:** +10% trade advantage in Taiwan for six months.
+  - **Modifier:** +10% trade advantage and −5% tax collection in Taiwan for six months, even if the Estates sponsored the hearing.
 
 ### Court events
 
 - **Roll:** Each quarter, a 10% chance to draw one eligible event.
-- **Effects:** Each event offers choices of +5 or −5 to the bar and starts a 12-month event cooldown. Let a stronger intervention trade a longer preparatory effect for a larger immediate reaction. These effects apply on response; only a result that settles the claim grants the linked aftermath.
+- **Effects:** Each event offers choices of +5 or −5 to the bar and starts a 12-month event cooldown. For the five civilian petitions, a vote for reassertion costs the Maritime Houses 2 approval for one year; a vote for accommodation costs the Ming Estates the same. The officers have their own terms below. These effects apply on response; only a result that settles the claim grants the linked aftermath.
 
 1. Canton merchants sharing a favor
 2. Fujian officials proposes a deal
 3. Tongning merchants petitioning
-4. Young officers clamoring for action: a mainland-first leader asks for a Fujian expedition (+5 if heard); a southern-expedition leader asks to keep the squadron in the south (−5 if heard). Backing the officers publicly follows their preferred direction, immediately removes 2% radicals among Army and Fleet supporters, and adds 10% naval power projection and 5% military goods costs for one year. Refusing the petition moves the bar the other way and gives the group −2 approval for six months. Skip this event under a neutral leader and recheck the stance when answered.
+4. Young officers clamoring for action: a mainland-first leader asks for a Fujian expedition (+5 if heard); a southern-expedition leader asks to keep the squadron in the south (−5 if heard). Backing the officers publicly follows their preferred direction, immediately removes 2% radicals among Army and Fleet supporters, and adds 10% naval power projection and 10% military goods costs for one year. Refusing the petition moves the bar the other way and gives the group −2 approval for six months. Skip this event under a neutral leader and recheck the stance when answered.
 5. Mainland refugees asking for liberation
 6. Ming royal family's petition
 
@@ -69,7 +70,7 @@ Both actions share a six-month cooldown. The starting government can use either 
 - When a court action or event answer would reach 200, let its confirmation offer a measured declaration or a public challenge. Use the measured declaration on monthly progress or qualifying ownership. At the Taiping fork, offer both versions of reassertion in the existing choice. The AI prefers a public challenge only with a mainland-first Army and Fleet in government and enough credit room (under 75% of credit used, out of default).
 - Record `reclaim` and `mainland_settled`, close the journal, and apply the chosen [mainland aftermath](outcome-modifiers.md#mainland-claim).
 - Add Tungning claims on any of the three regions that do not already meet the foothold rule.
-- Open [The Return to the Mainland](06-mainland-reconquest.md#opening) and start [mobilization](06-mainland-reconquest.md#mobilization-after-reassertion) once, including when a foothold prompted the decision. Boost army and navy combat readiness and reduce investment pool contributions by 50% for the duration.
+- Open [The Return to the Mainland](06-mainland-reconquest.md#opening) and start [mobilization](06-mainland-reconquest.md#mobilization-after-reassertion) once, including when a foothold prompted the decision. Boost army and navy combat readiness and reduce investment pool contribution efficiency by 50% for the duration.
 - Unlock [Press the Mainland Claims](06-mainland-reconquest.md#decision-press-the-mainland-claims) to pursue the outstanding coastal claims.
 - When mobilization ends, unlock the constitutional debate. Reassertion makes the Ming route possible; it does not choose a dynasty.
 
@@ -113,7 +114,7 @@ Use one offer handler for AI acceptance, player responses, and expiry. Ignore la
 
 ## Static checks
 
-- Check that either endpoint removes both opening effects, including while an offer is pending. The naval discount must not reduce army goods costs or military wages.
+- Check that either endpoint removes only the legitimacy penalty, including while an offer is pending. Trace both orders of the two expansion milestones, including a foothold during the Taiping fork. The naval discount must not reduce army goods costs or military wages.
 - Trace both endpoints, an unresolved bar that survives past 1846, Qing disappearing without Taiping rising, and a foothold that takes precedence over the bar or the opening of the fork.
 - Trace an eligible AI deal, player acceptance and refusal, expiry, an invalid offer, and ratification with no existing embargo.
 - Check that a foothold or the fork cancels a pending offer once and has no effect on a finalized deal.

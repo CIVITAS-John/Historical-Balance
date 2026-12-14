@@ -9,7 +9,7 @@
  fh_constitution_ming_charter_active_tt: "Voting Monarchy with a Zhu sovereign or regency for a Zhu heir"
  fh_constitution_ming_minister_vacant_tt: "First ministry vacant"
  fh_constitution_ming_bloc_in_government_tt: "[GetPlayer.GetCustom('fh_constitution_ming_bloc_status')]"
- fh_constitution_ming_minister_appointed_tt: "Name a Zheng to lead the eligible bloc and cabinet."
+ fh_constitution_ming_minister_appointed_tt: "Name a Zheng to lead the eligible bloc and cabinet. Base Legitimacy #n −5#! for 6 months (refreshes instead of stacking)."
  fh_constitution_ming_bloc_estates: "Bring the Ming Estates into government first."
  fh_constitution_ming_bloc_houses: "Bring the Maritime Houses into government first."
  fh_constitution_ming_bloc_neither: "Neither the Ming Estates nor the Maritime Houses has enough clout."

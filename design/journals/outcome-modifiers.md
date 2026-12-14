@@ -20,7 +20,7 @@ Radical changes are one-time adjustments using the vanilla small (2%), medium (5
 
 The Ming Estates and mainland-first Army and Fleet back the claim. The Maritime Houses and southern-expedition Army and Fleet back accommodation. A neutral officer leader places the Army and Fleet in neither camp. Qing relations changes apply only while Qing exists.
 
-On either reassertion, give the Ming Estates +5 approval and the Maritime Houses −5 for the mobilization term. Give the Army and Fleet +5 under a mainland-first leader, −2 under a southern-expedition leader, or zero otherwise. On any renunciation, give the Maritime Houses +2 for three years and give the Army and Fleet −2 under a mainland-first leader, +2 under a southern-expedition leader, or zero otherwise. Read the officer stance at resolution; succession does not rewrite the effects.
+On either reassertion, give the Ming Estates +3 approval and the Maritime Houses −3 for the mobilization term. Give the Army and Fleet +3 under a mainland-first leader, −2 under a southern-expedition leader, or zero otherwise. On any renunciation, give the Maritime Houses +2 for three years and give the Army and Fleet −2 under a mainland-first leader, +2 under a southern-expedition leader, or zero otherwise. Read the officer stance at resolution; succession does not rewrite the effects.
 
 ## [Court faith](02-court-faith.md#settlement)
 
@@ -28,10 +28,10 @@ The adopted faith selects the modifier. The church law decision selects its dura
 
 | Adopted faith | Modifier on Tungning | Approval for 3 years | Immediate relations with Spain and the Philippines |
 | --- | --- | --- | --- |
-| Catholic | **The Manila Connection:** +10 prestige; also +10% trade advantage in Tungning’s Taiwan state | Catholic Missions +2 | +10 each |
-| Protestant | **The Translators’ Press:** +15% technology spread | Reformed Congregations +2; a governing Reformer or Market Liberal +2 | −10 each |
+| Catholic | **The Manila Connection:** +5 prestige; also +10% trade advantage in Tungning’s Taiwan state | Catholic Missions +2 | +10 each |
+| Protestant | **The Translators’ Press:** +10% technology spread | Reformed Congregations +2; a governing Reformer or Market Liberal +2 | −10 each |
 | Confucian | **The Academies Restored:** +10% bureaucracy | Ritual Academies +2; the governing Ming Estates or a governing Traditionalist +2 | −10 each |
-| Mahayana Buddhist | **Patronage of the Temples:** +10 prestige; also +15% qualifications in Tungning’s Taiwan state | Buddhist Temples +2 | −10 each |
+| Mahayana Buddhist | **Patronage of the Temples:** +5 prestige; also +15% qualifications in Tungning’s Taiwan state | Buddhist Temples +2 | −10 each |
 
 Use the government and leaders from before the switch to find the eligible additional sponsor. Pick the highest clout with a fixed tie order, and apply Devout approval only once. Apply relations only to surviving partners. The one-time religious reaction below replaces the old movement radicalization penalty for displacing the Catholic Missions.
 
@@ -50,16 +50,16 @@ Tungning’s effects come first. The Dutch rival’s effects apply to the rival 
 
 | Final result | Modifier on Tungning | Duration | Immediate effects on Tungning | Effect on the Dutch rival |
 | --- | --- | --- | --- | --- |
-| Secure by enforced goal against the recorded rival | **The Southern Route Secured:** +20 prestige; also +15% trade advantage in eligible West Borneo | 6 years | −5% radicals among southern-expedition Army and Fleet supporters; +2% among Maritime Houses supporters. | Native war goal effects only. |
-| Secure by naval demonstration | **The Southern Route Secured:** +15 prestige; also +10% trade advantage in Tungning’s West Borneo state while Tungning holds a tracked parcel there | 4 years | −5% radicals among Maritime Houses supporters. | **Outmatched in the Indies:** −10 prestige for 4 years; +5 relations with Tungning. |
-| Settle below 50 pressure | **The Passage Kept by Accommodation:** +10 prestige | 3 years | −2% radicals among Maritime Houses supporters. | **A Claim Let Drop:** −5 prestige for 3 years. |
+| Secure by enforced goal against the recorded rival | **The Southern Route Secured:** +15 prestige; also +15% trade advantage in eligible West Borneo | 6 years | −5% radicals among southern-expedition Army and Fleet supporters; +2% among Maritime Houses supporters. | Native war goal effects only. |
+| Secure by naval demonstration | **The Southern Route Secured:** +10 prestige; also +10% trade advantage in Tungning’s West Borneo state while Tungning holds a tracked parcel there | 4 years | −5% radicals among Maritime Houses supporters. | **Outmatched in the Indies:** −10 prestige for 4 years; +5 relations with Tungning. |
+| Settle below 50 pressure | **The Passage Kept by Accommodation:** +5 prestige | 3 years | −2% radicals among Maritime Houses supporters. | **A Claim Let Drop:** −5 prestige for 3 years. |
 | Dutch demand defeated after a refusal | **The Dutch Demand Defeated:** +10 prestige | 3 years | −2% radicals among Maritime Houses supporters. | **Outmatched in the Indies:** −10 prestige for 4 years. |
 | Settle at 50–124 pressure | **Dutch Terms Accepted:** −5 prestige; also −20% trade advantage in Tungning’s West Borneo state while Tungning holds a tracked parcel there | 4 years | +2% radicals among Maritime Houses supporters. | **Southern Tolls:** +20% trade advantage in its West Java state for 4 years. |
 | Cede the demanded parcel | **A Parcel Ceded:** −10 prestige | 2 years | +2% radicals among Maritime Houses supporters, Army and Fleet supporters, and Hakka pops. | Receives the parcel. |
 | Refuse while protected, or when the rival cannot open a play | **Humiliated by the Dutch:** −20% prestige | 5 years | +2% radicals among Maritime Houses supporters, Army and Fleet supporters, and Hakka pops. | **A Court Humbled:** +10 prestige for 5 years. |
 | Settle at 200 pressure, or West Borneo taken by force | **Dutch Demands Prevail:** −10 prestige | 3 years | +5% radicals among Maritime Houses supporters, Army and Fleet supporters, and Hakka pops. | Receives the parcels, by settlement or by its war goal. |
 | Lose all recorded opening grants before a victory | **Southern Outposts Lost:** −10 prestige | 2 years | +5% radicals among Maritime Houses supporters. | None. |
-| No rival qualifies after checking the Dutch fallback, with a grant still held | **Pressure Relieved:** +10 prestige | 2 years | −2% radicals among Maritime Houses supporters. | None. |
+| No rival qualifies after checking the Dutch fallback, with a grant still held | **Pressure Relieved:** +5 prestige | 2 years | −2% radicals among Maritime Houses supporters. | None. |
 
 Cessions transfer only eligible Lanfang parcels under the [Southern Passage land rule](03-dutch-east-indies.md#outcomes). Apply the same cession aftermath when only tributaries remain and no parcel changes hands.
 
@@ -67,8 +67,8 @@ Cessions transfer only eligible Lanfang parcels under the [Southern Passage land
 
 | Final result | Modifier on Tungning | Duration | Immediate effects |
 | --- | --- | --- | --- |
-| Peaceful submission through a legal agreement | **The Manila Settlement:** +15 prestige | 4 years | −5% radicals among Tungning’s Maritime Houses supporters; +10 relations with the Philippines. |
-| Submission by enforced goal or qualifying conquest | **The Manila Settlement:** +20 prestige | 6 years | −5% radicals among Tungning’s southern-expedition Army and Fleet supporters; +2% among Tungning’s Maritime Houses supporters. |
+| Peaceful submission through a legal agreement | **The Manila Settlement:** +10 prestige | 4 years | −5% radicals among Tungning’s Maritime Houses supporters; +10 relations with the Philippines. |
+| Submission by enforced goal or qualifying conquest | **The Manila Settlement:** +15 prestige | 6 years | −5% radicals among Tungning’s southern-expedition Army and Fleet supporters; +2% among Tungning’s Maritime Houses supporters. |
 | Opportunity expires, including after a qualifying deadline conflict ends without success | **A Missed Crossing:** −10 prestige | 2 years | +2% radicals among southern-expedition Army and Fleet supporters. |
 
 ## [Constitutional debate](05-constitutional-settlement.md#ratification)
@@ -90,13 +90,13 @@ For these reactions, use the School of Practical Learning for the Republic, the 
 
 | Final result | Modifier on Tungning | Duration | Immediate effects |
 | --- | --- | --- | --- |
-| Install the Zhu crown and Zheng cabinet | **The Southern Court Reborn:** +20 prestige | 5 years | −5% radicals among supporters of the Ming Estates and of the bloc that supplies the First Minister; count the Estates only once if they supply him. |
+| Install the Zhu crown and Zheng cabinet | **The Southern Court Reborn:** +20 prestige | 5 years | −5% radicals among supporters of the Ming Estates and of the bloc that supplies the First Minister; count the Estates only once if they supply him. +2% radicals among School of Practical Learning supporters. |
 
 ## [A Mandate of Our Own](05-constitutional-settlement.md#a-mandate-of-our-own--zheng-dynasty)
 
 | Final result | Modifier on Tungning | Duration | Immediate effects |
 | --- | --- | --- | --- |
-| Confirm the Zheng monarchy | **A Mandate of Our Own:** +10 base legitimacy and +10% bureaucracy | 5 years | −5% radicals among Army and Fleet supporters; +2% among School of Practical Learning supporters. |
+| Confirm the Zheng monarchy | **A Mandate of Our Own:** +5 base legitimacy and +5% bureaucracy | 5 years | −5% radicals among Army and Fleet supporters; +2% among School of Practical Learning supporters. |
 
 ## [Return to the Mainland](06-mainland-reconquest.md#consolidate-the-foothold)
 
@@ -116,8 +116,8 @@ Use the first matching result. Test verified aid, actual benefits, and signed ob
 | Final result | Modifier on Tungning | Duration | Immediate effects |
 | --- | --- | --- | --- |
 | **Abandon at the fork** | **Squadrons Stand Down:** −10% military goods costs | 2 years | −2% radicals among Maritime Houses supporters. |
-| **Broken pact:** either side explicitly repudiates a signed accord, or a cession reply refuses or expires with an earned, legal transfer still due | **Promises Broken:** −10% influence | 3 years | +5% radicals among mainland-first Army and Fleet supporters. |
-| **Expanded terms fulfilled with a southern transfer** | **The Strait Bargain Honored:** +20 prestige | 5 years | −10% radicals among mainland-first Army and Fleet supporters; +2% among Maritime Houses supporters. |
+| **Broken pact:** either side explicitly repudiates a signed accord, or a cession reply refuses or expires with an earned, legal transfer still due | **Promises Broken:** −10% influence for Tungning; also −10% for Taiping if it repudiates or refuses an earned legal transfer | 3 years | +5% radicals among mainland-first Army and Fleet supporters. |
+| **Expanded terms fulfilled with a southern transfer** | **The Strait Bargain Honored:** +15 prestige | 5 years | −10% radicals among mainland-first Army and Fleet supporters; +2% among Maritime Houses supporters. |
 | **Terms fulfilled without an expanded southern transfer**, including an ordinary pact with coastal transfers | **The Strait Bargain Honored:** +10 prestige | 3 years | −5% radicals among Maritime Houses supporters. |
 | **Partial settlement:** verified aid and a tangible benefit, with terms left unfulfilled | **The Bargain in Part:** +5 prestige | 2 years | +2% radicals among mainland-first Army and Fleet supporters. |
 | **No return on aid:** verified aid with no tangible benefit | **The Cost of Intervention:** −10 prestige | 2 years | +5% radicals among Maritime Houses supporters. |

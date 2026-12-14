@@ -205,6 +205,14 @@ fh_mainland_launch_claims_play = {
 				target_is = scope:fh_claims_target
 			}
 			save_temporary_scope_as = fh_claims_play
+			# Charge once per play, regardless of the number of demands.
+			global_var:fh_tungning_founder = {
+				if = {
+					limit = { has_modifier = fh_mainland_expedition_contracts }
+					remove_modifier = fh_mainland_expedition_contracts
+				}
+				add_modifier = { name = fh_mainland_expedition_contracts years = 1 }
+			}
 			scope:fh_claims_target = {
 				every_scope_state = {
 					limit = {

@@ -14,7 +14,7 @@ fh_court_faith_broken_audience = {
 }
 fh_court_faith_manila_connection = {
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
-	country_prestige_add = 10
+	country_prestige_add = 5
 }
 fh_court_faith_manila_connection_taiwan = {
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds"
@@ -22,7 +22,7 @@ fh_court_faith_manila_connection_taiwan = {
 }
 fh_court_faith_translators_press = {
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds"
-	country_tech_spread_mult = 0.15
+	country_tech_spread_mult = 0.10
 }
 fh_court_faith_restored_academies = {
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds"
@@ -30,7 +30,7 @@ fh_court_faith_restored_academies = {
 }
 fh_court_faith_temple_patronage = {
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds"
-	country_prestige_add = 10
+	country_prestige_add = 5
 }
 fh_court_faith_temple_patronage_taiwan = {
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds"
@@ -63,6 +63,10 @@ fh_court_faith_academy_consultation = {
 	country_tech_spread_mult = -0.05
 }
 
+fh_court_faith_petition_opposition = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds"
+	interest_group_approval_add = -2
+}
 fh_court_faith_event_conversion = {
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds"
 	state_conversion_mult = 0.25
@@ -73,7 +77,7 @@ fh_court_faith_mission_school_charter = {
 }
 fh_court_faith_local_teachers = {
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds"
-	state_pop_qualifications_mult = 0.03
+	state_pop_qualifications_mult = 0.05
 }
 fh_court_faith_mission_graduates = {
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds"
@@ -81,7 +85,7 @@ fh_court_faith_mission_graduates = {
 }
 fh_court_faith_chaplain_visit = {
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds"
-	state_trade_advantage_mult = 0.03
+	state_trade_advantage_mult = 0.05
 }
 fh_court_faith_matching_endowments = {
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds"
@@ -97,5 +101,5 @@ fh_court_faith_translated_readers = {
 }
 fh_court_faith_classical_examinations = {
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds"
-	country_bureaucracy_mult = 0.03
+	country_bureaucracy_mult = 0.05
 }

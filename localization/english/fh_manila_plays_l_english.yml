@@ -6,7 +6,7 @@
  fh_manila_expedition_unused_tt: "$fh_tungning_name$ has yet to buy stores"
  fh_manila_expedition_war_tt: "$fh_tungning_name$ began this play for land or submission against independent Manila within the deadline and is now at war"
  fh_manila_expedition_one_war_tt: "$fh_tungning_name$ fights only one war"
- fh_manila_expedition_cost_tt: "$fh_tungning_name$ needs @money![ROOT.GetCountry.MakeScope.ScriptValue('fh_manila_expedition_cost')|0] in Gold Reserves (5% of capacity)"
+ fh_manila_expedition_cost_tt: "$fh_tungning_name$ needs @money![ROOT.GetCountry.MakeScope.ScriptValue('fh_manila_expedition_cost')|0] in Gold Reserves (2.5% of capacity)"
  fh_manila_expedition_effect_tt: "Spend @money![ROOT.GetCountry.MakeScope.ScriptValue('fh_manila_expedition_cost')|0] from reserves. Naval Invasion Efficiency #p +20%#! for 6 months."
  fh_manila_expedition_active_tt: "Stores run out [TimeKeeper.GetCurrentDateWithDiff( GetVarTimeRemaining( ROOT.GetCountry.MakeScope, 'fh_manila_expedition_timer') )]."
  fh_manila_seek_submission_strategy: "Press the Manila Claim"

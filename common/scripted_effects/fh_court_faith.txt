@@ -358,8 +358,12 @@ fh_court_faith_answer_event = {
 	if = {
 		limit = { $DELTA$ > 0 }
 		custom_tooltip = fh_court_faith_event_christian_tt
+		ig:ig_landowners ?= { add_modifier = { name = fh_court_faith_petition_opposition months = 6 } }
 	}
-	else = { custom_tooltip = fh_court_faith_event_ancestral_tt }
+	else = {
+		custom_tooltip = fh_court_faith_event_ancestral_tt
+		ig:ig_devout ?= { add_modifier = { name = fh_court_faith_petition_opposition months = 6 } }
+	}
 	hidden_effect = {
 		remove_variable = fh_court_faith_pending_event
 		je:fh_je_court_faith ?= { add_progress = { name = fh_court_faith_balance value = $DELTA$ } }

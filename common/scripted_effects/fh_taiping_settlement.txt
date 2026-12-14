@@ -229,6 +229,7 @@ fh_taiping_finish_cession = {
 		else_if = {
 			limit = { fh_taiping_any_legal_cession = yes }
 			set_variable = fh_taiping_earned_cession_refused
+			var:fh_mainland_taiping ?= { add_modifier = { name = fh_taiping_promises_broken years = 3 } }
 		}
 		fh_taiping_activate_trade = yes
 		remove_variable = fh_taiping_cession_reply_open

@@ -166,6 +166,13 @@ fh_mainland_answer_petition = {
 		if = {
 			limit = { $ELIGIBLE$ = yes }
 			set_variable = { name = fh_mainland_court_petition_cooldown months = 12 }
+			if = {
+				limit = { $DELTA$ > 0 }
+				ig:ig_industrialists ?= { add_modifier = { name = fh_mainland_petition_opposition months = 12 } }
+			}
+			else = {
+				ig:ig_landowners ?= { add_modifier = { name = fh_mainland_petition_opposition months = 12 } }
+			}
 			fh_mainland_change_balance = { DELTA = $DELTA$ }
 		}
 	}

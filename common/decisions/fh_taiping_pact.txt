@@ -28,6 +28,17 @@ fh_taiping_repudiate_as_recipient = {
 			fh_taiping_can_repudiate = yes
 		}
 	}
-	when_taken = { global_var:fh_tungning_founder ?= { fh_taiping_repudiate = yes } }
+	when_taken = {
+		if = {
+			limit = {
+				global_var:fh_tungning_founder ?= {
+					var:fh_mainland_taiping ?= prev
+					fh_taiping_can_repudiate = yes
+				}
+			}
+			add_modifier = { name = fh_taiping_promises_broken years = 3 }
+			global_var:fh_tungning_founder = { fh_taiping_repudiate = yes }
+		}
+	}
 	ai_chance = { value = 0 }
 }

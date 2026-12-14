@@ -20,6 +20,24 @@
 	}
 }
 
+# The first expansion ends the standing contract, even if the debate is over.
+# Reusing the modifier for its taper must not reset the clock at the next check.
+fh_check_naval_suppliers = {
+	if = {
+		limit = {
+			has_modifier = fh_mainland_established_suppliers
+			NOT = { has_variable = fh_naval_suppliers_winding_down }
+			OR = {
+				has_variable = fh_southern_passage_secured
+				fh_mainland_has_foothold = yes
+			}
+		}
+		set_variable = fh_naval_suppliers_winding_down
+		remove_modifier = fh_mainland_established_suppliers
+		add_modifier = { name = fh_mainland_established_suppliers years = 5 is_decaying = yes }
+	}
+}
+
 # State changes and offer replies use the same priority as the monthly tick.
 # A recorded fork takes precedence over land acquired after the fork opened.
 fh_mainland_refresh = {
@@ -28,6 +46,7 @@ fh_mainland_refresh = {
 			fh_is_tungning_founder = yes
 			NOT = { has_variable = fh_strait_ratification_in_progress }
 		}
+		fh_check_naval_suppliers = yes
 		fh_taiping_catch_up_conflict = yes
 		if = {
 			limit = {
@@ -124,10 +143,6 @@ fh_mainland_freeze = {
 	if = {
 		limit = { has_modifier = fh_mainland_disputed_mandate }
 		remove_modifier = fh_mainland_disputed_mandate
-	}
-	if = {
-		limit = { has_modifier = fh_mainland_established_suppliers }
-		remove_modifier = fh_mainland_established_suppliers
 	}
 	if = {
 		limit = { has_variable = fh_mainland_court_action_pending }

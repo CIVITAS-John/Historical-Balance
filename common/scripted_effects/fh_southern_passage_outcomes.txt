@@ -258,6 +258,7 @@ fh_southern_passage_resolve = {
 
 fh_southern_passage_record_secured_grants = {
 	set_variable = fh_southern_passage_secured
+	fh_check_naval_suppliers = yes
 	fh_southern_passage_record_secured_subject = { KEY = stg }
 	fh_southern_passage_record_secured_subject = { KEY = sel }
 	fh_southern_passage_record_secured_subject = { KEY = blg }

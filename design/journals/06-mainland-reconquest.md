@@ -12,18 +12,18 @@ This journal is about establishing a mainland administration. Directly own all l
 
 ## Mobilization after reassertion
 
-Mobilization lasts up to **three years**. Army and fleet formations regain Organization **25% faster**, but contributions to the Investment Pool fall **50%**, leaving less money for private construction. For the same period, the Ming Estates gain **+5 Approval** and the Maritime Houses lose **5 Approval**. The Army and Fleet gain **+5** under a mainland-first leader, lose **2** under a southern-expedition leader, and otherwise see no change. Use the officer stance when mobilization starts.
+Mobilization lasts up to **three years**. Army and fleet formations regain Organization **25% faster**, but Investment Pool contribution efficiency falls **50%** for each profession, leaving less money for private construction. For the same period, the Ming Estates gain **+3 Approval** and the Maritime Houses lose **3 Approval**. The Army and Fleet gain **+3** under a mainland-first leader, lose **2** under a southern-expedition leader, and otherwise see no change. Use the officer stance when mobilization starts.
 
 - **When it ends:** Mobilization ends after three years or when Tungning’s first war against Qing or its successor central government ends, whichever comes first. Count wars already underway and wars whose peace settlement triggers reassertion. If Tungning reasserts at the Taiping fork during the rebellion, mobilization also ends if the rebellion ends first. Reasserting after the rebellion ends starts ordinary mobilization.
 - **A War Never Fought:** If Tungning neither fights a qualifying war nor delivers aid under its Taiping pact during fork mobilization, it loses **5 Base Legitimacy for one year**. The Army and Fleet also lose **3 Approval for that year** if their leader is mainland-first when mobilization ends. An ongoing war counts; a backdown or a pact without delivery does not.
-- **The Failed Crossing:** Losing the first tracked war costs **5 Base Legitimacy for one year**, even if mobilization ended while the war was still going.
+- **The Failed Crossing:** Losing the first tracked war costs **10 Base Legitimacy for one year**, even if mobilization ended while the war was still going.
 - **Constitutional debate:** The [debate](05-constitutional-settlement.md#opening) opens when mobilization ends, regardless of whether Tungning fought. The penalty does not delay it.
 
 ## Decision: Press the Mainland Claims
 
 After reasserting, use **Press the Mainland Claims** to preview demands against **one** eligible government at a time. Show the target and each outstanding claim it holds in Fujian, Guangdong, and Zhejiang. Only Qing or eligible mainland successors can be targeted. While the [Taiping pact](08-taiping-rebellion.md#collect-the-promises) is in force, use its settlement instead of this play against Taiping.
 
-Confirm the preview to start a normal diplomatic play. The preset **Return State** demands cost **no Infamy**; additional demands follow the ordinary rules. Exclude treaty ports and holdings of unrelated foreign powers. Show blocked targets and why, then recheck ownership, claims, and diplomatic restrictions on confirmation. The decision stays available during reunification for any legal coastal claim.
+Confirm the preview to start a normal diplomatic play. A successful launch adds **10% military goods costs for one year** regardless of the number of demands. Another launch refreshes the term. Reviewing or canceling costs nothing. The preset **Return State** demands cost **no Infamy**; additional demands follow the ordinary rules. Exclude treaty ports and holdings of unrelated foreign powers. Show blocked targets and why, then recheck ownership, claims, and diplomatic restrictions on confirmation. The decision stays available during reunification for any legal coastal claim.
 
 ## Consolidate the foothold
 

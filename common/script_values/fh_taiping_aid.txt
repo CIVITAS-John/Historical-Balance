@@ -5,12 +5,12 @@
 
 fh_taiping_procurement_cost = {
 	value = gold_reserves_limit
-	multiply = 0.05
+	multiply = 0.025
 }
 
 fh_taiping_heavy_procurement_cost = {
 	value = gold_reserves_limit
-	multiply = 0.10
+	multiply = 0.05
 }
 
 fh_taiping_arms_weekly_quantity = {

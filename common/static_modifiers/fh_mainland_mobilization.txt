@@ -20,17 +20,22 @@
 
 fh_mainland_mobilization_support = {
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds"
-	interest_group_approval_add = 5
+	interest_group_approval_add = 3
 }
 
 fh_mainland_mobilization_protest = {
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds"
-	interest_group_approval_add = -5
+	interest_group_approval_add = -3
 }
 
 fh_mainland_mobilization_officer_protest = {
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds"
 	interest_group_approval_add = -2
+}
+
+fh_mainland_expedition_contracts = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds"
+	country_military_goods_cost_mult = 0.10
 }
 
 fh_mainland_war_never_fought = {
@@ -45,5 +50,5 @@ fh_mainland_officer_disappointment = {
 
 fh_mainland_war_defeat = {
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
-	country_legitimacy_base_add = -5
+	country_legitimacy_base_add = -10
 }
