@@ -30,7 +30,7 @@ fh_court_faith_nominate_protestant = {
 	possible = {
 		fh_court_faith_nomination_open = yes
 		OR = {
-			fh_court_faith_protestant_overlord = yes
+			fh_court_faith_protestant_patron = yes
 			any_interest_group = { fh_court_faith_protestant_sponsor = yes }
 		}
 	}

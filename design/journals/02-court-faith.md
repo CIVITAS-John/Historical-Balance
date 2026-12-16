@@ -22,9 +22,9 @@ The opening audience introduces Xu Wenjing, a Catholic scholar of the Confucian 
 - **Monthly drift:** Add all applicable effects:
   - +1 while the Manila Compact with Spain is active.
   - +1 while the Catholic Missions are in government.
-  - +1 while Tungning has a direct overlord whose state religion has Christian heritage.
+  - +1 while the state religion of Tungning’s direct overlord or a foreign power bloc leader has Christian heritage. Count this once even if both qualify.
   - −1 if the Ming Estates are in government or another governing group has a Traditionalist leader. Count this once.
-  - −1 while Tungning has a direct overlord whose state religion does not have Christian heritage.
+  - −1 while Tungning is a subject and neither patron qualifies for the Christian bonus.
   - Add the Catholic and Protestant shares of Tungning’s Taiwan population and subtract the Confucian and Mahayana shares. A difference of 20 percentage points moves the bar by 0.20 that month. Other faiths are neutral, and the factor is zero if Tungning owns no part of Taiwan.
 
 A nomination changes the bar and the proposed outcome only. The Catholic Missions retain their name, traits, and constituency until settlement. The court can settle only on one of the four faiths below.
@@ -36,13 +36,13 @@ The four nominations share a six-month cooldown. Give the qualifying domestic sp
 | Nominate | Backing | Opposition |
 | --- | --- | --- |
 | Catholic | Governing Catholic Missions, or the active Manila Compact | Ming Estates |
-| Protestant | A governing Reformer or Market Liberal; the governing School of Practical Learning with a Taiwan university; or a direct overlord whose state religion is Christian but not Catholic | Catholic Missions |
+| Protestant | A governing Reformer or Market Liberal; the governing School of Practical Learning with a Taiwan university; or a direct overlord or foreign power bloc leader whose state religion is Christian but not Catholic | Catholic Missions |
 | Confucian | Governing Ming Estates or a governing Traditionalist | Catholic Missions |
 | Mahayana Buddhist | A governing Traditionalist or at least 10% Mahayana Buddhist population in Tungning’s Taiwan | Catholic Missions |
 
 - **Hear the Missions** adds **+12** and nominates Catholicism or Protestantism. For six months, Taiwan gains 5 percentage points of education access and Tungning loses 5% bureaucracy to oversight of mission schools.
 - **Consult the Academies and Temples** adds **−12** and nominates Confucianism or Mahayana Buddhism. For six months, Tungning gains 5% bureaucracy from local academies and loses 5% technology spread.
-- The Manila Compact, a non-Catholic Christian overlord, or the Buddhist population can sponsor a nomination without a domestic group.
+- The Manila Compact, a non-Catholic Christian overlord or bloc leader, or the Buddhist population can sponsor a nomination without a domestic group.
 
 ## Court events
 
@@ -93,6 +93,6 @@ Use `rel:catholic`, `rel:protestant`, `rel:confucian`, and `rel:mahayana` for th
 - Verify that neither ordinary enactment, imposed enactment, nor repeal can bypass the lock during debate or audience. Restore the Ming in both phases without resetting progress. Force a replacement law and confirm only the interruption aftermath applies, without a second law change.
 - Trace Keep, Repeal, both eligible and blocked switches, and audience timeout. Exercise a choice that becomes illegal and verify it keeps the Articles. Settlement itself leaves the Manila Compact, Pop religions, and unrelated laws or enactments intact except for the school law fallback.
 - Show the Catholic Missions throughout nominations and the audience, then check the Devout name, leader, traits, and support after all four faith outcomes. Trace an unavailable Luo and an already matching incumbent. Keep other countries’ Devout unchanged.
-- Check drift with independent Tungning, direct Christian and non-Christian overlords, and no owned Taiwan state. Changing Taiwan’s religious makeup must change the monthly balance. The faith journal runs alongside the mainland debate and can settle independently of it.
+- Check drift with independent Tungning, Christian and non-Christian overlords, mixed and matching bloc leaders, Tungning leading its own bloc, and no owned Taiwan state. Changing Taiwan’s religious makeup must change the monthly balance. The faith journal runs alongside the mainland debate and can settle independently of it.
 - Trace both conversion branches, the quarterly draw, the shared cooldown and the 30-day response window. Check a Protestant partner on either side of a treaty and discard a visit if that treaty ends or the partner changes faith. Check loss of Taiwan before and after a response and a visit with Talavan unavailable.
 - References: `common/scripted_effects/fh_tungning_setup.txt` and `common/scripted_effects/fh_tungning_diplomacy.txt`; vanilla `common/law_groups/00_laws.txt` (church law lock), `common/laws/00_church_and_state.txt` (eligibility), `common/amendments/00_amendments_ip5_04.txt` (amendment precedent), and `events/bic_breakup.txt` (state religion changes).

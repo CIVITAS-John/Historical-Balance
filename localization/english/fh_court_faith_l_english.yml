@@ -12,7 +12,7 @@
  fh_court_faith_manila_drift: "Active Manila Compact"
  fh_court_faith_missions_drift: "Catholic Missions in Government"
  fh_court_faith_traditionalist_drift: "Ming Estates or a Traditionalist Leader in Government"
- fh_court_faith_christian_overlord_drift: "Christian Overlord"
+ fh_court_faith_christian_patron_drift: "Christian Overlord or Power Bloc Leader"
  fh_court_faith_nonchristian_overlord_drift: "Non-Christian Overlord"
  fh_court_faith_taiwan_drift: "Balance of Faiths in Taiwan"
  fh_court_faith_nominate_catholic: "Hear the Catholic Missions"

@@ -36,15 +36,15 @@
 		progress_condition = {
 			limit = {
 				fh_court_faith_debate_active = yes
-				fh_court_faith_christian_overlord = yes
+				fh_court_faith_christian_patron = yes
 			}
-			add = { desc = fh_court_faith_christian_overlord_drift value = 1 }
+			add = { desc = fh_court_faith_christian_patron_drift value = 1 }
 		}
 		progress_condition = {
 			limit = {
 				fh_court_faith_debate_active = yes
 				is_subject = yes
-				fh_court_faith_christian_overlord = no
+				fh_court_faith_christian_patron = no
 			}
 			add = { desc = fh_court_faith_nonchristian_overlord_drift value = -1 }
 		}
