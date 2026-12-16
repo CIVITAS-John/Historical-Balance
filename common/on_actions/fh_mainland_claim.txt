@@ -28,6 +28,14 @@ fh_mainland_claim_country_update = {
 			limit = { fh_mainland_fork_open = yes }
 			fh_taiping_open_journal = yes
 		}
+		# Backfill older reassertions once, without restoring claims lost later.
+		if = {
+			limit = {
+				has_variable = fh_mainland_claim_reasserted
+				NOT = { has_variable = fh_mainland_eastern_guangdong_checked }
+			}
+			fh_mainland_grant_eastern_guangdong = yes
+		}
 		fh_strait_check_discount = yes
 	}
 }

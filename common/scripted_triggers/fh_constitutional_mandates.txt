@@ -113,26 +113,7 @@ fh_constitution_keeps_passage_province = {
 }
 
 fh_constitution_philippine_rule = {
-	OR = {
-		fh_manila_direct_subject = yes
-		AND = {
-			p:x0D8236 ?= { owner ?= prev }
-			fh_constitution_manila_conquest_holdings = yes
-		}
-	}
-}
-
-fh_constitution_manila_conquest_holdings = {
-	# JE04 saves its opening province scopes in this country variable list.
-	# A snapshot stays authoritative after the journal closes.
-	trigger_if = {
-		limit = { has_variable_list = fh_manila_starting_provinces }
-		fh_manila_recorded_conquest_holdings = yes
-	}
-	trigger_else = {
-		p:xD2CA4A ?= { owner ?= prev }
-		fh_constitution_manila_ordinary_balance > 0
-	}
+	fh_manila_rule = yes
 }
 
 fh_constitution_southern_support = {

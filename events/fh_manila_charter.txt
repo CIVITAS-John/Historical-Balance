@@ -42,6 +42,20 @@ fh_manila_charter.1 = {
 		ai_chance = {
 			base = 15
 			modifier = {
+				trigger = { scope:fh_manila_charter_proposer ?= { has_modifier = fh_future_goodwill } }
+				add = 15
+			}
+			modifier = {
+				trigger = {
+					any_country = {
+						NOT = { this = scope:fh_manila_charter_proposer }
+						has_attitude = { who = c:PHI attitude = belligerent }
+						army_power_projection > c:PHI.army_power_projection
+					}
+				}
+				add = 20
+			}
+			modifier = {
 				trigger = {
 					NOT = {
 						scope:fh_manila_charter_proposer ?= { fh_manila_charter_terms_still_legal = yes }
@@ -73,7 +87,7 @@ fh_manila_charter.1 = {
 		hidden_effect = {
 			scope:fh_manila_charter_proposer ?= {
 				if = {
-					limit = { has_variable = fh_manila_charter_response_window }
+					limit = { has_variable = fh_manila_charter_response_window fh_manila_charter_terms_still_legal = yes }
 					fh_manila_finish_charter = { RESULT = 2 }
 				}
 				else = { fh_manila_finish_charter = { RESULT = 3 } }
@@ -101,7 +115,7 @@ fh_manila_charter.1 = {
 fh_manila_charter.2 = {
 	type = country_event
 	hidden = yes
-	trigger = { has_variable = fh_manila_charter_pending }
+	trigger = { has_variable = fh_manila_charter_pending NOT = { has_variable = fh_manila_charter_response_window } }
 	immediate = { fh_manila_finish_charter = { RESULT = 3 } }
 }
 

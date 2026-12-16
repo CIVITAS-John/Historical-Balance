@@ -63,13 +63,13 @@ Tungning’s effects come first. The Dutch rival’s effects apply to the rival 
 
 Cessions transfer only eligible Lanfang parcels under the [Southern Passage land rule](03-dutch-east-indies.md#outcomes). Apply the same cession aftermath when only tributaries remain and no parcel changes hands.
 
-## [Manila](04-philippines.md#outcomes-ai-and-static-checks)
+## [Manila](04-philippines.md#settlements)
 
-| Final result | Modifier on Tungning | Duration | Immediate effects |
-| --- | --- | --- | --- |
-| Peaceful submission through a legal agreement | **The Manila Settlement:** +10 prestige | 4 years | −5% radicals among Tungning’s Maritime Houses supporters; +10 relations with the Philippines. |
-| Submission by enforced goal or qualifying conquest | **The Manila Settlement:** +15 prestige | 6 years | −5% radicals among Tungning’s southern-expedition Army and Fleet supporters; +2% among Tungning’s Maritime Houses supporters. |
-| Opportunity expires, including after a qualifying deadline conflict ends without success | **A Missed Crossing:** −10 prestige | 2 years | +2% radicals among southern-expedition Army and Fleet supporters. |
+| Final result | Modifier on Tungning | Duration |
+| --- | --- | --- |
+| Brothers Across the Sea | **A Pacific Alliance:** +10 prestige and +10% trade advantage | 10 years |
+| The Zheng Flag over Manila | **The Southern Dominion:** +20 prestige and +10% prestige from naval power projection | 10 years |
+| Another Master’s Flag or The Opportunity Passes | None | — |
 
 ## [Constitutional debate](05-constitutional-settlement.md#ratification)
 

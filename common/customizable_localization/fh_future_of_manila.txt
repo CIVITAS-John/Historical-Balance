@@ -1,0 +1,64 @@
+﻿fh_future_clock = {
+	type = country
+	random_valid = no
+	text = { trigger = { has_variable = fh_manila_deadline_hold } localization_key = fh_future_hold }
+	text = { trigger = { has_variable = fh_future_timer } localization_key = fh_future_date }
+	text = { localization_key = fh_future_settled }
+}
+
+fh_future_offer_status = {
+	type = country
+	random_valid = no
+	text = { trigger = { has_variable = fh_manila_charter_pending } localization_key = fh_future_pending }
+	text = { trigger = { has_variable = fh_future_refused } localization_key = fh_future_cooldown }
+	text = { localization_key = fh_future_empty }
+}
+
+fh_future_free_check = {
+	type = country
+	random_valid = no
+	text = { trigger = { fh_manila_phi_independent = yes } localization_key = fh_future_yes }
+	text = { localization_key = fh_future_no }
+}
+
+fh_future_trade_check = {
+	type = country
+	random_valid = no
+	text = { trigger = { fh_manila_phi_has_manila = yes fh_manila_charter_commercial_agreement = yes } localization_key = fh_future_yes }
+	text = { localization_key = fh_future_no }
+}
+
+fh_future_defense_check = {
+	type = country
+	random_valid = no
+	text = { trigger = { fh_manila_phi_has_manila = yes fh_manila_defense = yes } localization_key = fh_future_yes }
+	text = { localization_key = fh_future_no }
+}
+
+fh_future_friendly_check = {
+	type = country
+	random_valid = no
+	text = { trigger = { fh_future_relations >= 50 } localization_key = fh_future_yes }
+	text = { localization_key = fh_future_no }
+}
+
+fh_future_subject_check = {
+	type = country
+	random_valid = no
+	text = { trigger = { fh_manila_phi_has_manila = yes c:PHI ?= { overlord ?= prev } } localization_key = fh_future_yes }
+	text = { localization_key = fh_future_no }
+}
+
+fh_future_city_check = {
+	type = country
+	random_valid = no
+	text = { trigger = { p:x0D8236 ?= { owner ?= prev } } localization_key = fh_future_yes }
+	text = { localization_key = fh_future_no }
+}
+
+fh_future_cebu_check = {
+	type = country
+	random_valid = no
+	text = { trigger = { p:xD2CA4A ?= { owner ?= prev } } localization_key = fh_future_yes }
+	text = { localization_key = fh_future_no }
+}

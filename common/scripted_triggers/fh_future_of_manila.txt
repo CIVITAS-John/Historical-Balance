@@ -1,0 +1,64 @@
+﻿fh_manila_phi_has_manila = {
+	c:PHI ?= { is_country_alive = yes }
+	p:x0D8236 ?= { owner ?= c:PHI }
+}
+
+fh_manila_phi_independent = {
+	fh_manila_phi_has_manila = yes
+	c:PHI ?= { is_subject = no }
+}
+
+fh_manila_unresolved = {
+	fh_is_tungning_founder = yes
+	has_variable = fh_future_active
+}
+
+fh_manila_window_open = {
+	fh_manila_unresolved = yes
+	has_variable = fh_future_timer
+	fh_manila_phi_independent = yes
+}
+
+fh_manila_rule = {
+	OR = {
+		AND = {
+			fh_manila_phi_has_manila = yes
+			c:PHI ?= { overlord ?= prev }
+		}
+		AND = {
+			p:x0D8236 ?= { owner ?= prev }
+			p:xD2CA4A ?= { owner ?= prev }
+		}
+	}
+}
+
+fh_manila_defense = {
+	OR = {
+		has_treaty_alliance_with = { TARGET = c:PHI }
+		has_treaty_defensive_pact_with = { TARGET = c:PHI }
+	}
+}
+
+fh_manila_partnership = {
+	fh_manila_phi_independent = yes
+	"relations(c:PHI)" >= 50
+	fh_manila_defense = yes
+	fh_manila_charter_commercial_agreement = yes
+}
+
+fh_manila_prefers_alliance = {
+	c:PHI ?= { is_country_alive = yes }
+	"relations(c:PHI)" >= 30
+	NAND = {
+		ig:ig_armed_forces ?= { is_in_government = yes }
+		fh_mainland_officers_southern = yes
+	}
+}
+
+fh_manila_ready = {
+	fh_is_tungning_founder = yes
+	has_variable = fh_future_candidate
+	NOT = { has_variable = fh_future_wait }
+	fh_manila_phi_independent = yes
+	NOT = { has_variable = fh_future_result }
+}

@@ -33,23 +33,17 @@ fh_journal_opening.3 = {
 	option = { name = fh_journal_opening.3.a }
 }
 
-# The Manila Question
+# The Future of Manila
 fh_journal_opening.4 = {
 	type = country_event
 	placement = root
+	trigger = { fh_manila_window_open = yes }
 	title = fh_journal_opening.4.t
 	event_image = { texture = "gfx/event_pictures/fictional_history/manila_waterfront.dds" }
-	desc = {
-		first_valid = {
-			triggered_desc = {
-				trigger = { fh_manila_phi_independent = yes }
-				desc = fh_journal_opening.4.independent
-			}
-			desc = fh_journal_opening.4.d
-		}
-	}
+	desc = fh_journal_opening.4.d
 	icon = "gfx/interface/icons/event_icons/event_trade.dds"
-	option = { name = fh_journal_opening.4.a }
+	option = { name = fh_journal_opening.4.a custom_tooltip = fh_future_alliance_goal }
+	option = { name = fh_journal_opening.4.b custom_tooltip = fh_future_dominion_goal }
 }
 
 # The Return to the Mainland

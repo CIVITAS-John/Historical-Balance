@@ -4,7 +4,7 @@
 	possible = {
 		custom_tooltip = {
 			text = fh_manila_charter_unused_tt
-			NOT = { has_variable = fh_manila_charter_used }
+			NOR = { has_variable = fh_future_refused has_variable = fh_manila_charter_pending }
 		}
 		fh_manila_charter_eligible = yes
 	}
@@ -18,8 +18,8 @@
 		value = 0
 		if = {
 			limit = {
-				"relations(c:PHI)" >= 50
-				NOT = { has_variable = fh_manila_charter_used }
+				fh_manila_prefers_alliance = no
+				NOR = { has_variable = fh_future_refused has_variable = fh_manila_charter_pending }
 				fh_manila_charter_eligible = yes
 				c:PHI ?= {
 					OR = {

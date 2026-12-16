@@ -1,0 +1,66 @@
+﻿fh_je_future_of_manila = {
+	group = je_group_foreign_affairs
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	transferable = no
+	can_revolution_inherit = no
+	can_deactivate = yes
+
+	is_shown_when_inactive = { fh_manila_ready = yes }
+	possible = {
+		OR = {
+			fh_manila_ready = yes
+			fh_manila_unresolved = yes
+			has_variable = fh_future_result
+		}
+	}
+	immediate = { fh_future_start = yes }
+	on_weekly_pulse = {
+		effect = {
+			if = { limit = { fh_manila_unresolved = yes } fh_future_review_position = yes }
+		}
+	}
+	scripted_button = fh_future_embassy
+	scripted_button = fh_manila_offer_charter
+
+	outcome = {
+		header = fh_future_alliance_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = fh_future_alliance_conclusion
+		trigger = {
+			custom_tooltip = {
+				text = fh_future_alliance_goal
+				var:fh_future_result ?= 1
+			}
+		}
+		effect = { fh_show_journal_action_report = { EVENT = 31 } }
+	}
+
+	outcome = {
+		header = fh_future_dominion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = fh_future_dominion_conclusion
+		trigger = {
+			custom_tooltip = {
+				text = fh_future_dominion_goal
+				var:fh_future_result ?= 2
+			}
+		}
+		effect = { fh_show_journal_action_report = { EVENT = 32 } }
+	}
+
+	outcome = {
+		header = fh_future_expiry_header
+		effect_header = je_standard_on_failure_header
+		color = "blue_negative"
+		conclusion_desc = fh_future_expiry_conclusion
+		trigger = {
+			custom_tooltip = {
+				text = fh_future_expiry_goal
+				var:fh_future_result ?= 3
+			}
+		}
+		effect = { fh_show_journal_action_report = { EVENT = 33 } }
+	}
+}

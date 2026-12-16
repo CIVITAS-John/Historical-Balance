@@ -113,10 +113,10 @@ fh_journal_action_report.11 = {
 fh_journal_action_report.12 = {
 	type = country_event
 	placement = root
-	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
 	title = fh_journal_action_report.12.t
 	desc = fh_journal_action_report.12.d
-	event_image = { texture = "gfx/event_pictures/fictional_history/strait_flotilla.dds" }
+	event_image = { texture = "gfx/event_pictures/fictional_history/manila_waterfront.dds" }
 	option = { name = fh_journal_action_report.12.a default_option = yes }
 }
 
@@ -278,4 +278,74 @@ fh_journal_action_report.28 = {
 	desc = fh_journal_action_report.28.d
 	event_image = { texture = "gfx/event_pictures/fictional_history/shanghai_roads.dds" }
 	option = { name = fh_journal_action_report.28.a default_option = yes }
+}
+
+fh_journal_action_report.29 = {
+	type = country_event
+	placement = root
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	title = fh_journal_action_report.29.t
+	desc = fh_journal_action_report.29.d
+	event_image = { texture = "gfx/event_pictures/fictional_history/strait_flotilla.dds" }
+	option = { name = fh_journal_action_report.29.a default_option = yes }
+}
+
+fh_journal_action_report.30 = {
+	type = country_event
+	placement = root
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	title = fh_journal_action_report.30.t
+	desc = fh_journal_action_report.30.d
+	event_image = { texture = "gfx/event_pictures/fictional_history/tungning_audience.dds" }
+	option = { name = fh_journal_action_report.30.a default_option = yes }
+}
+
+fh_journal_action_report.31 = {
+	type = country_event
+	placement = root
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+	title = fh_journal_action_report.31.t
+	desc = fh_journal_action_report.31.d
+	event_image = { texture = "gfx/event_pictures/fictional_history/manila_waterfront.dds" }
+	option = { name = fh_journal_action_report.31.a default_option = yes }
+}
+
+fh_journal_action_report.32 = {
+	type = country_event
+	placement = root
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+	title = fh_journal_action_report.32.t
+	desc = fh_journal_action_report.32.d
+	event_image = { texture = "gfx/event_pictures/fictional_history/manila_waterfront.dds" }
+	option = { name = fh_journal_action_report.32.a default_option = yes }
+}
+
+fh_journal_action_report.33 = {
+	type = country_event
+	placement = root
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+	title = fh_journal_action_report.33.t
+	desc = fh_journal_action_report.33.d
+	event_image = { texture = "gfx/event_pictures/fictional_history/manila_waterfront.dds" }
+	option = { name = fh_journal_action_report.33.a default_option = yes }
+}
+
+fh_journal_action_report.34 = {
+	type = country_event
+	placement = root
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	title = fh_journal_action_report.34.t
+	desc = fh_journal_action_report.34.d
+	event_image = { texture = "gfx/event_pictures/fictional_history/mainland_registers.dds" }
+	option = { name = fh_journal_action_report.34.a default_option = yes }
+}
+
+fh_journal_action_report.35 = {
+	type = country_event
+	placement = root
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	title = fh_journal_action_report.35.t
+	desc = fh_journal_action_report.35.d
+	event_image = { texture = "gfx/event_pictures/fictional_history/mainland_registers.dds" }
+	option = { name = fh_journal_action_report.35.a default_option = yes }
 }

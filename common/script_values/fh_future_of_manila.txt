@@ -1,0 +1,12 @@
+﻿fh_future_embassy_cost = {
+	value = gold_reserves_limit
+	multiply = 0.02
+}
+
+fh_future_relations = {
+	value = 0
+	if = {
+		limit = { c:PHI ?= { is_country_alive = yes } }
+		add = "relations(c:PHI)"
+	}
+}

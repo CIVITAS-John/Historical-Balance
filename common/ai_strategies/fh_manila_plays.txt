@@ -90,7 +90,6 @@ fh_manila_seek_submission_strategy = {
 					scope:target_country ?= c:PHI
 					scope:target_state ?= p:xD2CA4A.state
 					p:xD2CA4A ?= { owner ?= c:PHI }
-					is_target_in_variable_list = { name = fh_manila_starting_provinces target = p:xD2CA4A }
 					scope:diplomatic_play ?= {
 						has_variable = fh_manila_play_qualified
 						initiator_is = root

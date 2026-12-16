@@ -177,30 +177,3 @@ fh_constitution_ming_cap = {
 		add = 150
 	}
 }
-
-fh_constitution_manila_ordinary_balance = {
-	value = 0
-	every_scope_state = {
-		limit = {
-			is_treaty_port = no
-			OR = {
-				state_region = s:STATE_LUZON
-				state_region = s:STATE_VISAYAS
-			}
-		}
-		add = num_provinces
-	}
-	multiply = 2
-	s:STATE_LUZON = { subtract = fh_constitution_ordinary_provinces }
-	s:STATE_VISAYAS = { subtract = fh_constitution_ordinary_provinces }
-}
-
-# State region scope. A province with a treaty-port marker counts unless it is
-# actually in a treaty-port enclave.
-fh_constitution_ordinary_provinces = {
-	value = num_provinces
-	every_scope_state = {
-		limit = { is_treaty_port = yes }
-		subtract = num_provinces
-	}
-}

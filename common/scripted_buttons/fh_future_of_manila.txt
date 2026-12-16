@@ -1,0 +1,28 @@
+﻿fh_future_embassy = {
+	name = fh_future_embassy
+	desc = fh_future_embassy_desc
+	possible = {
+		custom_tooltip = { text = fh_manila_charter_window_tt fh_manila_window_open = yes }
+		custom_tooltip = { text = fh_manila_charter_peace_tt fh_manila_charter_peace = yes }
+		custom_tooltip = { text = fh_future_unused_tt NOT = { has_variable = fh_future_sent } }
+		in_default = no
+		gold_reserves >= fh_future_embassy_cost
+	}
+	effect = {
+		hidden_effect = { set_variable = fh_future_sent }
+		add_treasury = { value = fh_future_embassy_cost multiply = -1 }
+		change_relations = { country = c:PHI value = 20 }
+		add_modifier = { name = fh_future_goodwill years = 5 }
+		hidden_effect = {
+			fh_show_journal_action_report = { EVENT = 12 }
+			fh_manila_queue_review = yes
+		}
+	}
+	ai_chance = {
+		value = 0
+		if = {
+			limit = { gold_reserves >= fh_future_embassy_cost "relations(c:PHI)" < 70 }
+			add = 30
+		}
+	}
+}

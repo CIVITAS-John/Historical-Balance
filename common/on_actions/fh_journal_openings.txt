@@ -20,8 +20,8 @@ fh_journal_opening = {
 				fh_queue_journal_opening = { ENTRY = fh_je_southern_passage EVENT = fh_journal_opening.3 DAYS = 1 }
 			}
 			else_if = {
-				limit = { je:fh_je_manila_question ?= root }
-				fh_queue_journal_opening = { ENTRY = fh_je_manila_question EVENT = fh_journal_opening.4 DAYS = 1 }
+				limit = { je:fh_je_future_of_manila ?= root }
+				fh_queue_journal_opening = { ENTRY = fh_je_future_of_manila EVENT = fh_journal_opening.4 DAYS = 1 }
 			}
 			else_if = {
 				limit = { je:fh_je_mainland_foothold ?= root }

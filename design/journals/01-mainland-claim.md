@@ -11,7 +11,7 @@ The memorials laid before Zheng Wenhai still speak in the name of Great Ming. Th
 
 ## Mainland foothold
 
-The objectives are **Fujian**, **Guangdong**, and **Zhejiang**. Check each Victoria 3 state region separately.
+The objectives are **Fujian**, **Western Guangdong**, and **Zhejiang**. Check each Victoria 3 state region separately.
 
 - **Counts:** Tungning directly owns all land in the region apart from treaty-port enclaves. It must own ordinary land in the region.
 - **Exempt:** Actual treaty-port enclaves can remain in foreign hands. A designated port province held as ordinary territory is still required.
@@ -69,7 +69,7 @@ Both actions share a six-month cooldown. The starting government can use either 
 
 - When a court action or event answer would reach 200, let its confirmation offer a measured declaration or a public challenge. Use the measured declaration on monthly progress or qualifying ownership. At the Taiping fork, offer both versions of reassertion in the existing choice. The AI prefers a public challenge only with a mainland-first Army and Fleet in government and enough credit room (under 75% of credit used, out of default).
 - Record `reclaim` and `mainland_settled`, close the journal, and apply the chosen [mainland aftermath](outcome-modifiers.md#mainland-claim).
-- Add Tungning claims on any of the three regions that do not already meet the foothold rule.
+- Claim Fujian, Western Guangdong, Eastern Guangdong and Zhejiang wherever the direct ownership rule is not yet met. Eastern Guangdong is an additional claim, not a fourth foothold objective.
 - Open [The Return to the Mainland](06-mainland-reconquest.md#opening) and start [mobilization](06-mainland-reconquest.md#mobilization-after-reassertion) once, including when a foothold prompted the decision. Boost army and navy combat readiness and reduce investment pool contribution efficiency by 50% for the duration.
 - Unlock [Press the Mainland Claims](06-mainland-reconquest.md#decision-press-the-mainland-claims) to pursue the outstanding coastal claims.
 - When mobilization ends, unlock the constitutional debate. Reassertion makes the Ming route possible; it does not choose a dynasty.
@@ -88,7 +88,7 @@ Both actions share a six-month cooldown. The starting government can use either 
 ### Effects of final renunciation
 
 - On ratification, refusal, expiry, or an unavailable deal, record `renounce` and `mainland_settled` and close the journal. A canceled offer due to reconquest does not count as renunciation.
-- Remove Tungning’s claims on Fujian, Guangdong, and Zhejiang.
+- Remove Tungning’s claims on Fujian, both Guangdong regions, and Zhejiang.
 - Apply the matching [renunciation aftermath](outcome-modifiers.md#mainland-claim) after the offer’s final status is known.
 - Unlock the constitutional debate with the Ming track permanently closed.
 - On refusal, expiry, or failure to agree, record the reason and leave existing diplomacy intact.

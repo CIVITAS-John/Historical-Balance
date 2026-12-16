@@ -1,0 +1,14 @@
+﻿fh_future_alliance = {
+	country_prestige_add = 10
+	state_trade_advantage_mult = 0.10
+}
+
+fh_future_dominion = {
+	country_prestige_add = 20
+	country_prestige_from_navy_power_projection_mult = 0.10
+}
+
+# Our diplomatic action scores and Manila’s response event read this modifier.
+fh_future_goodwill = {
+	country_improve_relations_speed_mult = 0.05
+}

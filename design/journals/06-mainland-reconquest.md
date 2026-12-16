@@ -21,7 +21,7 @@ Mobilization lasts up to **three years**. Army and fleet formations regain Organ
 
 ## Decision: Press the Mainland Claims
 
-After reasserting, use **Press the Mainland Claims** to preview demands against **one** eligible government at a time. Show the target and each outstanding claim it holds in Fujian, Guangdong, and Zhejiang. Only Qing or eligible mainland successors can be targeted. While the [Taiping pact](08-taiping-rebellion.md#collect-the-promises) is in force, use its settlement instead of this play against Taiping.
+After reasserting, use **Press the Mainland Claims** to preview demands against **one** eligible government at a time. Show the target and each outstanding claim it holds in Fujian, both Guangdong regions, and Zhejiang. Only Qing or eligible mainland successors can be targeted. While the [Taiping pact](08-taiping-rebellion.md#collect-the-promises) is in force, use its settlement instead of this play against Taiping.
 
 Confirm the preview to start a normal diplomatic play. A successful launch adds **10% military goods costs for one year** regardless of the number of demands. Another launch refreshes the term. Reviewing or canceling costs nothing. The preset **Return State** demands cost **no Infamy**; additional demands follow the ordinary rules. Exclude treaty ports and holdings of unrelated foreign powers. Show blocked targets and why, then recheck ownership, claims, and diplomatic restrictions on confirmation. The decision stays available during reunification for any legal coastal claim.
 

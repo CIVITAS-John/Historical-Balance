@@ -203,6 +203,11 @@ fh_mainland_add_outstanding_claim = {
 	}
 }
 
+fh_mainland_grant_eastern_guangdong = {
+	set_variable = fh_mainland_eastern_guangdong_checked
+	fh_mainland_add_outstanding_claim = { REGION = STATE_SHAOZHOU }
+}
+
 fh_mainland_remove_claim = {
 	if = {
 		limit = { has_claim = s:$REGION$ }
@@ -222,6 +227,7 @@ fh_mainland_reassert = {
 		fh_mainland_finish = yes
 		fh_mainland_add_outstanding_claim = { REGION = STATE_FUJIAN }
 		fh_mainland_add_outstanding_claim = { REGION = STATE_GUANGDONG }
+		fh_mainland_grant_eastern_guangdong = yes
 		fh_mainland_add_outstanding_claim = { REGION = STATE_ZHEJIANG }
 		fh_mainland_open_foothold = yes
 		fh_mainland_start_mobilization = yes
@@ -244,6 +250,7 @@ fh_mainland_reassert = {
 				change_relations = { country = c:CHI value = -30 }
 			}
 		}
+		fh_show_journal_action_report = { EVENT = 29 }
 	}
 }
 
@@ -260,6 +267,7 @@ fh_mainland_renounce = {
 		fh_mainland_finish = yes
 		fh_mainland_remove_claim = { REGION = STATE_FUJIAN }
 		fh_mainland_remove_claim = { REGION = STATE_GUANGDONG }
+		fh_mainland_remove_claim = { REGION = STATE_SHAOZHOU }
 		fh_mainland_remove_claim = { REGION = STATE_ZHEJIANG }
 		set_variable = fh_constitutional_debate_unlocked
 		ig:ig_industrialists ?= { add_modifier = { name = fh_mainland_renunciation_approval years = 3 } }
@@ -283,6 +291,11 @@ fh_mainland_renounce = {
 			fh_mainland_claim_radicals = { VALUE = small_radicals }
 			fh_taiping_open_journal = yes
 			fh_taiping_close = yes
+			# An active Return to the Mainland reports both decisions in its outcome.
+			if = {
+				limit = { NOT = { has_journal_entry = fh_je_mainland_foothold } }
+				fh_show_journal_action_report = { EVENT = 30 }
+			}
 		}
 		else = {
 			add_modifier = { name = fh_mainland_unanswered_accord years = 2 }

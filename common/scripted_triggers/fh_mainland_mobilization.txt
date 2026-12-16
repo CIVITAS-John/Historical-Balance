@@ -41,6 +41,7 @@ fh_mainland_claim_target_state = {
 	OR = {
 		state_region = s:STATE_FUJIAN
 		state_region = s:STATE_GUANGDONG
+		state_region = s:STATE_SHAOZHOU
 		state_region = s:STATE_ZHEJIANG
 	}
 }
@@ -213,6 +214,7 @@ fh_mainland_claims_decision_visible = {
 	OR = {
 		fh_mainland_claim_outstanding = { REGION = STATE_FUJIAN }
 		fh_mainland_claim_outstanding = { REGION = STATE_GUANGDONG }
+		fh_mainland_claim_outstanding = { REGION = STATE_SHAOZHOU }
 		fh_mainland_claim_outstanding = { REGION = STATE_ZHEJIANG }
 	}
 }

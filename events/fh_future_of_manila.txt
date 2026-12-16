@@ -1,0 +1,28 @@
+﻿namespace = fh_future_manila
+
+fh_future_manila.2 = {
+	type = country_event
+	hidden = yes
+	trigger = { fh_manila_unresolved = yes has_variable = fh_future_review }
+	immediate = {
+		remove_variable = fh_future_review
+		fh_future_review_position = yes
+	}
+}
+
+fh_future_manila.3 = {
+	type = country_event
+	hidden = yes
+	trigger = { fh_manila_unresolved = yes NOT = { has_variable = fh_future_timer } }
+	immediate = { fh_future_review_position = yes }
+}
+
+fh_future_manila.4 = {
+	type = country_event
+	placement = root
+	title = fh_future_manila.4.t
+	desc = fh_future_manila.4.d
+	event_image = { texture = "gfx/event_pictures/fictional_history/manila_waterfront.dds" }
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+	option = { name = fh_future_manila.4.a }
+}

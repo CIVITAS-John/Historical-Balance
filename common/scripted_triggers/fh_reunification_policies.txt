@@ -20,7 +20,7 @@ fh_reunification_philippine_land = {
 	}
 }
 
-# A suspended Manila window still reserves the Philippine holdings.
+# Only an active Manila journal reserves the Philippine holdings.
 fh_reunification_manila_unsettled = {
 	global_var:fh_tungning_founder ?= { fh_manila_unresolved = yes }
 }
