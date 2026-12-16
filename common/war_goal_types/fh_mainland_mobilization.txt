@@ -16,7 +16,12 @@ fh_mainland_return_state = {
 	contestion_type = control_target_state
 	target_type = state
 
-	possible = { always = no }
+	# Offer this as an opening demand only. The decision scripts the other
+	# primary demands; manual additions must pay ordinary Return State costs.
+	possible = {
+		global_var:fh_tungning_founder ?= this
+		NOT = { exists = scope:diplomatic_play }
+	}
 	valid = {
 		global_var:fh_tungning_founder ?= this
 		trigger_if = {

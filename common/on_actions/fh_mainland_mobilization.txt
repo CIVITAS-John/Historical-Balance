@@ -19,7 +19,6 @@ on_war_end = {
 	}
 }
 
-# Also catch a war ending in the same peace settlement that grants a foothold.
 # Retain the first play scope so a country loss notification can still use it.
 fh_mainland_track_finished_war = {
 	trigger = {
@@ -36,7 +35,6 @@ fh_mainland_track_finished_war = {
 	}
 	effect = {
 		global_var:fh_tungning_founder = {
-			set_variable = { name = fh_mainland_qing_war_ended_today value = root days = 1 }
 			fh_mainland_record_war = { PLAY = root }
 			fh_mainland_finish_mobilization = yes
 		}
@@ -82,7 +80,6 @@ fh_mainland_record_war_end = {
 		fh_mainland_matches_or_can_track_war = yes
 	}
 	effect = {
-		set_variable = { name = fh_mainland_qing_war_ended_today value = scope:diplomatic_play days = 1 }
 		fh_mainland_record_war = { PLAY = scope:diplomatic_play }
 		fh_mainland_finish_mobilization = yes
 	}
@@ -94,8 +91,6 @@ fh_mainland_record_lost_war = {
 		fh_mainland_matches_or_can_track_war = yes
 	}
 	effect = {
-		set_variable = { name = fh_mainland_qing_war_ended_today value = scope:diplomatic_play days = 1 }
-		set_variable = { name = fh_mainland_qing_war_defeat_today value = scope:diplomatic_play days = 1 }
 		fh_mainland_record_war = { PLAY = scope:diplomatic_play }
 		if = {
 			limit = { var:fh_mainland_first_war ?= scope:diplomatic_play }
@@ -115,6 +110,7 @@ fh_mainland_refresh_war_tracking = {
 		has_variable = fh_mainland_mobilizing
 	}
 	effect = {
+		fh_mainland_clear_early_mobilization = yes
 		fh_mainland_find_active_war = yes
 		if = {
 			limit = {

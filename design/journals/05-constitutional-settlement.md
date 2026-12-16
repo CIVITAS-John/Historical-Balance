@@ -5,7 +5,7 @@ The Zheng once issued orders in the name of Great Ming while keeping the seals i
 ## Opening
 
 - **Entry:** `fh_je_constitutional_settlement`.
-- **Requires:** Final renunciation, including abandonment at the Taiping fork, or reassertion followed by the [end of mobilization](06-mainland-reconquest.md#mobilization-after-reassertion). A pending Qing offer, an unanswered Taiping fork, or an active mobilization keeps the debate closed.
+- **Requires:** Final renunciation, including abandonment at the Taiping fork, or reassertion followed by the [end of mobilization](06-mainland-reconquest.md#mobilization-after-reassertion) or three years without pressing claims. A pending Qing offer, an unanswered Taiping fork, or an active mobilization keeps the debate closed.
 - **Display:** Show all three bars. After final renunciation, show the Ming bar at zero and explain the permanent lock.
 - **Subjects:** The Republic and Zheng routes are available to a Qing tributary. A constitutional change does not end the relationship or remove other subject restrictions.
 - **Opening effect:** The rival mandates give Tungning **−5 base legitimacy** while the debate is open. Remove the penalty on ratification, before checking the follow-up’s legitimacy requirement.

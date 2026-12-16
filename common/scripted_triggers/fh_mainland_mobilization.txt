@@ -37,12 +37,14 @@ fh_mainland_play_has_opposing_qing = {
 
 fh_mainland_claim_target_state = {
 	is_treaty_port = no
-	has_claim_by = global_var:fh_tungning_founder
-	OR = {
-		state_region = s:STATE_FUJIAN
-		state_region = s:STATE_GUANGDONG
-		state_region = s:STATE_SHAOZHOU
-		state_region = s:STATE_ZHEJIANG
+	state_region = {
+		OR = {
+			this = s:STATE_FUJIAN
+			this = s:STATE_GUANGDONG
+			this = s:STATE_SHAOZHOU
+			this = s:STATE_ZHEJIANG
+		}
+		global_var:fh_tungning_founder = { has_claim = prev }
 	}
 }
 
@@ -95,7 +97,7 @@ fh_mainland_claim_target_country = {
 	}
 }
 
-# The outer scope is the prospective target. All three objectives share
+# The outer scope is the prospective target. All four objectives share
 # South China, so the founding country can check interest once.
 fh_mainland_claim_diplomacy_legal = {
 	custom_tooltip = {
@@ -204,32 +206,31 @@ fh_mainland_claim_target_ready = {
 	}
 }
 
+# Keep access visible even when no government can currently be challenged.
 fh_mainland_claims_decision_visible = {
-	global_var:fh_tungning_founder ?= this
+	fh_is_tungning_founder = yes
 	has_variable = fh_mainland_claim_reasserted
-	NOR = {
-		has_variable = fh_mainland_claim_abandoned
-		has_variable = fh_taiping_fork_pending
-	}
-	OR = {
-		fh_mainland_claim_outstanding = { REGION = STATE_FUJIAN }
-		fh_mainland_claim_outstanding = { REGION = STATE_GUANGDONG }
-		fh_mainland_claim_outstanding = { REGION = STATE_SHAOZHOU }
-		fh_mainland_claim_outstanding = { REGION = STATE_ZHEJIANG }
-	}
+	NOT = { has_variable = fh_mainland_claim_abandoned }
 }
 
-fh_mainland_claim_outstanding = {
-	s:$REGION$ = {
-		any_scope_state = {
-			NOT = { owner = global_var:fh_tungning_founder }
-			fh_mainland_claim_target_state = yes
-		}
+fh_mainland_claims_can_review = {
+	custom_tooltip = {
+		text = fh_mainland_claim_no_audience_tt
+		NOT = { has_variable = fh_mainland_claims_audience }
+	}
+	custom_tooltip = {
+		text = fh_mainland_claim_settled_tt
+		NOT = { has_variable = fh_taiping_fork_pending }
+	}
+	custom_tooltip = {
+		text = fh_mainland_claim_outstanding_tt
+		any_country = { fh_mainland_claim_owner = yes }
 	}
 }
 
 fh_mainland_claims_audience_valid = {
 	fh_mainland_claims_decision_visible = yes
+	NOT = { has_variable = fh_taiping_fork_pending }
 	has_variable = fh_mainland_claims_audience
 	var:fh_mainland_claims_serial = scope:fh_claims_serial
 	scope:fh_claims_target ?= { is_country_alive = yes }
@@ -237,11 +238,7 @@ fh_mainland_claims_audience_valid = {
 
 fh_mainland_can_track_first_war = {
 	NOT = { has_variable = fh_mainland_first_war }
-	OR = {
-		has_variable = fh_mainland_mobilizing
-		# A peace cession may force reassertion later the same day.
-		fh_mainland_claim_unsettled = yes
-	}
+	has_variable = fh_mainland_mobilizing
 }
 
 # Use the stored play even when the source country's role or tag changes.

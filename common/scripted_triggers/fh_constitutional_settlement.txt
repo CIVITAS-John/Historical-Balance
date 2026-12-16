@@ -3,10 +3,7 @@
 	has_variable = fh_constitutional_debate_unlocked
 	OR = {
 		has_variable = fh_mainland_claim_renounced
-		AND = {
-			has_variable = fh_mainland_claim_reasserted
-			has_variable = fh_mainland_mobilization_started
-		}
+		has_variable = fh_mainland_claim_reasserted
 	}
 	NOR = {
 		has_variable = fh_strait_offer_pending

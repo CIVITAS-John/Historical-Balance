@@ -1,6 +1,23 @@
 ﻿namespace = fh_mainland_mobilization
 
+# Existing saves also have this timer from reassertion. It must never
+# expire a later campaign or penalize a court that never sent demands.
 fh_mainland_mobilization.1 = {
+	type = country_event
+	hidden = yes
+	trigger = { has_variable = fh_mainland_claim_reasserted }
+	immediate = {
+		fh_mainland_clear_early_mobilization = yes
+		if = {
+			limit = { has_variable = fh_mainland_legacy_campaign }
+			fh_mainland_finish_mobilization = yes
+		}
+		set_variable = fh_constitutional_debate_unlocked
+		fh_constitution_try_open = yes
+	}
+}
+
+fh_mainland_mobilization.5 = {
 	type = country_event
 	hidden = yes
 	trigger = { has_variable = fh_mainland_mobilizing }
