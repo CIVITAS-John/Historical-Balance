@@ -149,6 +149,7 @@ fh_court_faith_settle = {
 			set_variable = { name = fh_court_faith_law_choice value = 4 }
 		}
 		set_state_religion = scope:fh_court_faith_adopted_religion
+		fh_court_faith_convert_court = yes
 		set_variable = { name = fh_court_faith_settled_religion value = scope:fh_court_faith_adopted_religion }
 		fh_court_faith_update_devout_profile = yes
 		fh_court_faith_update_devout_leader = yes
@@ -220,6 +221,29 @@ fh_court_faith_apply_devout_profile = {
 			set_ig_trait = ig_trait:fh_ig_trait_closed_classrooms
 			set_ig_trait = ig_trait:fh_ig_trait_church_schools
 			set_ig_trait = ig_trait:fh_ig_trait_books_from_overseas
+		}
+	}
+}
+
+fh_court_faith_convert_court = {
+	ruler ?= { change_character_religion = scope:fh_court_faith_adopted_religion }
+	heir ?= { change_character_religion = scope:fh_court_faith_adopted_religion }
+
+	# A dissenting religious leader can step down without converting.
+	ig:ig_devout.leader ?= { save_temporary_scope_as = fh_court_faith_incumbent }
+	every_scope_character = {
+		limit = {
+			is_character_alive = yes
+			owner = prev
+			is_in_exile_pool = no
+			NOR = {
+				this ?= scope:fh_court_faith_incumbent
+				religion = scope:fh_court_faith_adopted_religion
+			}
+		}
+		random = {
+			chance = 50
+			change_character_religion = scope:fh_court_faith_adopted_religion
 		}
 	}
 }
@@ -540,6 +564,7 @@ fh_court_faith_apply_faith_reward = {
 }
 
 fh_court_faith_reward_preview = {
+	custom_tooltip = fh_court_faith_convert_court_tt
 	if = {
 		limit = { scope:fh_court_faith_candidate = rel:catholic }
 		custom_tooltip = fh_court_faith_catholic_reward_tt

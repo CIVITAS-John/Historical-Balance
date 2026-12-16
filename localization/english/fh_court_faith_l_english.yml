@@ -75,6 +75,7 @@
  fh_court_faith_convert_protestant_tt: "Taiwan: 0.5% of non-Protestants become Protestant."
  fh_court_faith_convert_confucian_tt: "Taiwan: 0.5% of non-Confucians become Confucian."
  fh_court_faith_convert_mahayana_tt: "Taiwan: 0.5% of those of other faiths adopt Mahayana Buddhism."
+ fh_court_faith_convert_court_tt: "The ruler and heir adopt the court’s faith. Each other character except the Devout leader has a 50% chance to follow."
  fh_court_faith_keep_tt: "Keep Freedom of Conscience and Articles. All recognized: −2% Radicals. Bonus: 3 years."
  fh_court_faith_repeal_tt: "Keep Freedom of Conscience, repeal Articles. Recognize the state faith’s heritage: −5% Radicals; others +2%. Bonus: 4 years."
  fh_court_faith_establish_tt: "Repeal Articles. State Religion: recognize only the state faith (−10% Radicals); others +5%. Bonus: 5 years."
