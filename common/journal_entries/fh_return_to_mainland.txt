@@ -75,7 +75,7 @@
 		conclusion_desc = fh_je_mainland_foothold_abandoned_desc
 		color = "blue_negative"
 		trigger = { has_variable = fh_mainland_claim_abandoned }
-		effect = { fh_show_journal_action_report = { EVENT = 35 } }
+		effect = { fh_queue_journal_report = { EVENT = 35 } }
 	}
 
 	outcome = {
@@ -102,7 +102,7 @@
 			if = {
 				limit = { NOT = { has_variable = fh_return_to_mainland_completed } }
 				fh_finish_mainland_registration = yes
-				fh_show_journal_action_report = { EVENT = 34 }
+				fh_queue_journal_report = { EVENT = 34 }
 			}
 		}
 	}

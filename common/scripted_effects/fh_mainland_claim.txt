@@ -123,7 +123,7 @@ fh_mainland_check_endpoint = {
 			limit = { always = $INTERACTIVE$ }
 			fh_mainland_freeze = yes
 			set_variable = fh_mainland_tone_pending
-			trigger_event = { id = fh_mainland_claim.1 popup = yes }
+			trigger_event = { id = fh_mainland_claim.1 days = 1 popup = yes }
 		}
 		else = { fh_mainland_reassert = { PUBLIC = no } }
 	}
@@ -203,9 +203,24 @@ fh_mainland_add_outstanding_claim = {
 	}
 }
 
-fh_mainland_grant_eastern_guangdong = {
-	set_variable = fh_mainland_eastern_guangdong_checked
-	fh_mainland_add_outstanding_claim = { REGION = STATE_SHAOZHOU }
+# Shared by the final declaration, AI resolution and pre-four-claim saves.
+# Keep the original one-time marker so a later peace can permanently remove claims.
+fh_mainland_issue_claims = {
+	if = {
+		limit = {
+			has_variable = fh_mainland_claim_reasserted
+			NOR = {
+				has_variable = fh_mainland_claim_abandoned
+				has_variable = fh_mainland_claim_renounced
+				has_variable = fh_mainland_eastern_guangdong_checked
+			}
+		}
+		set_variable = fh_mainland_eastern_guangdong_checked
+		fh_mainland_add_outstanding_claim = { REGION = STATE_FUJIAN }
+		fh_mainland_add_outstanding_claim = { REGION = STATE_GUANGDONG }
+		fh_mainland_add_outstanding_claim = { REGION = STATE_SHAOZHOU }
+		fh_mainland_add_outstanding_claim = { REGION = STATE_ZHEJIANG }
+	}
 }
 
 fh_mainland_remove_claim = {
@@ -225,10 +240,6 @@ fh_mainland_reassert = {
 			set_variable = fh_mainland_public_challenge
 		}
 		fh_mainland_finish = yes
-		fh_mainland_add_outstanding_claim = { REGION = STATE_FUJIAN }
-		fh_mainland_add_outstanding_claim = { REGION = STATE_GUANGDONG }
-		fh_mainland_grant_eastern_guangdong = yes
-		fh_mainland_add_outstanding_claim = { REGION = STATE_ZHEJIANG }
 		fh_mainland_open_foothold = yes
 		fh_mainland_start_mobilization = yes
 		fh_refresh_reunification_opening = yes
@@ -250,7 +261,12 @@ fh_mainland_reassert = {
 				change_relations = { country = c:CHI value = -30 }
 			}
 		}
-		fh_show_journal_action_report = { EVENT = 29 }
+		if = {
+			limit = { is_player = yes }
+			set_variable = { name = fh_mainland_declaration_pending days = 2 }
+			fh_queue_journal_report = { EVENT = 29 }
+		}
+		else = { fh_mainland_issue_claims = yes }
 	}
 }
 
@@ -294,7 +310,7 @@ fh_mainland_renounce = {
 			# An active Return to the Mainland reports both decisions in its outcome.
 			if = {
 				limit = { NOT = { has_journal_entry = fh_je_mainland_foothold } }
-				fh_show_journal_action_report = { EVENT = 30 }
+				fh_queue_journal_report = { EVENT = 30 }
 			}
 		}
 		else = {

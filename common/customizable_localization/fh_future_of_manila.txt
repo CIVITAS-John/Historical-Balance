@@ -52,13 +52,13 @@ fh_future_subject_check = {
 fh_future_city_check = {
 	type = country
 	random_valid = no
-	text = { trigger = { p:x0D8236 ?= { owner ?= prev } } localization_key = fh_future_yes }
+	text = { trigger = { fh_future_owns_manila = yes } localization_key = fh_future_yes }
 	text = { localization_key = fh_future_no }
 }
 
 fh_future_cebu_check = {
 	type = country
 	random_valid = no
-	text = { trigger = { p:xD2CA4A ?= { owner ?= prev } } localization_key = fh_future_yes }
+	text = { trigger = { fh_future_owns_cebu = yes } localization_key = fh_future_yes }
 	text = { localization_key = fh_future_no }
 }

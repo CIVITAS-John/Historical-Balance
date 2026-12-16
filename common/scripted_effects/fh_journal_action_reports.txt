@@ -1,8 +1,18 @@
-fh_show_journal_action_report = {
+﻿fh_show_journal_action_report = {
 	hidden_effect = {
 		if = {
 			limit = { is_player = yes }
 			trigger_event = { id = fh_journal_action_report.$EVENT$ popup = yes }
+		}
+	}
+}
+
+# Let the source event or journal button finish before opening its report.
+fh_queue_journal_report = {
+	hidden_effect = {
+		if = {
+			limit = { is_player = yes }
+			trigger_event = { id = fh_journal_action_report.$EVENT$ days = 1 popup = yes }
 		}
 	}
 }

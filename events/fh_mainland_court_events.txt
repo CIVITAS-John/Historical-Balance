@@ -2,6 +2,7 @@
 
 fh_mainland_court.1 = {
 	type = country_event
+	gui_window = event_window
 	placement = root
 	title = fh_mainland_court.1.t
 	event_image = { texture = "gfx/event_pictures/fictional_history/zheng_chronicle.dds" }
@@ -36,6 +37,7 @@ fh_mainland_court.1 = {
 
 fh_mainland_court.2 = {
 	type = country_event
+	gui_window = event_window
 	placement = root
 	title = fh_mainland_court.2.t
 	event_image = { texture = "gfx/event_pictures/fictional_history/court_petitions.dds" }
@@ -70,6 +72,7 @@ fh_mainland_court.2 = {
 
 fh_mainland_court.11 = {
 	type = country_event
+	gui_window = event_window
 	placement = root
 	title = fh_mainland_court.11.t
 	event_image = { texture = "gfx/event_pictures/fictional_history/court_petitions.dds" }
@@ -122,6 +125,7 @@ fh_mainland_court.11 = {
 
 fh_mainland_court.12 = {
 	type = country_event
+	gui_window = event_window
 	placement = root
 	title = fh_mainland_court.12.t
 	event_image = { texture = "gfx/event_pictures/fictional_history/strait_accord.dds" }
@@ -174,6 +178,7 @@ fh_mainland_court.12 = {
 
 fh_mainland_court.13 = {
 	type = country_event
+	gui_window = event_window
 	placement = root
 	title = fh_mainland_court.13.t
 	event_image = { texture = "gfx/event_pictures/fictional_history/anping_harbor.dds" }
@@ -226,6 +231,7 @@ fh_mainland_court.13 = {
 
 fh_mainland_court.14 = {
 	type = country_event
+	gui_window = event_window
 	placement = root
 	title = fh_mainland_court.14.t
 	event_image = { texture = "gfx/event_pictures/fictional_history/court_petitions.dds" }
@@ -336,6 +342,7 @@ fh_mainland_court.14 = {
 
 fh_mainland_court.15 = {
 	type = country_event
+	gui_window = event_window
 	placement = root
 	title = fh_mainland_court.15.t
 	event_image = { texture = "gfx/event_pictures/fictional_history/coastal_departure.dds" }
@@ -388,6 +395,7 @@ fh_mainland_court.15 = {
 
 fh_mainland_court.16 = {
 	type = country_event
+	gui_window = event_window
 	placement = root
 	title = fh_mainland_court.16.t
 	event_image = { texture = "gfx/event_pictures/fictional_history/court_petitions.dds" }

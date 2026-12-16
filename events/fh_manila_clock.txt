@@ -1,0 +1,22 @@
+﻿namespace = fh_manila_clock
+
+# Older saves schedule the deadline, next-day review and quarterly poll by ID.
+# Consume these as hidden events, never as a visible window or a new deadline.
+
+fh_manila_clock.1 = {
+	type = country_event
+	hidden = yes
+	trigger = { always = no }
+}
+
+fh_manila_clock.2 = {
+	type = country_event
+	hidden = yes
+	trigger = { always = no }
+}
+
+fh_manila_clock.3 = {
+	type = country_event
+	hidden = yes
+	trigger = { always = no }
+}

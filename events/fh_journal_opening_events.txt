@@ -3,6 +3,7 @@
 # The Faith of the Court
 fh_journal_opening.1 = {
 	type = country_event
+	gui_window = event_window
 	placement = root
 	title = fh_journal_opening.1.t
 	event_image = { texture = "gfx/event_pictures/fictional_history/mission_readers.dds" }
@@ -14,6 +15,7 @@ fh_journal_opening.1 = {
 # The Claim Across the Strait
 fh_journal_opening.2 = {
 	type = country_event
+	gui_window = event_window
 	placement = root
 	title = fh_journal_opening.2.t
 	event_image = { texture = "gfx/event_pictures/fictional_history/anping_harbor.dds" }
@@ -25,6 +27,7 @@ fh_journal_opening.2 = {
 # The Southern Passage
 fh_journal_opening.3 = {
 	type = country_event
+	gui_window = event_window
 	placement = root
 	title = fh_journal_opening.3.t
 	event_image = { texture = "gfx/event_pictures/fictional_history/southern_passage.dds" }
@@ -36,19 +39,21 @@ fh_journal_opening.3 = {
 # The Future of Manila
 fh_journal_opening.4 = {
 	type = country_event
+	gui_window = event_window
 	placement = root
 	trigger = { fh_manila_window_open = yes }
 	title = fh_journal_opening.4.t
 	event_image = { texture = "gfx/event_pictures/fictional_history/manila_waterfront.dds" }
 	desc = fh_journal_opening.4.d
 	icon = "gfx/interface/icons/event_icons/event_trade.dds"
-	option = { name = fh_journal_opening.4.a custom_tooltip = fh_future_alliance_goal }
+	option = { name = fh_journal_opening.4.a default_option = yes custom_tooltip = fh_future_alliance_goal }
 	option = { name = fh_journal_opening.4.b custom_tooltip = fh_future_dominion_goal }
 }
 
 # The Return to the Mainland
 fh_journal_opening.5 = {
 	type = country_event
+	gui_window = event_window
 	placement = root
 	title = fh_journal_opening.5.t
 	event_image = { texture = "gfx/event_pictures/fictional_history/mainland_registers.dds" }
@@ -60,6 +65,7 @@ fh_journal_opening.5 = {
 # Who Shall Rule the Eastern Sea?
 fh_journal_opening.6 = {
 	type = country_event
+	gui_window = event_window
 	placement = root
 	title = fh_journal_opening.6.t
 	event_image = { texture = "gfx/event_pictures/fictional_history/constitutional_charter.dds" }
@@ -79,6 +85,7 @@ fh_journal_opening.6 = {
 # The Taiwan Convention
 fh_journal_opening.7 = {
 	type = country_event
+	gui_window = event_window
 	placement = root
 	title = fh_journal_opening.7.t
 	event_image = { texture = "gfx/event_pictures/fictional_history/constitutional_charter.dds" }
@@ -90,6 +97,7 @@ fh_journal_opening.7 = {
 # The Southern Court Reborn
 fh_journal_opening.8 = {
 	type = country_event
+	gui_window = event_window
 	placement = root
 	title = fh_journal_opening.8.t
 	event_image = { texture = "gfx/event_pictures/fictional_history/zheng_chronicle.dds" }
@@ -101,6 +109,7 @@ fh_journal_opening.8 = {
 # A Mandate of Our Own
 fh_journal_opening.9 = {
 	type = country_event
+	gui_window = event_window
 	placement = root
 	title = fh_journal_opening.9.t
 	event_image = { texture = "gfx/event_pictures/fictional_history/printing_house.dds" }

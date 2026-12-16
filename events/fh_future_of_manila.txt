@@ -19,6 +19,7 @@ fh_future_manila.3 = {
 
 fh_future_manila.4 = {
 	type = country_event
+	gui_window = event_window
 	placement = root
 	title = fh_future_manila.4.t
 	desc = fh_future_manila.4.d

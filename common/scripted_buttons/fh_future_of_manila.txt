@@ -14,7 +14,7 @@
 		change_relations = { country = c:PHI value = 20 }
 		add_modifier = { name = fh_future_goodwill years = 5 }
 		hidden_effect = {
-			fh_show_journal_action_report = { EVENT = 12 }
+			fh_queue_journal_report = { EVENT = 12 }
 			fh_manila_queue_review = yes
 		}
 	}

@@ -169,7 +169,7 @@ fh_mainland_show_next_claims_target = {
 			else = { set_variable = { name = fh_mainland_claims_serial value = 1 } }
 			save_scope_value_as = { name = fh_claims_serial value = var:fh_mainland_claims_serial }
 			set_variable = { name = fh_mainland_claims_audience days = 31 }
-			trigger_event = { id = fh_mainland_mobilization.4 popup = yes }
+			trigger_event = { id = fh_mainland_mobilization.4 days = 1 popup = yes }
 		}
 	}
 }

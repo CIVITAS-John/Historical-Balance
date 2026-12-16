@@ -26,8 +26,8 @@ fh_manila_rule = {
 			c:PHI ?= { overlord ?= prev }
 		}
 		AND = {
-			p:x0D8236 ?= { owner ?= prev }
-			p:xD2CA4A ?= { owner ?= prev }
+			fh_future_owns_manila = yes
+			fh_future_owns_cebu = yes
 		}
 	}
 }
@@ -61,4 +61,12 @@ fh_manila_ready = {
 	NOT = { has_variable = fh_future_wait }
 	fh_manila_phi_independent = yes
 	NOT = { has_variable = fh_future_result }
+}
+
+fh_future_owns_manila = {
+	p:x0D8236 ?= { owner ?= prev }
+}
+
+fh_future_owns_cebu = {
+	p:xD2CA4A ?= { owner ?= prev }
 }

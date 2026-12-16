@@ -1,0 +1,11 @@
+﻿# Resolve serialized journal handles on load, then retire the old entry silently.
+fh_je_manila_question = {
+	group = je_group_foreign_affairs
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	transferable = no
+	can_revolution_inherit = no
+	can_deactivate = yes
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	disable_evaluation = { always = yes }
+}

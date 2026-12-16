@@ -1,0 +1,13 @@
+﻿# Keep pre-redesign hook names and ordering: saves queue numeric on_action_namespace events.
+on_state_owner_change = {
+	on_actions = { fh_manila_petition_state_changed }
+}
+
+on_state_created = {
+	on_actions = { fh_manila_petition_state_changed }
+}
+
+fh_manila_petition_state_changed = {
+	trigger = { always = no }
+	effect = { }
+}

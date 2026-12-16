@@ -25,7 +25,7 @@ fh_journal_opening = {
 			}
 			else_if = {
 				limit = { je:fh_je_mainland_foothold ?= root }
-				fh_queue_journal_opening = { ENTRY = fh_je_mainland_foothold EVENT = fh_journal_opening.5 DAYS = 1 }
+				fh_queue_journal_opening = { ENTRY = fh_je_mainland_foothold EVENT = fh_journal_opening.5 DAYS = 2 }
 			}
 			else_if = {
 				limit = { je:fh_je_constitutional_settlement ?= root }

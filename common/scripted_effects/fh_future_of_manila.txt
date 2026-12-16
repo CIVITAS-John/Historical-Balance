@@ -57,7 +57,7 @@ fh_future_review_position = {
 			fh_manila_phi_independent = no
 			NOT = { p:x0D8236 ?= { owner ?= prev } }
 		}
-		if = { limit = { is_player = yes } trigger_event = { id = fh_future_manila.4 popup = yes } }
+		if = { limit = { is_player = yes } trigger_event = { id = fh_future_manila.4 days = 1 popup = yes } }
 		remove_variable = fh_opening_fh_je_future_of_manila
 		fh_future_close = yes
 	}

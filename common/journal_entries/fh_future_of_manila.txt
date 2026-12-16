@@ -33,7 +33,7 @@
 				var:fh_future_result ?= 1
 			}
 		}
-		effect = { fh_show_journal_action_report = { EVENT = 31 } }
+		effect = { fh_queue_journal_report = { EVENT = 31 } }
 	}
 
 	outcome = {
@@ -47,7 +47,7 @@
 				var:fh_future_result ?= 2
 			}
 		}
-		effect = { fh_show_journal_action_report = { EVENT = 32 } }
+		effect = { fh_queue_journal_report = { EVENT = 32 } }
 	}
 
 	outcome = {
@@ -61,6 +61,6 @@
 				var:fh_future_result ?= 3
 			}
 		}
-		effect = { fh_show_journal_action_report = { EVENT = 33 } }
+		effect = { fh_queue_journal_report = { EVENT = 33 } }
 	}
 }

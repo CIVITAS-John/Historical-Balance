@@ -1,4 +1,5 @@
-﻿on_diplomatic_play_started = {
+﻿# Keep pre-redesign hook names and ordering: saves queue numeric on_action_namespace events.
+on_diplomatic_play_started = {
 	on_actions = { fh_manila_track_play }
 }
 
@@ -41,6 +42,37 @@ fh_manila_track_added_goal = {
 		fh_manila_play_has_demands = yes
 	}
 	effect = { set_variable = fh_manila_play_qualified }
+}
+
+on_wargoal_enforced_by_timer = {
+	on_actions = { fh_manila_remember_timer_goal }
+}
+
+fh_manila_remember_timer_goal = {
+	trigger = { always = no }
+	effect = { }
+}
+
+on_wargoal_enforced = {
+	on_actions = { fh_manila_confirm_enforced_goal }
+}
+
+fh_manila_confirm_enforced_goal = {
+	trigger = { always = no }
+	effect = { }
+}
+
+on_become_independent = {
+	on_actions = { fh_manila_reset_military_submission }
+}
+
+on_become_subject = {
+	on_actions = { fh_manila_reset_military_submission }
+}
+
+fh_manila_reset_military_submission = {
+	trigger = { always = no }
+	effect = { }
 }
 
 on_diplo_play_back_down = {
@@ -90,4 +122,31 @@ fh_manila_mark_war_leaver = {
 			fh_manila_queue_review = yes
 		}
 	}
+}
+
+on_diplo_play_join_side = {
+	on_actions = { fh_manila_expedition_check_war_join }
+}
+
+fh_manila_expedition_check_war_join = {
+	trigger = { always = no }
+	effect = { }
+}
+
+on_diplo_play_war_start = {
+	on_actions = { fh_manila_expedition_check_second_war }
+}
+
+fh_manila_expedition_check_second_war = {
+	trigger = { always = no }
+	effect = { }
+}
+
+on_monthly_pulse_country = {
+	on_actions = { fh_manila_expedition_monthly_cleanup }
+}
+
+fh_manila_expedition_monthly_cleanup = {
+	trigger = { fh_is_tungning_founder = yes NOT = { has_variable = fh_future_result } }
+	effect = { fh_future_check_position = yes }
 }

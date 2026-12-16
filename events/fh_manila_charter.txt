@@ -2,6 +2,7 @@
 
 fh_manila_charter.1 = {
 	type = country_event
+	gui_window = event_window
 	placement = root
 	title = fh_manila_charter.1.t
 	event_image = { texture = "gfx/event_pictures/fictional_history/constitutional_charter.dds" }
@@ -121,6 +122,7 @@ fh_manila_charter.2 = {
 
 fh_manila_charter.3 = {
 	type = country_event
+	gui_window = event_window
 	placement = root
 	title = fh_manila_charter.3.t
 	event_image = { texture = "gfx/event_pictures/fictional_history/manila_waterfront.dds" }

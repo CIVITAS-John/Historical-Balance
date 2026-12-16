@@ -1,0 +1,41 @@
+﻿# Keep pre-redesign hook names and ordering: saves queue numeric on_action_namespace events.
+on_become_independent = {
+	on_actions = { fh_manila_phi_position_changed }
+}
+
+on_become_subject = {
+	on_actions = { fh_manila_phi_position_changed }
+}
+
+on_country_released_as_independent = {
+	on_actions = { fh_manila_phi_released }
+}
+
+on_country_released_as_own_subject = {
+	on_actions = { fh_manila_phi_released }
+}
+
+fh_manila_phi_released = {
+	trigger = { c:PHI ?= scope:target }
+	effect = { global_var:fh_tungning_founder ?= { fh_future_check_position = yes } }
+}
+
+fh_manila_phi_position_changed = {
+	trigger = { c:PHI ?= this }
+	effect = { global_var:fh_tungning_founder ?= { fh_future_check_position = yes } }
+}
+
+on_state_owner_change = {
+	on_actions = { fh_manila_philippine_state_changed }
+}
+
+on_state_created = {
+	on_actions = { fh_manila_philippine_state_changed }
+}
+
+fh_manila_philippine_state_changed = {
+	trigger = {
+		OR = { state_region = s:STATE_LUZON state_region = s:STATE_VISAYAS }
+	}
+	effect = { global_var:fh_tungning_founder ?= { fh_future_check_position = yes } }
+}
