@@ -3,6 +3,11 @@
 	unit_army_offense_mult = 0.10
 }
 
+fh_taiping_opening_stores = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	unit_supply_consumption_mult = -1
+}
+
 fh_taiping_shanghai_offensive = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
 	unit_army_offense_mult = 0.15

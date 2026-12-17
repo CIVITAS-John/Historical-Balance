@@ -1,4 +1,5 @@
 ﻿l_english:
+ fh_taiping_opening_stores: "Stores of the Heavenly Kingdom"
  fh_taiping_supply_arsenals: "Supply the Arsenals"
  fh_taiping_supply_arsenals_desc: "Treaty: 10 Small Arms weekly for 6 months. If unavailable, pay 2.5% of reserve capacity. Up to 3 dispatches, 6 months apart.\nSouthern terms: 20 weekly for 6 months or two 5% payments at least 3 months apart.\nFunded purchases give Taiping +10% Army Offense for 6 months or until revolt ends."
  fh_taiping_supply_arsenals_ready: "Shipment due; exportable Small Arms, linked markets, working route and either a valid treaty or sufficient reserves outside default."

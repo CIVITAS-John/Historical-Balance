@@ -82,6 +82,12 @@ fh_mainland_refresh = {
 			fh_mainland_suspend_integration_decrees = yes
 			fh_mainland_show_fork = yes
 		}
+		# The launch hook and active-save catch-up both refresh the claim.
+		# Opening the journal consumes the audience; pressing claims is optional.
+		if = {
+			limit = { is_player = yes fh_taiping_can_open_audience = yes }
+			fh_taiping_request_audience = yes
+		}
 		fh_refresh_reunification_opening = yes
 	}
 }

@@ -66,7 +66,29 @@ fh_mainland_clean_taiwan_hearing = {
 }
 
 on_diplomatic_play_started = {
-	on_actions = { fh_mainland_record_taiping_launch }
+	on_actions = { fh_taiping_opening_readiness fh_mainland_record_taiping_launch }
+}
+
+# heavenly.4 assigns the rebel states before starting the play. Apply this
+# once at launch, independently of Tungning's claim or later save catch-up.
+fh_taiping_opening_readiness = {
+	trigger = {
+		fh_mainland_taiping_rebellion = yes
+		scope:initiator ?= { NOT = { has_variable = fh_taiping_prepared } }
+	}
+	effect = {
+		scope:initiator = {
+			set_variable = fh_taiping_prepared
+			add_modifier = { name = fh_taiping_opening_stores days = 28 }
+			every_military_formation = {
+				if = {
+					limit = { is_army = yes }
+					fully_mobilize_army = yes
+				}
+				add_organization = { value = 100 subtract = organization }
+			}
+		}
+	}
 }
 
 fh_mainland_record_taiping_launch = {
