@@ -1,0 +1,46 @@
+﻿# Keep combat_unit.count a literal as in vanilla formation definitions.
+# One local army per contributing state, up to the Peasant Levies cap.
+fh_taiping_muster_levies = {
+	save_temporary_scope_as = fh_levy_state
+	save_temporary_scope_value_as = { name = fh_levies value = fh_taiping_unused_levies }
+	if = { limit = { scope:fh_levies = 25 } fh_taiping_levy_army = { COUNT = 25 } }
+	else_if = { limit = { scope:fh_levies = 24 } fh_taiping_levy_army = { COUNT = 24 } }
+	else_if = { limit = { scope:fh_levies = 23 } fh_taiping_levy_army = { COUNT = 23 } }
+	else_if = { limit = { scope:fh_levies = 22 } fh_taiping_levy_army = { COUNT = 22 } }
+	else_if = { limit = { scope:fh_levies = 21 } fh_taiping_levy_army = { COUNT = 21 } }
+	else_if = { limit = { scope:fh_levies = 20 } fh_taiping_levy_army = { COUNT = 20 } }
+	else_if = { limit = { scope:fh_levies = 19 } fh_taiping_levy_army = { COUNT = 19 } }
+	else_if = { limit = { scope:fh_levies = 18 } fh_taiping_levy_army = { COUNT = 18 } }
+	else_if = { limit = { scope:fh_levies = 17 } fh_taiping_levy_army = { COUNT = 17 } }
+	else_if = { limit = { scope:fh_levies = 16 } fh_taiping_levy_army = { COUNT = 16 } }
+	else_if = { limit = { scope:fh_levies = 15 } fh_taiping_levy_army = { COUNT = 15 } }
+	else_if = { limit = { scope:fh_levies = 14 } fh_taiping_levy_army = { COUNT = 14 } }
+	else_if = { limit = { scope:fh_levies = 13 } fh_taiping_levy_army = { COUNT = 13 } }
+	else_if = { limit = { scope:fh_levies = 12 } fh_taiping_levy_army = { COUNT = 12 } }
+	else_if = { limit = { scope:fh_levies = 11 } fh_taiping_levy_army = { COUNT = 11 } }
+	else_if = { limit = { scope:fh_levies = 10 } fh_taiping_levy_army = { COUNT = 10 } }
+	else_if = { limit = { scope:fh_levies = 9 } fh_taiping_levy_army = { COUNT = 9 } }
+	else_if = { limit = { scope:fh_levies = 8 } fh_taiping_levy_army = { COUNT = 8 } }
+	else_if = { limit = { scope:fh_levies = 7 } fh_taiping_levy_army = { COUNT = 7 } }
+	else_if = { limit = { scope:fh_levies = 6 } fh_taiping_levy_army = { COUNT = 6 } }
+	else_if = { limit = { scope:fh_levies = 5 } fh_taiping_levy_army = { COUNT = 5 } }
+	else_if = { limit = { scope:fh_levies = 4 } fh_taiping_levy_army = { COUNT = 4 } }
+	else_if = { limit = { scope:fh_levies = 3 } fh_taiping_levy_army = { COUNT = 3 } }
+	else_if = { limit = { scope:fh_levies = 2 } fh_taiping_levy_army = { COUNT = 2 } }
+	else_if = { limit = { scope:fh_levies = 1 } fh_taiping_levy_army = { COUNT = 1 } }
+}
+
+fh_taiping_levy_army = {
+	owner = {
+		create_military_formation = {
+			type = army
+			hq_region = scope:fh_levy_state.region
+			combat_unit = {
+				type = unit_type:combat_unit_type_irregular_infantry
+				service_type = conscript
+				state_region = scope:fh_levy_state.state_region
+				count = $COUNT$
+			}
+		}
+	}
+}

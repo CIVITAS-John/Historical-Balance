@@ -1,0 +1,22 @@
+﻿# heavenly.4 installs Peasant Levies before transferring the states.
+# State.GetConscriptionLimit is a GUI getter, so mirror the workforce
+# calculation here and deduct any battalions inherited with the state.
+fh_taiping_unused_levies = {
+	every_scope_pop = {
+		limit = { is_pop_type = peasants }
+		add = workforce
+	}
+	multiply = modifier:state_conscription_rate_add
+	multiply = {
+		value = 1
+		add = modifier:state_conscription_rate_mult
+	}
+	divide = define:NCountry|CONSCRIPTION_CENTER_LEVEL_POPULATION_DIVISOR
+	floor = yes
+	max = modifier:state_building_conscription_center_max_level_add
+	every_scope_building = {
+		limit = { is_building_type = building_conscription_center }
+		subtract = level
+	}
+	min = 0
+}

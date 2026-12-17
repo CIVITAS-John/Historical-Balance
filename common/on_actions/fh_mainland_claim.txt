@@ -80,6 +80,7 @@ fh_taiping_opening_readiness = {
 		scope:initiator = {
 			set_variable = fh_taiping_prepared
 			add_modifier = { name = fh_taiping_opening_stores days = 28 }
+			every_scope_state = { fh_taiping_muster_levies = yes }
 			every_military_formation = {
 				if = {
 					limit = { is_army = yes }
