@@ -1,0 +1,15 @@
+﻿# Country scope, root = the opening diplomatic play. Each target is
+# the principal's actual state, never the entire split state region.
+fh_china_contest_states = {
+	every_scope_state = {
+		limit = { is_treaty_port = no }
+		root = {
+			add_war_goal = {
+				holder = $HOLDER$
+				type = fh_china_take_state
+				target_state = prev
+				primary_demand = no
+			}
+		}
+	}
+}

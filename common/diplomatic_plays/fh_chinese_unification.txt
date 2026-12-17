@@ -1,0 +1,79 @@
+﻿# Retain the vanilla play IDs, eligibility, involvement and Taiping mirror.
+# Only the opening goal changes: country annexation must wait for peace.
+REPLACE:dp_taiping_rebellion = {
+	war_goal = fh_china_annex
+	mirror_war_goal = yes
+	add_infamy_for_starting_initiator_wargoals = no
+
+	texture = "gfx/interface/icons/war_goals/annex_country.dds"
+
+	selectable_in_lens = {
+		always = no
+	}
+
+	possible = {
+		exists = c:TPG
+		scope:target_country = {
+			c:TPG ?= THIS
+		}
+	}
+
+	additional_involvement_trigger = {
+		NOT = { is_country_type = decentralized }
+		aggressive_diplomatic_plays_permitted = yes
+
+		scope:target_country = {
+			capital = {
+				region = {
+					save_temporary_scope_as = target_capital_region
+				}
+			}
+		}
+
+		OR = {
+			has_interest_marker_in_region = scope:target_capital_region
+			is_home_country_for = scope:target_country
+		}
+	}
+
+	ai_acceptance_max = 75
+
+	on_weekly_pulse = {}
+
+	on_war_begins = {}
+
+	on_war_end = {}
+}
+
+REPLACE:dp_unify_china = {
+	war_goal = fh_china_annex
+
+	texture = "gfx/interface/icons/war_goals/annex_country.dds"
+
+	selectable_in_lens = {
+		OR = {
+			has_journal_entry = je_reunify_china
+			global_var:chinese_central_government ?= THIS
+			c:CHI ?= this
+		}
+	}
+
+	possible = {
+		NOT = { is_country_type = decentralized }
+		is_subject = no
+		is_china_unification_pair = { TARGET = scope:target_country }
+
+		scope:target_country = {
+			NOT = { is_country_type = decentralized }
+			aggressive_diplomatic_plays_permitted = yes
+		}
+	}
+
+	ai_acceptance_max = 75
+
+	on_weekly_pulse = {}
+
+	on_war_begins = {}
+
+	on_war_end = {}
+}

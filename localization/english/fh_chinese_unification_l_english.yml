@@ -1,0 +1,13 @@
+﻿l_english:
+ war_goal_fh_china_annex_type_name: "$war_goal_annex_country_type_name$"
+ war_goal_fh_china_annex_type_desc: "Annex the remaining territory at settlement. Occupation alone can transfer individual states during the war."
+ war_goal_fh_china_annex: "$war_goal_annex_country$"
+ war_goal_fh_china_annex_desc: "$war_goal_annex_country_desc$"
+ war_goal_fh_china_annex_sway_desc: "$war_goal_annex_country_sway_desc$"
+ war_goal_fh_china_take_state_type_name: "$war_goal_conquer_state_type_name$"
+ war_goal_fh_china_take_state_type_desc: "Hold this state until its occupation timer fills to take it during the war. The other side can win it back."
+ war_goal_fh_china_take_state: "$war_goal_conquer_state$"
+ war_goal_fh_china_take_state_desc: "$war_goal_conquer_state_desc$"
+ war_goal_fh_china_take_state_sway_desc: "$war_goal_conquer_state_sway_desc$"
+ war_goal_fh_china_take_state_partial: "$war_goal_conquer_state_partial$"
+ war_goal_fh_china_take_state_desc_partial: "$war_goal_conquer_state_desc_partial$"

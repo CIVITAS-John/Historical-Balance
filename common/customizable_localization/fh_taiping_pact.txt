@@ -22,6 +22,10 @@ fh_taiping_terms_arms = {
 		localization_key = fh_taiping_terms_depots
 	}
 	text = {
+		trigger = { has_variable = fh_taiping_tier2_arms }
+		localization_key = fh_taiping_terms_heavy_arms
+	}
+	text = {
 		trigger = { has_variable = fh_taiping_pledge_arms }
 		localization_key = fh_taiping_terms_arsenals
 	}
@@ -34,6 +38,10 @@ fh_taiping_terms_fleet = {
 	text = {
 		trigger = { has_variable = fh_taiping_expanded }
 		localization_key = fh_taiping_terms_river
+	}
+	text = {
+		trigger = { has_variable = fh_taiping_tier2_fleet }
+		localization_key = fh_taiping_terms_heavy_fleet
 	}
 	text = {
 		trigger = { has_variable = fh_taiping_pledge_fleet }
@@ -130,4 +138,44 @@ fh_taiping_naval_service_status = {
 		localization_key = fh_taiping_service_active
 	}
 	text = { localization_key = fh_taiping_service_inactive }
+}
+
+fh_taiping_term_FUJIAN = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { has_variable = fh_taiping_demand_FUJIAN }
+		localization_key = fh_taiping_term_FUJIAN_selected
+	}
+	text = { localization_key = fh_taiping_empty }
+}
+
+fh_taiping_term_SHAOZHOU = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { has_variable = fh_taiping_demand_SHAOZHOU }
+		localization_key = fh_taiping_term_SHAOZHOU_selected
+	}
+	text = { localization_key = fh_taiping_empty }
+}
+
+fh_taiping_term_GUANGDONG = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { has_variable = fh_taiping_demand_GUANGDONG }
+		localization_key = fh_taiping_term_GUANGDONG_selected
+	}
+	text = { localization_key = fh_taiping_empty }
+}
+
+fh_taiping_term_ZHEJIANG = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { has_variable = fh_taiping_demand_ZHEJIANG }
+		localization_key = fh_taiping_term_ZHEJIANG_selected
+	}
+	text = { localization_key = fh_taiping_empty }
 }

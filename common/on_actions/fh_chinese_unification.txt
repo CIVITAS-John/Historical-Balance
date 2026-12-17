@@ -1,0 +1,20 @@
+﻿on_diplomatic_play_started = {
+	on_actions = { fh_china_add_state_goals }
+}
+
+# Enumerate the principals once, before intervention. A lost state gets
+# its own native retake goal; do not reissue the original on later ticks.
+fh_china_add_state_goals = {
+	trigger = {
+		OR = {
+			is_diplomatic_play_type = dp_taiping_rebellion
+			is_diplomatic_play_type = dp_unify_china
+		}
+		exists = scope:initiator
+		exists = scope:target
+	}
+	effect = {
+		scope:target = { fh_china_contest_states = { HOLDER = scope:initiator } }
+		scope:initiator = { fh_china_contest_states = { HOLDER = scope:target } }
+	}
+}
