@@ -62,6 +62,10 @@ REPLACE:dp_unify_china = {
 		NOT = { is_country_type = decentralized }
 		is_subject = no
 		is_china_unification_pair = { TARGET = scope:target_country }
+		trigger_if = {
+			limit = { fh_is_tungning_founder = yes }
+			fh_civil_war_pact_allows = { TARGET = scope:target_country }
+		}
 
 		scope:target_country = {
 			NOT = { is_country_type = decentralized }
@@ -75,5 +79,21 @@ REPLACE:dp_unify_china = {
 
 	on_war_begins = {}
 
+	on_war_end = {}
+}
+
+# Separate principals give Tungning its own occupation timers and peace.
+dp_fh_chinese_civil_war = {
+	war_goal = fh_china_annex
+	mirror_war_goal = yes
+	add_infamy_for_starting_initiator_wargoals = no
+	texture = "gfx/interface/icons/war_goals/annex_country.dds"
+	selectable_in_lens = { always = no }
+	possible = {
+		fh_civil_war_can_fight = { TARGET = scope:target_country }
+	}
+	ai_acceptance_max = 75
+	on_weekly_pulse = {}
+	on_war_begins = {}
 	on_war_end = {}
 }

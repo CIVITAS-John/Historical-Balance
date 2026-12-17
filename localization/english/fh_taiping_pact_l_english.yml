@@ -33,7 +33,7 @@
  fh_taiping_add_fleet_ready_tt: "Neither we nor our overlord may oppose Taiping."
  fh_taiping_add_front: "Fight Qing"
  fh_taiping_add_front_desc: "+3 willingness. Promise to fight Qing without joining a play or starting a war now. A separate war against the same Qing government counts."
- fh_taiping_add_front_ready_tt: "Fighting Qing in an eligible war or free to back the original play"
+ fh_taiping_add_front_ready_tt: "Already opposing Qing, able to open a separate front, or free to back Taiping"
  fh_taiping_drop_front: "Withdraw Front Pledge"
  fh_taiping_drop_front_desc: "Strike the promise to fight Qing."
  fh_taiping_add_recognition: "Recognize Taiping"

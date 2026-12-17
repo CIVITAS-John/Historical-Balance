@@ -64,7 +64,7 @@ fh_mainland_claim_owner = {
 }
 
 fh_mainland_claim_target_unreviewed = {
-	fh_mainland_claim_owner = yes
+	fh_mainland_claim_target_country = yes
 	global_var:fh_tungning_founder = {
 		NOT = { is_target_in_variable_list = { name = fh_mainland_claim_reviewed target = prev } }
 	}
@@ -92,7 +92,12 @@ fh_mainland_claim_target_country = {
 		text = fh_mainland_claim_no_pact_tt
 		NAND = {
 			fh_mainland_is_taiping_rival = yes
-			global_var:fh_tungning_founder ?= { fh_taiping_pact_unsettled = yes }
+			global_var:fh_tungning_founder ?= {
+				OR = {
+					fh_mainland_taiping_active = yes
+					fh_taiping_pact_unsettled = yes
+				}
+			}
 		}
 	}
 }
@@ -224,7 +229,7 @@ fh_mainland_claims_can_review = {
 	}
 	custom_tooltip = {
 		text = fh_mainland_claim_outstanding_tt
-		any_country = { fh_mainland_claim_owner = yes }
+		any_country = { fh_mainland_claim_target_country = yes }
 	}
 }
 
@@ -233,7 +238,7 @@ fh_mainland_claims_audience_valid = {
 	NOT = { has_variable = fh_taiping_fork_pending }
 	has_variable = fh_mainland_claims_audience
 	var:fh_mainland_claims_serial = scope:fh_claims_serial
-	scope:fh_claims_target ?= { is_country_alive = yes }
+	scope:fh_claims_target ?= { fh_mainland_claim_target_country = yes }
 }
 
 fh_mainland_can_track_first_war = {
@@ -249,5 +254,36 @@ fh_mainland_matches_or_can_track_war = {
 			fh_mainland_can_track_first_war = yes
 			scope:diplomatic_play ?= { fh_mainland_play_has_opposing_qing = yes }
 		}
+	}
+}
+
+fh_civil_war_front_visible = {
+	has_journal_entry = fh_je_mainland_foothold
+	fh_mainland_claims_decision_visible = yes
+	fh_taiping_conflict_active = yes
+}
+
+fh_civil_war_pact_allows = {
+	custom_tooltip = {
+		text = fh_civil_war_no_pact_tt
+		NAND = {
+			$TARGET$ ?= { fh_mainland_is_taiping_rival = yes }
+			fh_taiping_pact_unsettled = yes
+		}
+	}
+}
+
+# Use the recorded principals even if neither holds a coastal claim.
+fh_civil_war_can_fight = {
+	fh_civil_war_front_visible = yes
+	fh_civil_war_pact_allows = { TARGET = $TARGET$ }
+	$TARGET$ ?= {
+		OR = {
+			this = global_var:fh_tungning_founder.var:fh_mainland_qing
+			this = global_var:fh_tungning_founder.var:fh_mainland_taiping
+		}
+		is_subject = no
+		NOT = { global_var:fh_tungning_founder ?= this }
+		fh_mainland_claim_diplomacy_legal = yes
 	}
 }

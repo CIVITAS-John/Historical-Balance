@@ -208,6 +208,11 @@ fh_taiping_front_credible = {
 	OR = {
 		fh_taiping_front_already_committed = yes
 		fh_taiping_eligible_backer = yes
+		AND = {
+			is_ai = no
+			fh_civil_war_can_fight = { TARGET = var:fh_mainland_qing }
+		}
+		var:fh_mainland_qing ?= { is_diplomatic_play_enemy_of = global_var:fh_tungning_founder }
 	}
 }
 

@@ -16,7 +16,7 @@
  fh_taiping_shanghai_roads_desc: "Seek guarantees for foreign concessions. Taiping may gain +15% Army Offense for up to 6 months while eligible, including artillery bonuses."
  fh_taiping_shanghai_roads_ready: "Arms delivered; naval aid active. Taiping holds a lower Yangtze foothold and fights only Qing, which controls ordinary Shanghai."
  fh_taiping_aid.5.t: "The Lights of the Godowns"
- fh_taiping_aid.5.d: "Across the forest of Qing masts at the river mouth we can just make out the lights of the foreign warehouses. The Zheng envoy, who has spent the evening pointing them out to us one by one, offers to keep his squadron off Shanghai if we will guarantee the concessions.\n\n‘And who, in the meantime, is to take the city?’ asks one of our generals.\n\nThe envoy turns from the window and bows to him."
+ fh_taiping_aid.5.d: "Beyond the Qing masts at the river mouth we can just make out the lights of the foreign warehouses. The Zheng envoy has spent the evening pointing them out, one by one. If we guarantee the safety of the concessions, his squadron will guard the approaches to Shanghai.\n\n‘And who, in the meantime, is to take the city?’ asks one of our generals.\n\nThe envoy turns from the window and bows to him."
  fh_taiping_aid.5.agree: "Give the consuls their guarantee."
  fh_taiping_aid.5.decline: "We will take no such bargain."
  fh_taiping_shanghai_guarantees_tt: "Taiping Army Offense +15% while eligible (up to 6 months). Includes artillery offense and preserves artillery defense."

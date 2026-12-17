@@ -5,7 +5,10 @@ on_diplomatic_play_started = {
 
 fh_mainland_charge_claims_play = {
 	trigger = {
-		is_diplomatic_play_type = dp_fh_mainland_claims
+		OR = {
+			is_diplomatic_play_type = dp_fh_mainland_claims
+			is_diplomatic_play_type = dp_fh_chinese_civil_war
+		}
 		initiator_is = global_var:fh_tungning_founder
 	}
 	effect = { scope:initiator = { fh_mainland_charge_crossing = yes } }

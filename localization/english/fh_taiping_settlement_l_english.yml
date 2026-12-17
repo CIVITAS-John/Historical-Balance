@@ -8,7 +8,7 @@
  fh_taiping_settlement.1.a: "Yield what we can lawfully cede."
  fh_taiping_settlement.1.b: "They may come for it themselves."
  fh_taiping_settlement.4.t: "Two Courts, One China"
- fh_taiping_settlement.4.d: "With the last Qing banner down, the stewards charged with arranging the victory feast have taken the precaution of providing two chairs of precisely the same height, one for the Heavenly Kingdom and one for $fh_tungning_name$.\n\nNeither delegation will be the first to sit."
+ fh_taiping_settlement.4.d: "The last Qing banner has fallen. For the victory feast, the stewards have provided two chairs of identical height, one for the Heavenly Kingdom and one for $fh_tungning_name$.\n\nNeither delegation will be the first to sit."
  fh_taiping_settlement.4.a: "Tomorrow we shall speak of China."
  fh_mainland_squadrons_stand_down: "Squadrons Stand Down"
  fh_mainland_squadrons_stand_down_desc: "The shipyards are back on peacetime contracts."

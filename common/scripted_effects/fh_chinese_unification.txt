@@ -13,3 +13,14 @@ fh_china_contest_states = {
 		}
 	}
 }
+
+fh_civil_war_open_front = {
+	if = {
+		limit = { fh_civil_war_can_fight = { TARGET = $TARGET$ } }
+		create_diplomatic_play = {
+			name = dp_fh_chinese_civil_war
+			type = dp_fh_chinese_civil_war
+			target_country = $TARGET$
+		}
+	}
+}
