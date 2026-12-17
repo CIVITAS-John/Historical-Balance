@@ -2,6 +2,16 @@
 	on_actions = { fh_china_add_state_goals }
 }
 
+# heavenly.4 activates Qing's entry before it creates the rebellion play.
+on_journal_entry_activated = {
+	on_actions = { fh_taiping_release_qing_vassals }
+}
+
+fh_taiping_release_qing_vassals = {
+	trigger = { owner ?= { this = c:CHI je:je_taiping ?= root } }
+	effect = { fh_taiping_suspend_vassal_service = yes }
+}
+
 on_journal_entry_concluded = {
 	on_actions = { fh_taiping_restore_qing_vassals }
 }

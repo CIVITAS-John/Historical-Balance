@@ -14,9 +14,38 @@ fh_china_contest_states = {
 	}
 }
 
+# Qing's je_taiping scope. Keep the original roster across both plays.
+fh_taiping_suspend_vassal_service = {
+	save_temporary_scope_as = fh_qing_rebellion_entry
+	owner = {
+		every_subject_or_below = {
+			limit = {
+				is_direct_subject_of = c:CHI
+				is_subject_type = subject_type_vassal
+			}
+			change_subject_type = subject_type_tributary
+			if = {
+				limit = { is_subject_type = subject_type_tributary }
+				scope:fh_qing_rebellion_entry = {
+					if = {
+						limit = { NOT = { is_target_in_variable_list = { name = fh_taiping_former_vassals target = prev } } }
+						add_to_variable_list = { name = fh_taiping_former_vassals target = prev }
+					}
+				}
+			}
+		}
+	}
+}
+
 fh_civil_war_open_front = {
 	if = {
 		limit = { fh_civil_war_can_fight = { TARGET = $TARGET$ } }
+		# A separate play takes its own snapshot of compulsory participants.
+		# Recheck here for existing saves and newly acquired vassals.
+		if = {
+			limit = { $TARGET$ ?= c:CHI }
+			c:CHI = { je:je_taiping ?= { fh_taiping_suspend_vassal_service = yes } }
+		}
 		create_diplomatic_play = {
 			name = dp_fh_chinese_civil_war
 			type = dp_fh_chinese_civil_war

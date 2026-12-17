@@ -99,6 +99,12 @@ dp_fh_chinese_civil_war = {
 	possible = {
 		fh_civil_war_can_fight = { TARGET = scope:target_country }
 	}
+	target_side_join_trigger = {
+		trigger_if = {
+			limit = { scope:target_country ?= c:CHI }
+			NOT = { is_direct_subject_of = c:CHI }
+		}
+	}
 	ai_acceptance_max = 75
 	on_weekly_pulse = {}
 	on_war_begins = {}
