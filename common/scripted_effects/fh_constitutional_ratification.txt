@@ -1,0 +1,119 @@
+﻿# Deferral lasts only for the current uninterrupted period of eligibility.
+fh_constitution_prompt = {
+	if = {
+		limit = { has_variable = fh_constitution_deferred_republic fh_constitution_republic_ready = no }
+		remove_variable = fh_constitution_deferred_republic
+	}
+	if = {
+		limit = { has_variable = fh_constitution_deferred_ming fh_constitution_ming_ready = no }
+		remove_variable = fh_constitution_deferred_ming
+	}
+	if = {
+		limit = { has_variable = fh_constitution_deferred_zheng fh_constitution_zheng_ready = no }
+		remove_variable = fh_constitution_deferred_zheng
+	}
+	if = {
+		limit = {
+			fh_constitution_ratification_open = yes
+			OR = {
+				AND = {
+					fh_constitution_republic_ready = yes
+					NOT = { has_variable = fh_constitution_deferred_republic }
+				}
+				AND = {
+					fh_constitution_ming_ready = yes
+					NOT = { has_variable = fh_constitution_deferred_ming }
+				}
+				AND = {
+					fh_constitution_zheng_ready = yes
+					NOT = { has_variable = fh_constitution_deferred_zheng }
+				}
+			}
+		}
+		if = {
+			limit = { fh_constitution_multiple_ready = yes }
+			set_variable = { name = fh_constitution_ratification value = 4 months = 2 }
+			trigger_event = { id = fh_constitution.7 popup = yes }
+		}
+		else_if = {
+			limit = { fh_constitution_republic_ready = yes }
+			fh_constitution_open_ratification = { ROUTE = 1 READY = fh_constitution_republic_ready }
+		}
+		else_if = {
+			limit = { fh_constitution_ming_ready = yes }
+			fh_constitution_open_ratification = { ROUTE = 2 READY = fh_constitution_ming_ready }
+		}
+		else_if = {
+			limit = { fh_constitution_zheng_ready = yes }
+			fh_constitution_open_ratification = { ROUTE = 3 READY = fh_constitution_zheng_ready }
+		}
+	}
+}
+
+fh_constitution_defer = {
+	if = {
+		limit = { fh_constitution_campaigning = yes fh_constitution_ratification_valid = yes }
+		if = { limit = { fh_constitution_republic_ready = yes } set_variable = fh_constitution_deferred_republic }
+		if = { limit = { fh_constitution_ming_ready = yes } set_variable = fh_constitution_deferred_ming }
+		if = { limit = { fh_constitution_zheng_ready = yes } set_variable = fh_constitution_deferred_zheng }
+		remove_variable = fh_constitution_ratification
+	}
+}
+
+fh_constitution_select_route = {
+	if = {
+		limit = { fh_constitution_selecting = yes $READY$ = yes }
+		remove_variable = fh_constitution_ratification
+		fh_constitution_open_ratification = { ROUTE = $ROUTE$ READY = $READY$ }
+	}
+}
+
+# Reserve the founder before the native elective transition disinherits heirs.
+fh_constitution_found_republic = {
+	if = {
+		limit = { ruler ?= { fh_constitution_zheng_character = yes is_adult = yes } }
+		ruler = { save_temporary_scope_as = fh_first_president }
+	}
+	else_if = {
+		limit = { heir ?= { fh_constitution_zheng_character = yes is_adult = yes } }
+		heir = { save_temporary_scope_as = fh_first_president }
+	}
+	else = {
+		create_character = {
+			template = fh_zheng_jingwen_cadet
+			save_scope_as = fh_first_president
+		}
+	}
+	set_variable = { name = keep_current_ruler_var days = 7 }
+	if = {
+		limit = {
+			OR = {
+				fh_constitution_republic_franchise = no
+				has_law_or_variant = law_type:law_labour_suffrage
+			}
+		}
+		activate_law = law_type:law_wealth_voting
+	}
+	if = {
+		limit = {
+			var:fh_constitution_tone = 1
+			NOT = { has_law_or_variant = law_type:law_parliamentary_republic }
+		}
+		activate_law = law_type:law_parliamentary_republic
+	}
+	else_if = {
+		limit = {
+			var:fh_constitution_tone = 2
+			NOT = { has_law_or_variant = law_type:law_presidential_republic }
+		}
+		activate_law = law_type:law_presidential_republic
+	}
+	if = {
+		limit = { has_gov_regency = yes }
+		remove_regency_modifier = yes
+	}
+	if = {
+		limit = { NOT = { ruler ?= scope:fh_first_president } }
+		scope:fh_first_president = { set_character_as_ruler = yes }
+	}
+}

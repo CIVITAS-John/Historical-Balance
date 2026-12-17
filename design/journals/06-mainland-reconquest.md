@@ -17,7 +17,7 @@ Only the first accepted direct claim or launched mainland claims play starts mob
 - **When it ends:** Mobilization ends after three years or when Tungning’s first war against Qing or its successor central government ends, whichever comes first. Count wars already underway at mobilization. If Tungning reasserts at the Taiping fork during the rebellion, mobilization also ends if the rebellion ends first. Reasserting after the rebellion ends starts ordinary mobilization.
 - **A War Never Fought:** If Tungning neither fights a qualifying war nor delivers aid under its Taiping pact during fork mobilization, it loses **5 Base Legitimacy for one year**. The Army and Fleet also lose **3 Approval for that year** if their leader is mainland-first when mobilization ends. An ongoing war counts; a backdown or a pact without delivery does not.
 - **The Failed Crossing:** Losing the first tracked war costs **10 Base Legitimacy for one year**, even if mobilization ended while the war was still going.
-- **Constitutional debate:** The [debate](05-constitutional-settlement.md#opening) opens when mobilization ends, or three years after reassertion if no demand was pressed. The penalty does not delay it.
+- **Constitutional debate:** The [debate](05-constitutional-settlement.md#opening) opens at reassertion, independently of mobilization.
 
 ## Decision: Press the Mainland Claims
 

@@ -75,8 +75,8 @@ Cessions transfer only eligible Lanfang parcels under the [Southern Passage land
 
 | Final event choice, for any eligible mandate | Modifier on Tungning | Duration | Immediate effects |
 | --- | --- | --- | --- |
-| Ratify as a negotiated compact | **A Mandate Ratified:** +10% influence | 2 years | −2% radicals among supporters of the winning mandate and its rivals. |
-| Proclaim a decisive mandate | **A Mandate Ratified:** +10% influence | 4 years | −5% radicals among supporters of the winning mandate; +2% among its rivals. |
+| Negotiate consent | **The Seals of the Estates:** +10% prestige | 2 years | −2% radicals among supporters of the winning mandate and its rivals. |
+| Declare unilaterally | **The Executive Seal:** +10% authority | 4 years | −5% radicals among supporters of the winning mandate; +2% among its rivals. |
 
 For these reactions, use the School of Practical Learning for the Republic, the Ming Estates for Ming, and the Army and Fleet for Zheng, regardless of who endorsed the action. The modifier gives no legitimacy toward the follow-up’s threshold.
 

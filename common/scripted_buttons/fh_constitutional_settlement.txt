@@ -1,17 +1,20 @@
 ﻿fh_constitution_civic_congress = {
 	name = fh_constitution_civic_congress
 	desc = fh_constitution_civic_congress_desc
-	visible = { fh_constitution_debate_open = yes }
+	visible = { fh_constitution_campaigning = yes }
 	possible = {
 		fh_constitution_endorsement_open = yes
-		fh_constitution_civic_sponsor = yes
 	}
 	selected = {
 		has_variable = fh_constitution_endorsement_cooldown
 		var:fh_constitution_last_endorsement ?= 1
 	}
 	effect = {
-		custom_tooltip = fh_constitution_endorsement_effect_tt
+		if = {
+			limit = { fh_constitution_civic_sponsor = yes }
+			custom_tooltip = fh_constitution_sponsored_tt
+		}
+		else = { custom_tooltip = fh_constitution_unsponsored_tt }
 		hidden_effect = {
 			fh_constitution_endorse = {
 				ROUTE = 1
@@ -46,9 +49,13 @@ fh_constitution_ratify_republic = {
 	possible = {
 		fh_constitution_ratification_open = yes
 		custom_tooltip = {
-			text = fh_constitution_threshold_tt
-			var:fh_constitution_republic ?= 200
+			text = fh_constitution_republic_threshold_tt
+			OR = {
+				has_variable = fh_constitution_republic_won
+				var:fh_constitution_republic ?= 300
+			}
 		}
+		fh_constitution_can_found_republic = yes
 	}
 	selected = {
 		fh_constitution_ratification_open = yes
@@ -61,24 +68,27 @@ fh_constitution_ratify_republic = {
 fh_constitution_invite_zhu = {
 	name = fh_constitution_invite_zhu
 	desc = fh_constitution_invite_zhu_desc
-	visible = { fh_constitution_debate_open = yes }
+	visible = { fh_constitution_campaigning = yes }
 	possible = {
 		fh_constitution_endorsement_open = yes
-		fh_constitution_zhu_sponsor = yes
-		fh_constitution_ming_eligible = yes
+		custom_tooltip = { text = fh_constitution_ming_unlocked_tt fh_constitution_ming_unlocked = yes }
 	}
 	selected = {
 		has_variable = fh_constitution_endorsement_cooldown
 		var:fh_constitution_last_endorsement ?= 2
 	}
 	effect = {
-		custom_tooltip = fh_constitution_endorsement_effect_tt
+		if = {
+			limit = { fh_constitution_zhu_sponsor = yes }
+			custom_tooltip = fh_constitution_sponsored_tt
+		}
+		else = { custom_tooltip = fh_constitution_unsponsored_tt }
 		hidden_effect = {
 			fh_constitution_endorse = {
 				ROUTE = 2
 				REPORT = 2
 				SPONSOR = fh_constitution_zhu_sponsor
-				ELIGIBLE = fh_constitution_ming_eligible
+				ELIGIBLE = fh_constitution_ming_unlocked
 				MANDATE = fh_constitution_ming
 				RIVAL_1 = fh_constitution_republic
 				RIVAL_2 = fh_constitution_zheng
@@ -104,12 +114,12 @@ fh_constitution_invite_zhu = {
 fh_constitution_ratify_ming = {
 	name = fh_constitution_ratify_ming
 	desc = fh_constitution_ratify_ming_desc
-	visible = { fh_constitution_debate_open = yes }
+	visible = { fh_constitution_campaigning = yes }
 	possible = {
 		fh_constitution_ratification_open = yes
 		custom_tooltip = {
 			text = fh_constitution_threshold_tt
-			var:fh_constitution_ming ?= 200
+			var:fh_constitution_ming ?= 300
 		}
 		fh_constitution_ming_eligible = yes
 	}
@@ -124,17 +134,20 @@ fh_constitution_ratify_ming = {
 fh_constitution_zheng_petition = {
 	name = fh_constitution_zheng_petition
 	desc = fh_constitution_zheng_petition_desc
-	visible = { fh_constitution_debate_open = yes }
+	visible = { fh_constitution_campaigning = yes }
 	possible = {
 		fh_constitution_endorsement_open = yes
-		fh_constitution_zheng_sponsor = yes
 	}
 	selected = {
 		has_variable = fh_constitution_endorsement_cooldown
 		var:fh_constitution_last_endorsement ?= 3
 	}
 	effect = {
-		custom_tooltip = fh_constitution_endorsement_effect_tt
+		if = {
+			limit = { fh_constitution_zheng_sponsor = yes }
+			custom_tooltip = fh_constitution_sponsored_tt
+		}
+		else = { custom_tooltip = fh_constitution_unsponsored_tt }
 		hidden_effect = {
 			fh_constitution_endorse = {
 				ROUTE = 3
@@ -165,12 +178,12 @@ fh_constitution_zheng_petition = {
 fh_constitution_ratify_zheng = {
 	name = fh_constitution_ratify_zheng
 	desc = fh_constitution_ratify_zheng_desc
-	visible = { fh_constitution_debate_open = yes }
+	visible = { fh_constitution_campaigning = yes }
 	possible = {
 		fh_constitution_ratification_open = yes
 		custom_tooltip = {
 			text = fh_constitution_threshold_tt
-			var:fh_constitution_zheng ?= 200
+			var:fh_constitution_zheng ?= 300
 		}
 	}
 	selected = {

@@ -10,7 +10,7 @@ The [aftermath tables](outcome-modifiers.md) hold the immediate effects and time
 | [The Faith of the Court](02-court-faith.md) | 1836 | One of four official faiths and a choice to keep, repeal, or replace the Yongli Articles |
 | [The Southern Passage](03-dutch-east-indies.md) | After the opening diplomacy retry, with a tracked southern holding and a Dutch rival | Secure the route; otherwise settle by Dutch pressure, from accommodation through Dutch terms and a parcel demand the court can cede or refuse, to ceding every disputed Lanfang parcel; or close if the holdings or rival are lost |
 | [The Future of Manila](04-philippines.md) | The Philippines holds Manila independently for 90 consecutive days | Secure a Pacific alliance or rule Manila within ten years |
-| [Who Shall Rule the Eastern Sea?](05-constitutional-settlement.md) | After final renunciation or the end of reassertion mobilization | A republic, a constitutional Ming court with a Zheng cabinet, or a Zheng monarchy |
+| [Who Shall Rule the Eastern Sea?](05-constitutional-settlement.md) | On final renunciation or reassertion | A republic, a constitutional Ming court with a Zheng cabinet, or a Zheng monarchy |
 | [The Return to the Mainland](06-mainland-reconquest.md) | Reassertion or direct ownership of one whole coastal region | Reach 50% incorporation in one secure foothold and retire the Registers’ extra levies |
 | [The Reunification of China](07-reunification-of-china.md) | Tungning directly owns all ordinary land in Fujian, Guangdong, and Zhejiang | Secure the mainland core by direct rule or provincial charters; settle the capital, Taiwan, and the southern holdings |
 | [The Enemy of Our Enemy](08-taiping-rebellion.md) | The actual Taiping Rebellion begins | Commit or abandon an unsettled claim; negotiate a coastal pact or a larger southern bargain |
@@ -18,7 +18,7 @@ The [aftermath tables](outcome-modifiers.md) hold the immediate effects and time
 ## How the journals fit together
 
 - Faith and the southern dispute run alongside the mainland debate. Manila’s opening depends on its own overlord and ownership checks.
-- Reassertion settles the claim immediately and starts mobilization. It makes a Qing play available and delays the constitutional debate until mobilization ends.
+- Reassertion opens the constitutional debate immediately. Pressing claims can start mobilization independently.
 - The claim has no calendar deadline. If a foothold is already owned when Taiping rises, it resolves the claim first. Otherwise a claim still unresolved, including a pending Qing offer, reaches a mandatory fork. An earlier reassertion makes the wartime pact optional.
 - The Return to the Mainland measures whether Tungning can administer its first foothold. Incorporate any one directly held, unoccupied coastal region to 50%. Staffed offices speed up the project, turmoil slows it, and local decrees let the court keep magistrates, send commissioners, or fund relief.
 - Reunification opens once Tungning owns all three coastal regions, apart from actual treaty-port enclaves. The entries can overlap and finish independently. Reunification tracks current mainland owners, provincial charters, and political settlements. Proclamation requires the three coasts and either Nanjing or Beijing to be directly held and unoccupied. Only a capital relocation requires its destination to be fully incorporated.

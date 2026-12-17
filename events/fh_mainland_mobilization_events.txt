@@ -12,8 +12,6 @@ fh_mainland_mobilization.1 = {
 			limit = { has_variable = fh_mainland_legacy_campaign }
 			fh_mainland_finish_mobilization = yes
 		}
-		set_variable = fh_constitutional_debate_unlocked
-		fh_constitution_try_open = yes
 	}
 }
 

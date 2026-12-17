@@ -8,13 +8,13 @@
 fh_constitution_open = {
 	set_variable = fh_constitution_started
 	fh_constitution_initialize_zheng_dynasty = yes
-	set_variable = { name = fh_constitution_republic value = 30 }
+	set_variable = { name = fh_constitution_republic value = 0 }
 	set_variable = { name = fh_constitution_ming value = 0 }
 	if = {
 		limit = { fh_constitution_ming_unlocked = yes }
-		set_variable = { name = fh_constitution_ming value = 50 }
+		set_variable = { name = fh_constitution_ming value = 30 }
 	}
-	set_variable = { name = fh_constitution_zheng value = 70 }
+	set_variable = { name = fh_constitution_zheng value = 60 }
 	set_variable = { name = fh_constitution_quarter value = 0 }
 	fh_constitution_show_debate = yes
 }
@@ -28,7 +28,7 @@ fh_constitution_show_debate = {
 		}
 		add_modifier = { name = fh_constitution_debate_penalty }
 	}
-	fh_constitution_refresh_mandates = yes
+	fh_constitution_review = yes
 }
 
 # Country variables are authoritative; a bar just displays the current total.
@@ -45,33 +45,37 @@ fh_constitution_endorse = {
 	if = {
 		limit = {
 			fh_constitution_endorsement_open = yes
-			$SPONSOR$ = yes
 			$ELIGIBLE$ = yes
 		}
-		set_variable = { name = fh_constitution_endorsement_cooldown months = 6 }
+		set_variable = { name = fh_constitution_endorsement_cooldown months = 3 }
 		set_variable = { name = fh_constitution_last_endorsement value = $ROUTE$ }
 		fh_constitution_clamp_mandates = yes
-		change_variable = { name = $MANDATE$ add = 12 }
-		change_variable = { name = $RIVAL_1$ subtract = 5 }
-		change_variable = { name = $RIVAL_2$ subtract = 5 }
+		change_variable = { name = $MANDATE$ add = 20 }
+		change_variable = { name = $RIVAL_1$ subtract = 8 }
+		change_variable = { name = $RIVAL_2$ subtract = 8 }
 		if = {
-			limit = { ig:$FIRST$ ?= { is_in_government = yes } }
-			ig:$FIRST$ ?= { add_modifier = { name = fh_constitution_endorsement_approval months = 6 } }
+			limit = { $SPONSOR$ = yes }
+			change_variable = { name = $MANDATE$ add = 5 }
+			if = {
+				limit = { ig:$FIRST$ ?= { is_in_government = yes } }
+				ig:$FIRST$ ?= { add_modifier = { name = fh_constitution_endorsement_approval months = 6 } }
+			}
+			else = {
+				ig:$SECOND$ ?= { add_modifier = { name = fh_constitution_endorsement_approval months = 6 } }
+			}
 		}
-		else = {
-			ig:$SECOND$ ?= { add_modifier = { name = fh_constitution_endorsement_approval months = 6 } }
-		}
+		else = { add_modifier = { name = fh_constitution_unsponsored_campaign months = 3 } }
 		ig:$OPPONENT$ ?= { add_modifier = { name = fh_constitution_endorsement_disapproval months = 6 } }
-		fh_constitution_refresh_mandates = yes
+		fh_constitution_review = yes
 		fh_show_journal_action_report = { EVENT = $REPORT$ }
 	}
 }
 
 fh_constitution_debate_monthly = {
 	if = {
-		limit = { fh_constitution_debate_open = yes }
+		limit = { fh_constitution_campaigning = yes }
 		fh_constitution_monthly_drift = yes
-		fh_constitution_refresh_mandates = yes
+		fh_constitution_review = yes
 		change_variable = { name = fh_constitution_quarter add = 1 }
 		if = {
 			limit = { var:fh_constitution_quarter >= 3 }
@@ -79,7 +83,7 @@ fh_constitution_debate_monthly = {
 			if = {
 				limit = { fh_constitution_petition_available = yes }
 				random = {
-					chance = 10
+					chance = 35
 					random_list = {
 						1 = {
 							trigger = { fh_constitution_civic_electorate = yes }
@@ -101,15 +105,11 @@ fh_constitution_debate_monthly = {
 				}
 			}
 		}
-		if = {
-			limit = { is_ai = yes }
-			fh_constitution_ai_ratify = yes
-		}
 	}
 }
 
 fh_constitution_open_petition = {
-	set_variable = { name = fh_constitution_petition_cooldown months = 12 }
+	set_variable = { name = fh_constitution_petition_cooldown months = 6 }
 	set_variable = { name = fh_constitution_petition value = $PETITION$ months = 2 }
 	trigger_event = { id = fh_constitution.$PETITION$ popup = yes }
 }
@@ -125,7 +125,7 @@ fh_constitution_answer_petition = {
 			limit = { $DELTA$ > 0 }
 			add_modifier = { name = fh_constitution_petition_concessions months = 6 }
 		}
-		fh_constitution_refresh_mandates = yes
+		fh_constitution_review = yes
 	}
 }
 
@@ -151,13 +151,18 @@ fh_constitution_confirm = {
 			set_variable = { name = fh_constitution_tone value = $TONE$ }
 			remove_variable = fh_constitution_ratification
 			remove_modifier = fh_constitution_debate_penalty
+			# Record the route before law/ruler callbacks can review the debate.
+			if = {
+				limit = { var:fh_constitution_route = 1 }
+				fh_constitution_found_republic = yes
+			}
 			if = {
 				limit = { var:fh_constitution_tone = 2 }
-				add_modifier = { name = fh_constitution_mandate_ratified years = 4 }
+				add_modifier = { name = fh_constitution_charter_by_decree years = 4 }
 				fh_constitution_mandate_reaction = { FAVOR = fh_constitution_remove_medium_radicals RIVALS = small_radicals }
 			}
 			else = {
-				add_modifier = { name = fh_constitution_mandate_ratified years = 2 }
+				add_modifier = { name = fh_constitution_charter_by_consent years = 2 }
 				fh_constitution_mandate_reaction = { FAVOR = fh_mainland_remove_small_radicals RIVALS = fh_mainland_remove_small_radicals }
 			}
 			fh_constitution_show_followup = yes
@@ -315,6 +320,15 @@ fh_constitution_finish_followup = {
 fh_constitution_review = {
 	if = {
 		limit = { fh_constitution_debate_open = yes }
+		if = {
+			limit = {
+				fh_constitution_republic_law = yes
+				NOT = { has_variable = fh_constitution_republic_won }
+			}
+			set_variable = fh_constitution_republic_won
+			remove_variable = fh_constitution_deferred_republic
+			remove_variable = fh_constitution_petition
+		}
 		fh_constitution_refresh_mandates = yes
 		if = {
 			limit = {
@@ -323,6 +337,11 @@ fh_constitution_review = {
 			}
 			remove_variable = fh_constitution_ratification
 		}
+		if = {
+			limit = { is_ai = yes }
+			fh_constitution_ai_ratify = yes
+		}
+		else = { fh_constitution_prompt = yes }
 	}
 	fh_constitution_check_followup = yes
 }

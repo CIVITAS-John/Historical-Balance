@@ -26,6 +26,10 @@
 				desc = fh_constitution_choose_tone_status
 			}
 			triggered_desc = {
+				trigger = { has_variable = fh_constitution_republic_won }
+				desc = fh_constitution_republic_locked_status
+			}
+			triggered_desc = {
 				trigger = { fh_constitution_recommend_zheng = yes }
 				desc = fh_constitution_recommend_zheng_status
 			}
@@ -36,6 +40,14 @@
 			triggered_desc = {
 				trigger = { fh_constitution_recommend_ming = yes }
 				desc = fh_constitution_recommend_ming_status
+			}
+			triggered_desc = {
+				trigger = { var:fh_constitution_ming ?= 300 }
+				desc = fh_constitution_ming_blocked_status
+			}
+			triggered_desc = {
+				trigger = { var:fh_constitution_republic ?= 300 }
+				desc = fh_constitution_republic_blocked_status
 			}
 			desc = fh_constitution_debate_status
 		}

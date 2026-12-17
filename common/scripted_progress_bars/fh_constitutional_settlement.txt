@@ -1,26 +1,29 @@
 ﻿fh_constitution_republic_bar = {
 	name = fh_constitution_republic_bar
 	desc = fh_constitution_republic_bar
-	start_value = 30
+	second_desc = fh_constitution_republic_points
+	start_value = 0
 	min_value = 0
-	max_value = 200
+	max_value = 400
 	default = yes
 }
 
 fh_constitution_ming_bar = {
 	name = fh_constitution_ming_bar
 	desc = fh_constitution_ming_bar
+	second_desc = fh_constitution_ming_points
 	start_value = 0
 	min_value = 0
-	max_value = 200
+	max_value = 400
 	default = yes
 }
 
 fh_constitution_zheng_bar = {
 	name = fh_constitution_zheng_bar
 	desc = fh_constitution_zheng_bar
-	start_value = 70
+	second_desc = fh_constitution_zheng_points
+	start_value = 60
 	min_value = 0
-	max_value = 200
+	max_value = 400
 	default = yes
 }

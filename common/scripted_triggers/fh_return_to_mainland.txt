@@ -21,7 +21,7 @@ fh_mainland_coast_state = {
 }
 
 fh_mainland_state_unoccupied = {
-	NOT = { any_province = { NOT = { controller ?= owner } } }
+	controller ?= owner
 }
 
 # Use after the direct ownership check. A foreign treaty port does not block

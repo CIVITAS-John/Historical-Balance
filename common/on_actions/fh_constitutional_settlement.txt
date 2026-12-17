@@ -82,8 +82,12 @@ fh_constitution_review_country = {
 }
 
 fh_constitution_review_owner = {
-	trigger = { owner ?= { fh_constitution_followup_active = yes } }
-	effect = { owner = { fh_constitution_check_followup = yes } }
+	trigger = {
+		owner ?= {
+			OR = { fh_constitution_debate_open = yes fh_constitution_followup_active = yes }
+		}
+	}
+	effect = { owner = { fh_constitution_review = yes } }
 }
 
 fh_constitution_review_region = {

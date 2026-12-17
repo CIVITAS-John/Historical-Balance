@@ -72,7 +72,7 @@ Both actions share a six-month cooldown. The starting government can use either 
 - Issue outstanding claims on Fujian, Western Guangdong, Eastern Guangdong and Zhejiang when **The Claim Renewed** opens. Skip existing claims and regions already held directly. AI resolution uses the same effect without a popup. Earlier three-claim saves catch up once on the monthly country pulse. Eastern Guangdong is an additional claim, not a fourth foothold objective.
 - Open [The Return to the Mainland](06-mainland-reconquest.md#opening) without mobilizing. The first accepted demand or claims play starts [mobilization](06-mainland-reconquest.md#mobilization-after-reassertion). Boost army and navy combat readiness and reduce investment pool contribution efficiency by 50% for the duration.
 - Unlock [Press the Mainland Claims](06-mainland-reconquest.md#decision-press-the-mainland-claims) to pursue the outstanding coastal claims.
-- When mobilization ends, or after three years without mobilizing, unlock the constitutional debate. Reassertion makes the Ming route possible; it does not choose a dynasty.
+- Open the constitutional debate immediately. Reassertion makes the Ming route possible; it does not choose a dynasty.
 
 ## Renounce the claim
 

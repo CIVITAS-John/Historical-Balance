@@ -247,8 +247,7 @@ fh_mainland_reassert = {
 		}
 		fh_mainland_finish = yes
 		fh_mainland_open_foothold = yes
-		# Keep the constitutional deadline even if no claim is pressed.
-		trigger_event = { id = fh_mainland_mobilization.1 years = 3 }
+		fh_constitution_try_open = yes
 		fh_refresh_reunification_opening = yes
 		fh_mainland_claim_radicals = { VALUE = fh_mainland_remove_large_radicals }
 		if = {
@@ -292,7 +291,6 @@ fh_mainland_renounce = {
 		fh_mainland_remove_claim = { REGION = STATE_GUANGDONG }
 		fh_mainland_remove_claim = { REGION = STATE_SHAOZHOU }
 		fh_mainland_remove_claim = { REGION = STATE_ZHEJIANG }
-		set_variable = fh_constitutional_debate_unlocked
 		ig:ig_industrialists ?= { add_modifier = { name = fh_mainland_renunciation_approval years = 3 } }
 		if = {
 			limit = { fh_mainland_officers_mainland = yes }

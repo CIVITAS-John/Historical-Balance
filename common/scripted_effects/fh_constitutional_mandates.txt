@@ -6,7 +6,7 @@
 }
 
 fh_constitution_clamp_mandates = {
-	clamp_variable = { name = fh_constitution_republic min = 0 max = 200 }
+	clamp_variable = { name = fh_constitution_republic min = 0 max = 300 }
 	clamp_variable = { name = fh_constitution_ming min = 0 max = fh_constitution_ming_cap }
-	clamp_variable = { name = fh_constitution_zheng min = 0 max = 200 }
+	clamp_variable = { name = fh_constitution_zheng min = 0 max = 300 }
 }

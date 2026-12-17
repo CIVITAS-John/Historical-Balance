@@ -19,29 +19,54 @@ fh_constitution_ming_eligible = {
 	}
 }
 
+# State controller alone can miss partial occupation. Test all seven
+# ordinary Formosa provinces; treaty ports are outside the court's remit.
+fh_constitution_taiwan_occupied = {
+	OR = {
+		p:x44797F ?= { state = { is_treaty_port = no } controller ?= { has_war_with = prev.owner } }
+		p:x6645CF ?= { state = { is_treaty_port = no } controller ?= { has_war_with = prev.owner } }
+		p:x6DAB21 ?= { state = { is_treaty_port = no } controller ?= { has_war_with = prev.owner } }
+		p:x7070E0 ?= { state = { is_treaty_port = no } controller ?= { has_war_with = prev.owner } }
+		p:x9A5066 ?= { state = { is_treaty_port = no } controller ?= { has_war_with = prev.owner } }
+		p:xAEA2D8 ?= { state = { is_treaty_port = no } controller ?= { has_war_with = prev.owner } }
+		p:xE73B31 ?= { state = { is_treaty_port = no } controller ?= { has_war_with = prev.owner } }
+	}
+}
+
 fh_constitution_holds_taiwan = {
-	fh_mainland_foothold_eligible = { REGION = STATE_FORMOSA }
+	fh_owns_mainland_foothold = { REGION = STATE_FORMOSA }
+	fh_constitution_taiwan_occupied = no
 }
 
 fh_constitution_taiwan_lost_or_under_enemy_control = {
+	fh_constitution_holds_taiwan = no
+}
+
+fh_constitution_dynastic_leader = {
 	OR = {
-		NOT = { fh_owns_mainland_foothold = { REGION = STATE_FORMOSA } }
-		any_scope_state = {
-			state_region = s:STATE_FORMOSA
-			is_treaty_port = no
-			any_province = { controller ?= { has_war_with = prev.owner } }
-		}
+		has_ideology = ideology:ideology_traditionalist
+		has_ideology = ideology:ideology_royalist
 	}
 }
 
 fh_constitution_republic_law = {
-	fh_has_civic_republic = yes
+	OR = {
+		fh_has_civic_republic = yes
+		has_law_or_variant = law_type:law_council_republic
+	}
+}
+
+fh_constitution_broad_suffrage = {
+	OR = {
+		has_law_or_variant = law_type:law_universal_suffrage
+		has_law_or_variant = law_type:law_labour_suffrage
+	}
 }
 
 fh_constitution_civic_electorate = {
 	OR = {
 		has_law_or_variant = law_type:law_census_voting
-		has_law_or_variant = law_type:law_universal_suffrage
+		fh_constitution_broad_suffrage = yes
 	}
 }
 

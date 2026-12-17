@@ -1,15 +1,9 @@
 ﻿fh_constitution_claim_resolved = {
 	fh_is_tungning_founder = yes
-	has_variable = fh_constitutional_debate_unlocked
+	has_variable = fh_mainland_settled
 	OR = {
 		has_variable = fh_mainland_claim_renounced
 		has_variable = fh_mainland_claim_reasserted
-	}
-	NOR = {
-		has_variable = fh_strait_offer_pending
-		has_variable = fh_strait_ratification_in_progress
-		has_variable = fh_taiping_fork_pending
-		has_variable = fh_mainland_mobilizing
 	}
 }
 
@@ -33,8 +27,17 @@ fh_constitution_debate_open = {
 	NOT = { has_variable = fh_constitution_route }
 }
 
-fh_constitution_endorsement_open = {
+fh_constitution_campaigning = {
 	fh_constitution_debate_open = yes
+	NOR = {
+		has_variable = fh_constitution_republic_won
+		fh_constitution_republic_law = yes
+	}
+}
+
+fh_constitution_endorsement_open = {
+	fh_constitution_campaigning = yes
+	NOT = { has_variable = fh_constitution_ratification }
 	custom_tooltip = {
 		text = fh_constitution_endorsement_cooldown_tt
 		NOT = { has_variable = fh_constitution_endorsement_cooldown }
@@ -74,12 +77,59 @@ fh_constitution_zheng_sponsor = {
 	}
 }
 
-fh_constitution_republic_ready = { var:fh_constitution_republic ?= 200 }
+# Both founding choices must be legal. Labour Suffrage cannot survive
+# leaving Council Republic; use Wealth Voting for a missing civic franchise.
+fh_constitution_can_found_republic = {
+	has_technology_researched = democracy
+	trigger_if = {
+		limit = { is_subject = yes }
+		NOR = {
+			is_subject_type = subject_type_personal_union
+			is_subject_type = subject_type_crown_land
+		}
+	}
+	trigger_else = { NOT = { has_government_type = gov_chartered_company } }
+	NOR = {
+		has_law_or_variant = law_type:law_chiefdom
+		has_law_or_variant = law_type:law_command_economy
+		has_law_or_variant = law_type:law_cooperative_ownership
+		has_law_or_variant = law_type:law_communal_administration
+		has_law_or_variant = law_type:law_revolutionary_guard
+	}
+}
+
+fh_constitution_republic_ready = {
+	OR = {
+		has_variable = fh_constitution_republic_won
+		var:fh_constitution_republic ?= 300
+	}
+	fh_constitution_can_found_republic = yes
+}
+
 fh_constitution_ming_ready = {
-	var:fh_constitution_ming ?= 200
+	fh_constitution_campaigning = yes
+	var:fh_constitution_ming ?= 300
 	fh_constitution_ming_eligible = yes
 }
-fh_constitution_zheng_ready = { var:fh_constitution_zheng ?= 200 }
+
+fh_constitution_zheng_ready = {
+	fh_constitution_campaigning = yes
+	var:fh_constitution_zheng ?= 300
+}
+
+fh_constitution_multiple_ready = {
+	OR = {
+		AND = { fh_constitution_republic_ready = yes fh_constitution_ming_ready = yes }
+		AND = { fh_constitution_republic_ready = yes fh_constitution_zheng_ready = yes }
+		AND = { fh_constitution_ming_ready = yes fh_constitution_zheng_ready = yes }
+	}
+}
+
+fh_constitution_selecting = {
+	fh_constitution_debate_open = yes
+	var:fh_constitution_ratification ?= 4
+	fh_constitution_multiple_ready = yes
+}
 
 fh_constitution_ai_endorsement_open = {
 	NOR = {
@@ -106,6 +156,7 @@ fh_constitution_choose_tone = {
 
 fh_constitution_ratification_valid = {
 	OR = {
+		fh_constitution_selecting = yes
 		fh_constitution_choose_tone = { ROUTE = 1 READY = fh_constitution_republic_ready }
 		fh_constitution_choose_tone = { ROUTE = 2 READY = fh_constitution_ming_ready }
 		fh_constitution_choose_tone = { ROUTE = 3 READY = fh_constitution_zheng_ready }
@@ -113,7 +164,7 @@ fh_constitution_ratification_valid = {
 }
 
 fh_constitution_petition_available = {
-	fh_constitution_debate_open = yes
+	fh_constitution_campaigning = yes
 	NOR = {
 		has_variable = fh_constitution_ratification
 		has_variable = fh_constitution_petition_cooldown
@@ -121,7 +172,7 @@ fh_constitution_petition_available = {
 }
 
 fh_constitution_petition_valid = {
-	fh_constitution_debate_open = yes
+	fh_constitution_campaigning = yes
 	NOT = { has_variable = fh_constitution_ratification }
 	var:fh_constitution_petition ?= $PETITION$
 	$ELIGIBLE$ = yes

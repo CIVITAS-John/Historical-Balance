@@ -33,9 +33,19 @@ fh_constitution_cabinet_reshuffle = {
 	country_legitimacy_base_add = -5
 }
 
-fh_constitution_mandate_ratified = {
+fh_constitution_unsponsored_campaign = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds"
+	country_authority_mult = -0.05
+}
+
+fh_constitution_charter_by_consent = {
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds"
-	country_influence_mult = 0.10
+	country_prestige_mult = 0.10
+}
+
+fh_constitution_charter_by_decree = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds"
+	country_authority_mult = 0.10
 }
 
 fh_constitution_convention_confidence = {

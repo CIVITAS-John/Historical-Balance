@@ -5,25 +5,25 @@ The Zheng once issued orders in the name of Great Ming while keeping the seals i
 ## Opening
 
 - **Entry:** `fh_je_constitutional_settlement`.
-- **Requires:** Final renunciation, including abandonment at the Taiping fork, or reassertion followed by the [end of mobilization](06-mainland-reconquest.md#mobilization-after-reassertion) or three years without pressing claims. A pending Qing offer, an unanswered Taiping fork, or an active mobilization keeps the debate closed.
+- **Requires:** Reassertion or final renunciation, including abandonment at the Taiping fork. Open immediately on settlement, independently of mobilization. A pending Qing offer or unanswered fork does not settle the claim.
 - **Display:** Show all three bars. After final renunciation, show the Ming bar at zero and explain the permanent lock.
 - **Subjects:** The Republic and Zheng routes are available to a Qing tributary. A constitutional change does not end the relationship or remove other subject restrictions.
 - **Opening effect:** The rival mandates give Tungning **−5 base legitimacy** while the debate is open. Remove the penalty on ratification, before checking the follow-up’s legitimacy requirement.
 
 ## Mandates
 
-Each mandate runs from **0 to 200**. Sum monthly drift before applying it. Apply the caps after every change, including when Ming eligibility changes.
+Each mandate runs from **0 to 300**. Sum monthly drift before applying it. There is no drift cap. Clamp totals after every change. Renunciation alone locks Ming support at zero.
 
 ### Republic
 
-- **Starts at:** 30.
-- **Monthly drift:** +1 if a Radical or Reformer leads the governing Intelligentsia or Trade Unions; +1 under Census Voting or Universal Suffrage; −1 under Autocracy.
-- **Action:** **Convene a Civic Congress** with backing from the governing School of Practical Learning or Trade Unions. The scholars make a case for examinations and public schools under an elected government. The Ming Estates take the approval penalty.
+- **Starts at:** 0.
+- **Monthly drift:** +1 each for governing Intelligentsia and Trade Unions; +1 once for a Radical or Reformer leading either governing group. Wealth Voting +1, Census +2, Universal or Labour Suffrage +3, Autocracy −1. Censorship −1, Right of Assembly +1, Protected Speech +2. Guaranteed Liberties adds +2 separately. Official Protestantism +1, Confucianism −1. Legitimacy below 50 +1; Royalist or Traditionalist ruler −1.
+- **Action:** **Convene a Civic Congress** with optional backing from the governing School of Practical Learning or Trade Unions. The scholars make a case for examinations and public schools under an elected government. The Ming Estates take the approval penalty.
 
 ### Ming restoration
 
-- **Starts at:** 50 after reassertion; locked at zero after renunciation.
-- **Monthly drift:** +1 if a Traditionalist or Royalist leads a governing group and −1 while Tungning is a subject. Add only the highest mainland tier:
+- **Starts at:** 30 after reassertion; locked at zero after renunciation.
+- **Monthly drift:** +1 each for governing Ming Estates and Ritual Academies; +1 if a Traditionalist or Royalist leads a governing group and −1 while Tungning is a subject. Add only the highest mainland tier:
 
 | Mainland reach | Ming mandate each month |
 | --- | ---: |
@@ -31,41 +31,50 @@ Each mandate runs from **0 to 200**. Sum monthly drift before applying it. Apply
 | A coastal region and at least one other fully held core region | +2 |
 | A coastal region and either at least four other fully held core regions or directly held Nanjing or Beijing | +3 |
 
-Count inland reach from the [reunification core](07-reunification-of-china.md#opening-and-progress), excluding Fujian, Guangdong, and Zhejiang. Use the same direct ownership and treaty-port rules. Chartered subjects and occupations do not count. The court loses **8 points each month** it does not directly hold ordinary Taiwan under the same ownership rule or Taiwan is under enemy occupation. Loss of Taiwan outweighs even the strongest mainland and faith support.
+Count inland reach from the [reunification core](07-reunification-of-china.md#opening-and-progress), excluding Fujian, Guangdong, and Zhejiang. Use the same direct ownership and treaty-port rules. Chartered subjects and occupations do not count. The court loses **8 points each month** it does not directly hold ordinary Taiwan under the same ownership rule or Taiwan is under enemy occupation. The Taiwan penalty applies even at maximum mainland reach.
 
 - **While the faith debate is active:** Add +1 if the ancestral side leads the bar and has nominated Confucianism; subtract 1 if the Christian side leads with a Christian nomination and the Catholic Missions are in government. During the settlement audience, use the frozen bar and nominations until the court acts. A tie, no leading nomination, or an interrupted debate gives no drift. This measures support for the rites in the proposed constitution; it changes neither official faith nor Devout identity.
 - **After the faith debate:** Add +2 under a settled Confucian court or +1 under a settled Mahayana court. Under a settled Catholic or Protestant court, subtract 1 only if State Religion is in force; a church settlement under Freedom of Conscience or Total Separation has no penalty. If a later native law changes the official religion away from the settled faith, stop using that outcome’s drift. No faith can block restoration.
-- **Action:** **Invite the Zhu Court** with backing from the governing Ming Estates, or the governing Devout while they are the Ritual Academies. The invitation promises to recognize the estates, titles, and public rites of the Zhu court. The Maritime Houses take the approval penalty.
-- **Requires for invitation and ratification:** Independence, direct and unoccupied Taiwan, and a current [mainland foothold](01-mainland-claim.md#mainland-foothold). An open reconquest journal by itself does not qualify.
-- **Cap:** While any requirement is missing, cap the mandate at 150 and explain what is missing.
+- **Action:** **Invite the Zhu Court** with optional backing from the governing Ming Estates, or the governing Devout while they are the Ritual Academies. The invitation promises to recognize the estates, titles, and public rites of the Zhu court. The Maritime Houses take the approval penalty.
+- **Requires for ratification only:** Independence, direct and unoccupied Taiwan, and a current [mainland foothold](01-mainland-claim.md#mainland-foothold). An open reconquest journal by itself does not qualify.
+- **Invitation:** Campaign immediately after reassertion. Support can reach 300 while ratification is blocked.
 
 ### Zheng dynasty
 
-- **Starts at:** 70.
-- **Monthly drift:** +1 under Monarchy with legitimacy of at least 60; +1 while the Armed Forces are in government; −1 under a Presidential or Parliamentary Republic.
-- **The southern mandate:** Add **+2 per month** after successfully securing [The Southern Passage](03-dutch-east-indies.md#outcomes), while Tungning still holds any recorded southern grant from that settlement. Add another **+2** while the Philippines is under Tungning: either Manila is held by directly subject `PHI`, or Tungning directly owns [Manila and Cebu](04-philippines.md#settlements). An independent ally does not count. This check can credit native diplomacy or conquest after the window closes. The two bonuses stack, disappear separately on loss, and never require a faith or mainland foothold. Opening holdings alone do not count as securing the passage.
-- **Action:** **Petition for a Zheng Mandate** with backing from the governing Army and Fleet or Ming Estates. Either officer wing can back the Zheng dynasty. The School of Practical Learning takes the approval penalty.
+- **Starts at:** 60.
+- **Monthly drift:** +1 under Monarchy with legitimacy of at least 60; +1 while the Armed Forces are in government; +1 at 90 legitimacy or above. Legitimacy below 50 costs 1, below 25 costs 2 instead. A non-Zheng monarch costs 1; loss or occupation of Taiwan costs 4.
+- **The southern mandate:** Add **+1 per month** after successfully securing [The Southern Passage](03-dutch-east-indies.md#outcomes), while Tungning still holds any recorded southern grant from that settlement. Add another **+1** while the Philippines is under Tungning: either Manila is held by directly subject `PHI`, or Tungning directly owns [Manila and Cebu](04-philippines.md#settlements). An independent ally does not count. This check can credit native diplomacy or conquest after the window closes. The two bonuses stack, disappear separately on loss, and never require a faith or mainland foothold. Opening holdings alone do not count as securing the passage.
+- **Action:** **Petition for a Zheng Mandate** with optional backing from the governing Army and Fleet or Ming Estates. Either officer wing can back the Zheng dynasty. The School of Practical Learning takes the approval penalty.
 
 ## Endorsements
 
-All three actions share a six-month cooldown. Add 12 to the chosen mandate and subtract 5 from each rival. For six months, give the supporter +2 approval and the named opponent −2. If both possible supporters qualify, use the first listed. Record the last explicit endorsement.
+All three actions share a three-month cooldown. Add 20 to the chosen mandate and subtract 8 from each rival. A governing sponsor adds 5 more and receives +2 approval for six months. Without a sponsor, pay 5% Authority for three months. The named opponent takes −2 approval for six months either way. If both possible supporters qualify, use the first listed. Record the last explicit endorsement.
 
 ## Court events
 
-Each quarter, roll a 10% chance to draw one eligible petition. Petitions share a 12-month cooldown. Backing a petition adds 5 to its mandate and gives the petitioning group +1 approval at a cost of 5% national Authority for six months; rejecting it subtracts 5 and gives that group −2 approval for six months. Neither option counts as an endorsement. Recheck eligibility before applying either choice.
+Each quarter, roll a 35% chance to draw one eligible petition. Petitions share a six-month cooldown. Backing a petition adds 10 to its mandate and gives the petitioning group +1 approval at a cost of 5% national Authority for six months; rejecting it subtracts 10 and gives that group −2 approval for six months. Neither option counts as an endorsement. Recheck eligibility before applying either choice.
 
 | Petition | Eligible while | Approval group |
 | --- | --- | --- |
-| Civic delegates | Census Voting or Universal Suffrage | Intelligentsia |
+| Civic delegates | Census Voting, Universal or Labour Suffrage | Intelligentsia |
 | Zhu envoys | Tungning reasserted, is independent, and holds both Taiwan and a foothold under the invitation rules | Ming Estates |
 | Zheng officers | Army and Fleet in government | Army and Fleet |
 | Petition from the southern ports | Either southern mandate condition is active | Maritime Houses |
 
 ## Ratification
 
-- **Threshold:** A mandate at 200 unlocks its **Ratify** action while it remains eligible. There is no forced choice or deadline.
-- **Recommendation:** If several mandates are ready, highlight the last explicit endorsement if it is ready. Otherwise prefer Zheng, then Republic, then Ming.
-- **Selection:** Offer a negotiated compact or a decisive proclamation for the selected mandate. Recheck eligibility when confirmed, record the route and tone, apply the [ratification aftermath](outcome-modifiers.md#constitutional-debate), and open the follow-up once. The AI favors a route that fits its laws, government, and holdings; default to a compact unless the winning mandate leads each rival by at least 50 points.
+- **Threshold:** Prompt automatically at 300 when eligible, including on regaining missing requirements. Present every eligible choice if multiple mandates qualify. Deferral silences repeat prompts while eligibility lasts; manual ratification remains available.
+- **Republican victory:** Presidential, Parliamentary and Council Republic lock the result immediately. Freeze the debate and skip deferral. Require Democracy, compatible subject status and laws; if blocked, show the requirements and resume automatically. An ordinary 300-point Republic also needs a legal transition.
+- **Recommendation:** Prefer a ready endorsement, then Zheng, Republic, Ming. The AI weighs laws, holdings and government, preferring negotiation unless the winner leads both rivals by at least 50.
+- **Terms:** Apply the [ratification aftermath](outcome-modifiers.md#constitutional-debate) once and open the corresponding follow-up.
+
+| Mandate | Negotiation (Prestige) | Declaration (Authority) |
+| --- | --- | --- |
+| Republic | The assembly chooses a Zheng President under Parliamentary Republic. | The first Zheng President holds executive power under Presidential Republic. |
+| Ming | The estates swear before the Ming ancestral tablets. | The ancestral injunctions reserve the throne to the Zhu. |
+| Zheng | The Prince of Ningjing or Zhu envoys yield the claim by *shànràng*. Guarantee their title, estates and rites in the deed. After renunciation the deed concerns Tungning alone. | Heaven has withdrawn its favour from the Ming. No abdication is needed. |
+
+For either republican choice enact the indicated law immediately, even if already a republic. Keep eligible voting laws, adopting Wealth Voting if needed, including when leaving Labour Suffrage. Seat the adult Zheng ruler, then an adult Zheng heir, otherwise an adult cadet. Normal elections and parliamentary turnover resume thereafter.
 
 ## Follow-up journals
 
@@ -73,8 +82,8 @@ For each route, maintain the listed ongoing requirements for six consecutive mon
 
 ### The Taiwan Convention — Republic
 
-- **Requires:** Parliamentary Republic or Presidential Republic enacted through normal law play.
-- **Requires:** Wealth Voting, Census Voting, or Universal Suffrage.
+- **Requires:** Parliamentary, Presidential or Council Republic.
+- **Requires:** Wealth Voting, Census Voting, Universal or Labour Suffrage.
 - **Requires:** Legitimacy of at least 60.
 - **Effects:** Display **Republic of Tungning** while a valid republican law is active. Apply [The Taiwan Convention’s aftermath](outcome-modifiers.md#the-taiwan-convention) on completion.
 - **Continuity:** Keep the same playable country, subjects, treaties, religion, and surviving claims.
@@ -98,7 +107,7 @@ For each route, maintain the listed ongoing requirements for six consecutive mon
 
 ## Static checks
 
-- Verify both opening routes, including a pending Qing offer and the end of mobilization. Check that endorsements and petitions respect the permanent Ming lock and the temporary cap.
+- Verify both opening routes, including a pending Qing offer and concurrent mobilization. Check the permanent Ming lock, full support before eligibility, and deferral. Verify forced republican victory, legal blockers and first presidential succession.
 - Verify simultaneous thresholds, falling below the threshold before ratification, and all three follow-ups. Check that losing a requirement resets the streak and that rewards apply once.
 - Trace the Ming tiers with a treaty-port enclave, a chartered inland region, and loss or occupation of Taiwan. Trace competing faith nominations, each settled faith, a suspended debate, and a later law change. No nomination can alter the official religion or Devout.
 - Verify Southern Passage success with a retained or lost grant, direct and subject rule over Manila, loss of Cebu or Manila, and a Philippine campaign after the original window. Neither southern bonus completes the Zheng follow-up on its own.

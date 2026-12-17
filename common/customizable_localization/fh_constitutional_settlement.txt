@@ -8,7 +8,7 @@
 	}
 	text = {
 		trigger = { fh_constitution_ming_eligible = no }
-		localization_key = fh_constitution_ming_temporary_cap
+		localization_key = fh_constitution_ming_requirements
 	}
 	text = { localization_key = fh_constitution_ming_has_no_cap }
 }
@@ -41,4 +41,14 @@ fh_constitution_missing_coast = {
 		localization_key = fh_constitution_need_coast
 	}
 	text = { localization_key = fh_constitution_no_missing_term }
+}
+
+fh_constitution_progress = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { has_variable = fh_constitution_republic_won }
+		localization_key = fh_constitution_frozen
+	}
+	text = { localization_key = fh_constitution_live }
 }

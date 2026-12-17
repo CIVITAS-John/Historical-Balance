@@ -1,0 +1,24 @@
+﻿gov_fh_tungning_assembly = {
+	transfer_of_power = parliamentary_elective
+	new_leader_on_reform_government = yes
+
+	male_ruler = "RULER_TITLE_PRESIDENT"
+	female_ruler = "RULER_TITLE_PRESIDENT"
+
+	possible = {
+		fh_constitution_republic_government = yes
+		has_law_or_variant = law_type:law_parliamentary_republic
+		country_has_voting_franchise = yes
+		NOT = {
+			has_law_or_variant = law_type:law_single_party_state
+		}
+		NOT = { has_journal_entry = je_russia_provisional_government }
+	}
+
+	on_government_type_change = {
+		change_to_parliamentary_elective = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_parliamentary_elective = yes
+	}
+}
