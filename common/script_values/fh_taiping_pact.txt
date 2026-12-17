@@ -135,3 +135,76 @@ fh_taiping_depot_progress = {
 		add = var:fh_taiping_depots_supplied
 	}
 }
+
+# Match the journal phase, including a pending human response. Use the
+# original score for the caption even when the fill reaches either end.
+fh_taiping_bar_goal = {
+	value = 1
+	if = {
+		limit = { has_variable = fh_taiping_cession_pending }
+		value = fh_taiping_provinces_promised
+	}
+	else_if = {
+		limit = { has_variable = fh_taiping_fork_pending }
+		value = 1
+	}
+	else_if = {
+		limit = { has_variable = fh_taiping_pact_ratified }
+		if = {
+			limit = { has_variable = fh_taiping_expanded }
+			value = 3 # two depots and six months at sea
+		}
+		else_if = {
+			limit = { NOT = { has_variable = fh_taiping_recognition_only } }
+			value = 0
+			if = { limit = { has_variable = fh_taiping_pledge_arms } add = 1 }
+			if = { limit = { has_variable = fh_taiping_pledge_fleet } add = 1 }
+			if = { limit = { has_variable = fh_taiping_pledge_front } add = 1 }
+		}
+	}
+	else_if = { limit = { has_variable = fh_taiping_expanded } value = 8 }
+	else_if = {
+		limit = { NOT = { has_variable = fh_taiping_recognition_only } }
+		value = fh_taiping_coastal_price
+	}
+	min = 1
+}
+
+fh_taiping_bar_points = {
+	value = 0
+	if = {
+		limit = { has_variable = fh_taiping_cession_pending }
+		value = fh_taiping_provinces_promised
+		subtract = fh_taiping_provinces_unfulfilled
+	}
+	else_if = {
+		limit = { has_variable = fh_taiping_fork_pending }
+		value = 0
+	}
+	else_if = {
+		limit = { has_variable = fh_taiping_pact_ratified }
+		if = {
+			limit = { has_variable = fh_taiping_expanded }
+			value = fh_taiping_depot_progress
+			if = { limit = { has_variable = fh_taiping_fleet_six_months } add = 1 }
+		}
+		else_if = {
+			limit = { has_variable = fh_taiping_recognition_only }
+			if = { limit = { fh_taiping_trade_fulfilled = yes } add = 1 }
+		}
+		else = {
+			if = { limit = { has_variable = fh_taiping_pledge_arms has_variable = fh_taiping_arms_delivered } add = 1 }
+			if = { limit = { has_variable = fh_taiping_pledge_fleet has_variable = fh_taiping_fleet_delivered } add = 1 }
+			if = { limit = { has_variable = fh_taiping_pledge_front has_variable = fh_taiping_front_delivered } add = 1 }
+		}
+	}
+	else_if = { limit = { has_variable = fh_taiping_expanded } value = fh_taiping_expanded_willingness }
+	else_if = { limit = { has_variable = fh_taiping_recognition_only } value = fh_taiping_diplomatic_score }
+	else = { value = fh_taiping_willingness }
+}
+
+fh_taiping_bar_filled = {
+	value = fh_taiping_bar_points
+	min = 0
+	max = fh_taiping_bar_goal
+}

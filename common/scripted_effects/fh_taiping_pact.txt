@@ -22,6 +22,33 @@ fh_taiping_request_audience = {
 	}
 }
 
+# Both tiers share one pledge. Only adding or withdrawing the pledge
+# opens an action report; switching tiers keeps the draft open.
+fh_taiping_select_aid = {
+	if = {
+		limit = {
+			has_variable = fh_taiping_pledge_$AID$
+			OR = {
+				AND = { always = $HEAVY$ has_variable = fh_taiping_tier2_$AID$ }
+				NOR = { always = $HEAVY$ has_variable = fh_taiping_tier2_$AID$ }
+			}
+		}
+		remove_variable = fh_taiping_tier2_$AID$
+		remove_variable = fh_taiping_pledge_$AID$
+		fh_show_journal_action_report = { EVENT = $DROP$ }
+	}
+	else_if = {
+		limit = { fh_taiping_aid_diplomacy = yes }
+		if = { limit = { always = $HEAVY$ } set_variable = fh_taiping_tier2_$AID$ }
+		else = { remove_variable = fh_taiping_tier2_$AID$ }
+		if = {
+			limit = { NOT = { has_variable = fh_taiping_pledge_$AID$ } }
+			set_variable = fh_taiping_pledge_$AID$
+			fh_show_journal_action_report = { EVENT = $ADD$ }
+		}
+	}
+}
+
 fh_taiping_toggle_term = {
 	if = {
 		limit = { has_variable = $TERM$ }

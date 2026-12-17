@@ -5,6 +5,8 @@
 	can_revolution_inherit = no
 	should_be_pinned_by_default_uninvolved_or_context = yes
 
+	scripted_progress_bar = fh_taiping_pact_bar
+
 	on_weekly_pulse = { effect = { fh_taiping_review = yes } }
 	on_monthly_pulse = {
 		effect = {
@@ -30,10 +32,8 @@
 	scripted_button = fh_taiping_select_ZHEJIANG
 	scripted_button = fh_taiping_add_arms
 	scripted_button = fh_taiping_upgrade_arms
-	scripted_button = fh_taiping_drop_arms
 	scripted_button = fh_taiping_add_fleet
 	scripted_button = fh_taiping_upgrade_fleet
-	scripted_button = fh_taiping_drop_fleet
 	scripted_button = fh_taiping_add_front
 	scripted_button = fh_taiping_drop_front
 	scripted_button = fh_taiping_add_recognition
@@ -57,6 +57,14 @@
 			triggered_desc = {
 				trigger = { has_variable = fh_taiping_cession_pending }
 				desc = fh_taiping_status_cession
+			}
+			triggered_desc = {
+				trigger = {
+					has_variable = fh_taiping_pact_ratified
+					NOT = { has_variable = fh_taiping_recognition_only }
+					var:fh_mainland_taiping_play ?= { is_war = no }
+				}
+				desc = fh_taiping_status_prewar
 			}
 			triggered_desc = {
 				trigger = { has_variable = fh_taiping_pact_ratified }

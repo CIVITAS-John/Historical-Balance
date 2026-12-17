@@ -179,3 +179,51 @@ fh_taiping_term_ZHEJIANG = {
 	}
 	text = { localization_key = fh_taiping_empty }
 }
+
+fh_taiping_draft_next = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { fh_taiping_coastal_draft_valid = no }
+		localization_key = fh_taiping_check_coasts
+	}
+	text = {
+		trigger = { fh_taiping_has_material_pledge = no }
+		localization_key = fh_taiping_choose_aid
+	}
+	text = {
+		trigger = { fh_taiping_ordinary_commitments_credible = no }
+		localization_key = fh_taiping_check_commitments
+	}
+	text = {
+		trigger = { var:fh_mainland_taiping ?= { is_player = yes } }
+		localization_key = fh_taiping_human_reply
+	}
+	text = {
+		trigger = { fh_taiping_willingness < fh_taiping_coastal_price }
+		localization_key = fh_taiping_raise_offer
+	}
+	text = { localization_key = fh_taiping_ready_to_send }
+}
+
+fh_taiping_bar_caption = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { has_variable = fh_taiping_fork_pending }
+		localization_key = fh_taiping_bar_claim
+	}
+	text = {
+		trigger = { has_variable = fh_taiping_cession_pending }
+		localization_key = fh_taiping_bar_land
+	}
+	text = {
+		trigger = { has_variable = fh_taiping_pact_ratified has_variable = fh_taiping_recognition_only }
+		localization_key = fh_taiping_bar_trade
+	}
+	text = {
+		trigger = { has_variable = fh_taiping_pact_ratified }
+		localization_key = fh_taiping_bar_aid
+	}
+	text = { localization_key = fh_taiping_bar_willingness }
+}

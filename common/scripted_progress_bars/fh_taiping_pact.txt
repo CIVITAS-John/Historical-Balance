@@ -1,0 +1,12 @@
+﻿# This is a live gauge, not a monthly accumulator. The JE re-evaluates
+# both bounds on display. Place zero between earned and remaining points:
+# e.g. 3 of 5 has bounds -3 and 2. No saved counter or button sync needed.
+fh_taiping_pact_bar = {
+	name = fh_taiping_pact_bar
+	desc = fh_taiping_pact_bar_left
+	second_desc = fh_taiping_pact_bar_right
+	default_green = yes
+	start_value = 0
+	min_value = { value = 0 subtract = owner.fh_taiping_bar_filled }
+	max_value = { value = owner.fh_taiping_bar_goal subtract = owner.fh_taiping_bar_filled }
+}
