@@ -79,6 +79,35 @@ fh_taiping_opening_readiness = {
 	effect = {
 		scope:initiator = {
 			set_variable = fh_taiping_prepared
+			# Drop inherited institutions before mustering (National Guard affects conscription).
+			if = {
+				limit = { NOT = { has_law = law_type:law_no_home_affairs } }
+				activate_law = law_type:law_no_home_affairs
+			}
+			if = {
+				limit = { NOT = { has_law = law_type:law_no_police } }
+				activate_law = law_type:law_no_police
+			}
+			if = {
+				limit = { NOT = { has_law = law_type:law_no_schools } }
+				activate_law = law_type:law_no_schools
+			}
+			if = {
+				limit = { NOT = { has_law = law_type:law_no_health_system } }
+				activate_law = law_type:law_no_health_system
+			}
+			if = {
+				limit = { NOT = { has_law = law_type:law_no_social_security } }
+				activate_law = law_type:law_no_social_security
+			}
+			if = {
+				limit = { NOT = { has_law = law_type:law_no_workers_rights } }
+				activate_law = law_type:law_no_workers_rights
+			}
+			if = {
+				limit = { NOT = { has_law = law_type:law_no_colonial_affairs } }
+				activate_law = law_type:law_no_colonial_affairs
+			}
 			add_modifier = { name = fh_taiping_wartime_levies years = 5 is_decaying = yes }
 			add_modifier = { name = fh_taiping_opening_stores days = 28 }
 			every_scope_state = { fh_taiping_muster_levies = yes }
