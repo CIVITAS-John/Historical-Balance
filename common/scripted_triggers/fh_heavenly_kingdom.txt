@@ -1,0 +1,18 @@
+﻿fh_taiping_uprising_state = {
+	has_modifier = god_worshippers
+	religion_percent_state = {
+		target = rel:protestant
+		value >= 0.01
+	}
+	state_religious_acceptance = {
+		target = rel:protestant
+		value <= religious_acceptance_low
+	}
+	OR = {
+		turmoil >= 0.15
+		AND = {
+			game_date >= 1851.1.1
+			turmoil >= 0.10
+		}
+	}
+}

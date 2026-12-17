@@ -105,27 +105,18 @@ REPLACE:je_heavenly_kingdom_main = {
 				count >= 4
 			}
 			any_scope_state = {
-				AND = {
-					has_modifier = god_worshippers
-					religion_percent_state = {
-						target = rel:protestant
-						value >= 0.01
-					}
-					state_religious_acceptance = {
-						target = rel:protestant
-						value <= religious_acceptance_low
-					}
-					OR = {
-						turmoil >= 0.15
-						AND = {
-							game_date >= 1851.1.1
-							turmoil >= 0.10
-						}
-					}
-				}
+				fh_taiping_uprising_state = yes
 			}
 		}
 		effect = {
+			# heavenly.4 removes the modifiers, then tries to pick a cult center
+			# with 15% radicals. Supply a fallback before it clears the candidates.
+			hidden_effect = {
+				random_scope_state = {
+					limit = { fh_taiping_uprising_state = yes }
+					save_scope_as = heavenly_kingdom_spawn
+				}
+			}
 			trigger_event = {
 				id = heavenly.4
 			}
