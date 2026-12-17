@@ -1,29 +1,50 @@
 ﻿fh_constitution_republic_bar = {
 	name = fh_constitution_republic_bar
-	desc = fh_constitution_republic_bar
+	desc = fh_constitution_republic_label
 	second_desc = fh_constitution_republic_points
 	start_value = 0
 	min_value = 0
 	max_value = 400
-	default = yes
+	default_green = yes
+
+	monthly_progress = {
+		progress_condition = {
+			limit = { fh_constitution_campaigning = yes }
+			add = { desc = fh_constitution_republic_influence value = fh_constitution_republic_drift }
+		}
+	}
 }
 
 fh_constitution_ming_bar = {
 	name = fh_constitution_ming_bar
-	desc = fh_constitution_ming_bar
+	desc = fh_constitution_ming_label
 	second_desc = fh_constitution_ming_points
 	start_value = 0
 	min_value = 0
 	max_value = 400
-	default = yes
+	default_green = yes
+
+	monthly_progress = {
+		progress_condition = {
+			limit = { fh_constitution_campaigning = yes fh_constitution_ming_unlocked = yes }
+			add = { desc = fh_constitution_ming_influence value = fh_constitution_ming_drift }
+		}
+	}
 }
 
 fh_constitution_zheng_bar = {
 	name = fh_constitution_zheng_bar
-	desc = fh_constitution_zheng_bar
+	desc = fh_constitution_zheng_label
 	second_desc = fh_constitution_zheng_points
 	start_value = 60
 	min_value = 0
 	max_value = 400
-	default = yes
+	default_green = yes
+
+	monthly_progress = {
+		progress_condition = {
+			limit = { fh_constitution_campaigning = yes }
+			add = { desc = fh_constitution_zheng_influence value = fh_constitution_zheng_drift }
+		}
+	}
 }

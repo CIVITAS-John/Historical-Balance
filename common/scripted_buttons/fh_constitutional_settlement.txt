@@ -52,7 +52,7 @@ fh_constitution_ratify_republic = {
 			text = fh_constitution_republic_threshold_tt
 			OR = {
 				has_variable = fh_constitution_republic_won
-				var:fh_constitution_republic ?= 300
+				je:fh_je_constitutional_settlement ?= { "scripted_bar_progress(fh_constitution_republic_bar)" >= 400 }
 			}
 		}
 		fh_constitution_can_found_republic = yes
@@ -119,7 +119,7 @@ fh_constitution_ratify_ming = {
 		fh_constitution_ratification_open = yes
 		custom_tooltip = {
 			text = fh_constitution_threshold_tt
-			var:fh_constitution_ming ?= 300
+			je:fh_je_constitutional_settlement ?= { "scripted_bar_progress(fh_constitution_ming_bar)" >= 400 }
 		}
 		fh_constitution_ming_eligible = yes
 	}
@@ -183,7 +183,7 @@ fh_constitution_ratify_zheng = {
 		fh_constitution_ratification_open = yes
 		custom_tooltip = {
 			text = fh_constitution_threshold_tt
-			var:fh_constitution_zheng ?= 300
+			je:fh_je_constitutional_settlement ?= { "scripted_bar_progress(fh_constitution_zheng_bar)" >= 400 }
 		}
 	}
 	selected = {

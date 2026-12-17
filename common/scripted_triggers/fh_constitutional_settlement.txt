@@ -101,20 +101,20 @@ fh_constitution_can_found_republic = {
 fh_constitution_republic_ready = {
 	OR = {
 		has_variable = fh_constitution_republic_won
-		var:fh_constitution_republic ?= 300
+		je:fh_je_constitutional_settlement ?= { "scripted_bar_progress(fh_constitution_republic_bar)" >= 400 }
 	}
 	fh_constitution_can_found_republic = yes
 }
 
 fh_constitution_ming_ready = {
 	fh_constitution_campaigning = yes
-	var:fh_constitution_ming ?= 300
+	je:fh_je_constitutional_settlement ?= { "scripted_bar_progress(fh_constitution_ming_bar)" >= 400 }
 	fh_constitution_ming_eligible = yes
 }
 
 fh_constitution_zheng_ready = {
 	fh_constitution_campaigning = yes
-	var:fh_constitution_zheng ?= 300
+	je:fh_je_constitutional_settlement ?= { "scripted_bar_progress(fh_constitution_zheng_bar)" >= 400 }
 }
 
 fh_constitution_multiple_ready = {

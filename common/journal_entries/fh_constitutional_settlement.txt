@@ -42,11 +42,11 @@
 				desc = fh_constitution_recommend_ming_status
 			}
 			triggered_desc = {
-				trigger = { var:fh_constitution_ming ?= 300 }
+				trigger = { je:fh_je_constitutional_settlement ?= { "scripted_bar_progress(fh_constitution_ming_bar)" >= 400 } }
 				desc = fh_constitution_ming_blocked_status
 			}
 			triggered_desc = {
-				trigger = { var:fh_constitution_republic ?= 300 }
+				trigger = { je:fh_je_constitutional_settlement ?= { "scripted_bar_progress(fh_constitution_republic_bar)" >= 400 } }
 				desc = fh_constitution_republic_blocked_status
 			}
 			desc = fh_constitution_debate_status

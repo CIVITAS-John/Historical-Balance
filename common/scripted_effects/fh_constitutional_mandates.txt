@@ -1,12 +1,13 @@
-﻿fh_constitution_monthly_drift = {
+﻿# Native bars advance monthly. Mirror their totals for decisions and journal recovery.
+fh_constitution_read_mandates = {
+	set_variable = { name = fh_constitution_republic value = "je:fh_je_constitutional_settlement.scripted_bar_progress(fh_constitution_republic_bar)" }
+	set_variable = { name = fh_constitution_ming value = "je:fh_je_constitutional_settlement.scripted_bar_progress(fh_constitution_ming_bar)" }
+	set_variable = { name = fh_constitution_zheng value = "je:fh_je_constitutional_settlement.scripted_bar_progress(fh_constitution_zheng_bar)" }
 	fh_constitution_clamp_mandates = yes
-	change_variable = { name = fh_constitution_republic add = fh_constitution_republic_drift }
-	change_variable = { name = fh_constitution_ming add = fh_constitution_ming_drift }
-	change_variable = { name = fh_constitution_zheng add = fh_constitution_zheng_drift }
 }
 
 fh_constitution_clamp_mandates = {
-	clamp_variable = { name = fh_constitution_republic min = 0 max = 300 }
+	clamp_variable = { name = fh_constitution_republic min = 0 max = 400 }
 	clamp_variable = { name = fh_constitution_ming min = 0 max = fh_constitution_ming_cap }
-	clamp_variable = { name = fh_constitution_zheng min = 0 max = 300 }
+	clamp_variable = { name = fh_constitution_zheng min = 0 max = 400 }
 }

@@ -18,8 +18,8 @@ fh_constitution.1 = {
 			base = 100
 			modifier = {
 				trigger = {
-					var:fh_constitution_ming <= 250
-					var:fh_constitution_zheng <= 250
+					var:fh_constitution_ming <= 350
+					var:fh_constitution_zheng <= 350
 				}
 				add = -100
 			}
@@ -34,8 +34,8 @@ fh_constitution.1 = {
 			base = 0
 			modifier = {
 				trigger = {
-					var:fh_constitution_ming <= 250
-					var:fh_constitution_zheng <= 250
+					var:fh_constitution_ming <= 350
+					var:fh_constitution_zheng <= 350
 				}
 				add = 100
 			}
@@ -71,8 +71,8 @@ fh_constitution.2 = {
 			base = 100
 			modifier = {
 				trigger = {
-					var:fh_constitution_republic <= 250
-					var:fh_constitution_zheng <= 250
+					var:fh_constitution_republic <= 350
+					var:fh_constitution_zheng <= 350
 				}
 				add = -100
 			}
@@ -86,8 +86,8 @@ fh_constitution.2 = {
 			base = 0
 			modifier = {
 				trigger = {
-					var:fh_constitution_republic <= 250
-					var:fh_constitution_zheng <= 250
+					var:fh_constitution_republic <= 350
+					var:fh_constitution_zheng <= 350
 				}
 				add = 100
 			}
@@ -139,8 +139,8 @@ fh_constitution.3 = {
 			base = 100
 			modifier = {
 				trigger = {
-					var:fh_constitution_republic <= 250
-					var:fh_constitution_ming <= 250
+					var:fh_constitution_republic <= 350
+					var:fh_constitution_ming <= 350
 				}
 				add = -100
 			}
@@ -154,8 +154,8 @@ fh_constitution.3 = {
 			base = 0
 			modifier = {
 				trigger = {
-					var:fh_constitution_republic <= 250
-					var:fh_constitution_ming <= 250
+					var:fh_constitution_republic <= 350
+					var:fh_constitution_ming <= 350
 				}
 				add = 100
 			}

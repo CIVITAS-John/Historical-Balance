@@ -16,35 +16,35 @@
 				}
 			}
 		}
-		add = 1
+		add = { value = 1 desc = fh_support_reform }
 	}
-	if = { limit = { ig:ig_intelligentsia ?= { is_in_government = yes } } add = 1 }
-	if = { limit = { ig:ig_trade_unions ?= { is_in_government = yes } } add = 1 }
-	if = { limit = { has_law_or_variant = law_type:law_wealth_voting } add = 1 }
-	if = { limit = { has_law_or_variant = law_type:law_census_voting } add = 2 }
-	if = { limit = { fh_constitution_broad_suffrage = yes } add = 3 }
-	if = { limit = { country_has_state_religion = rel:protestant } add = 1 }
-	if = { limit = { country_has_state_religion = rel:confucian } subtract = 1 }
-	if = { limit = { has_law_or_variant = law_type:law_censorship } subtract = 1 }
-	if = { limit = { has_law_or_variant = law_type:law_right_of_assembly } add = 1 }
-	if = { limit = { has_law_or_variant = law_type:law_protected_speech } add = 2 }
-	if = { limit = { has_law_or_variant = law_type:law_guaranteed_liberties } add = 2 }
-	if = { limit = { government_legitimacy < 50 } add = 1 }
-	if = { limit = { has_law_or_variant = law_type:law_autocracy } subtract = 1 }
-	if = { limit = { ruler ?= { fh_constitution_dynastic_leader = yes } } subtract = 1 }
+	if = { limit = { ig:ig_intelligentsia ?= { is_in_government = yes } } add = { value = 1 desc = fh_support_school } }
+	if = { limit = { ig:ig_trade_unions ?= { is_in_government = yes } } add = { value = 1 desc = fh_support_unions } }
+	if = { limit = { has_law_or_variant = law_type:law_wealth_voting } add = { value = 1 desc = fh_support_wealth } }
+	if = { limit = { has_law_or_variant = law_type:law_census_voting } add = { value = 2 desc = fh_support_census } }
+	if = { limit = { fh_constitution_broad_suffrage = yes } add = { value = 3 desc = fh_support_suffrage } }
+	if = { limit = { country_has_state_religion = rel:protestant } add = { value = 1 desc = fh_support_protestant } }
+	if = { limit = { country_has_state_religion = rel:confucian } subtract = { value = 1 desc = fh_support_confucian } }
+	if = { limit = { has_law_or_variant = law_type:law_censorship } subtract = { value = 1 desc = fh_support_censorship } }
+	if = { limit = { has_law_or_variant = law_type:law_right_of_assembly } add = { value = 1 desc = fh_support_assembly } }
+	if = { limit = { has_law_or_variant = law_type:law_protected_speech } add = { value = 2 desc = fh_support_speech } }
+	if = { limit = { has_law_or_variant = law_type:law_guaranteed_liberties } add = { value = 2 desc = fh_support_liberties } }
+	if = { limit = { government_legitimacy < 50 } add = { value = 1 desc = fh_support_low } }
+	if = { limit = { has_law_or_variant = law_type:law_autocracy } subtract = { value = 1 desc = fh_support_autocracy } }
+	if = { limit = { ruler ?= { fh_constitution_dynastic_leader = yes } } subtract = { value = 1 desc = fh_support_ruler } }
 }
 
 fh_constitution_ming_drift = {
 	value = 0
 	if = {
 		limit = { fh_constitution_ming_unlocked = yes }
-		if = { limit = { ig:ig_landowners ?= { is_in_government = yes } } add = 1 }
+		if = { limit = { ig:ig_landowners ?= { is_in_government = yes } } add = { value = 1 desc = fh_support_estates } }
 		if = {
 			limit = {
 				fh_constitution_ritual_academies = yes
 				ig:ig_devout ?= { is_in_government = yes }
 			}
-			add = 1
+			add = { value = 1 desc = fh_support_academies }
 		}
 		if = {
 			limit = {
@@ -53,16 +53,16 @@ fh_constitution_ming_drift = {
 					leader ?= { fh_constitution_dynastic_leader = yes }
 				}
 			}
-			add = 1
+			add = { value = 1 desc = fh_support_loyalist }
 		}
 		if = {
 			limit = { is_subject = yes }
-			subtract = 1
+			subtract = { value = 1 desc = fh_support_subject }
 		}
 		add = fh_constitution_ming_mainland_drift
 		if = {
 			limit = { fh_constitution_taiwan_lost_or_under_enemy_control = yes }
-			subtract = 8
+			subtract = { value = 8 desc = fh_support_taiwan }
 		}
 		add = fh_constitution_ming_faith_drift
 	}
@@ -83,13 +83,13 @@ fh_constitution_ming_mainland_drift = {
 					}
 				}
 			}
-			add = 3
+			add = { value = 3 desc = fh_support_heartland }
 		}
 		else_if = {
 			limit = { any_state_region = { fh_constitution_owned_inland_region = yes } }
-			add = 2
+			add = { value = 2 desc = fh_support_inland }
 		}
-		else = { add = 1 }
+		else = { add = { value = 1 desc = fh_support_coast } }
 	}
 }
 
@@ -107,7 +107,7 @@ fh_constitution_ming_faith_drift = {
 				je:fh_je_court_faith ?= { "scripted_bar_progress(fh_court_faith_balance)" < 100 }
 				var:fh_court_faith_ancestral_nominee ?= rel:confucian
 			}
-			add = 1
+			add = { value = 1 desc = fh_support_rites }
 		}
 		else_if = {
 			limit = {
@@ -119,7 +119,7 @@ fh_constitution_ming_faith_drift = {
 				fh_constitution_catholic_missions = yes
 				ig:ig_devout ?= { is_in_government = yes }
 			}
-			subtract = 1
+			subtract = { value = 1 desc = fh_support_missions }
 		}
 	}
 	else_if = {
@@ -129,11 +129,11 @@ fh_constitution_ming_faith_drift = {
 		}
 		if = {
 			limit = { country_has_state_religion = rel:confucian }
-			add = 2
+			add = { value = 2 desc = fh_support_confucian_rites }
 		}
 		else_if = {
 			limit = { country_has_state_religion = rel:mahayana }
-			add = 1
+			add = { value = 1 desc = fh_support_mahayana }
 		}
 		else_if = {
 			limit = {
@@ -143,7 +143,7 @@ fh_constitution_ming_faith_drift = {
 					country_has_state_religion = rel:protestant
 				}
 			}
-			subtract = 1
+			subtract = { value = 1 desc = fh_support_christian }
 		}
 	}
 }
@@ -155,28 +155,28 @@ fh_constitution_zheng_drift = {
 			has_law_or_variant = law_type:law_monarchy
 			government_legitimacy >= 60
 		}
-		add = 1
+		add = { value = 1 desc = fh_support_monarchy }
 	}
 	if = {
 		limit = { ig:ig_armed_forces ?= { is_in_government = yes } }
-		add = 1
+		add = { value = 1 desc = fh_support_fleet }
 	}
-	if = { limit = { government_legitimacy >= 90 } add = 1 }
-	if = { limit = { government_legitimacy < 25 } subtract = 2 }
-	else_if = { limit = { government_legitimacy < 50 } subtract = 1 }
+	if = { limit = { government_legitimacy >= 90 } add = { value = 1 desc = fh_support_high } }
+	if = { limit = { government_legitimacy < 25 } subtract = { value = 2 desc = fh_support_crisis } }
+	else_if = { limit = { government_legitimacy < 50 } subtract = { value = 1 desc = fh_support_low } }
 	if = {
 		limit = {
 			has_law_or_variant = law_type:law_monarchy
 			ruler ?= { fh_constitution_zheng_character = no }
 		}
-		subtract = 1
+		subtract = { value = 1 desc = fh_support_house }
 	}
-	if = { limit = { fh_constitution_southern_passage = yes } add = 1 }
-	if = { limit = { fh_constitution_philippine_rule = yes } add = 1 }
-	if = { limit = { fh_constitution_taiwan_lost_or_under_enemy_control = yes } subtract = 4 }
+	if = { limit = { fh_constitution_southern_passage = yes } add = { value = 1 desc = fh_support_passage } }
+	if = { limit = { fh_constitution_philippine_rule = yes } add = { value = 1 desc = fh_support_philippines } }
+	if = { limit = { fh_constitution_taiwan_lost_or_under_enemy_control = yes } subtract = { value = 4 desc = fh_support_taiwan } }
 }
 
 fh_constitution_ming_cap = {
 	value = 0
-	if = { limit = { fh_constitution_ming_unlocked = yes } add = 300 }
+	if = { limit = { fh_constitution_ming_unlocked = yes } add = 400 }
 }

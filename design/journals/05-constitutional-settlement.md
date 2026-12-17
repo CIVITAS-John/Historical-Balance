@@ -6,13 +6,13 @@ The Zheng once issued orders in the name of Great Ming while keeping the seals i
 
 - **Entry:** `fh_je_constitutional_settlement`.
 - **Requires:** Reassertion or final renunciation, including abandonment at the Taiping fork. Open immediately on settlement, independently of mobilization. A pending Qing offer or unanswered fork does not settle the claim.
-- **Display:** Show all three bars. After final renunciation, show the Ming bar at zero and explain the permanent lock.
+- **Display:** Show each mandate’s points, target and signed monthly change on its bar. Hover the rate for active influences. After final renunciation, show the Ming bar at zero and explain the permanent lock.
 - **Subjects:** The Republic and Zheng routes are available to a Qing tributary. A constitutional change does not end the relationship or remove other subject restrictions.
 - **Opening effect:** The rival mandates give Tungning **−5 base legitimacy** while the debate is open. Remove the penalty on ratification, before checking the follow-up’s legitimacy requirement.
 
 ## Mandates
 
-Each mandate runs from **0 to 300**. Sum monthly drift before applying it. There is no drift cap. Clamp totals after every change. Renunciation alone locks Ming support at zero.
+Each mandate runs from **0 to 400**. Sum monthly drift before applying it. There is no drift cap. Clamp totals after every change. Renunciation alone locks Ming support at zero.
 
 ### Republic
 
@@ -37,7 +37,7 @@ Count inland reach from the [reunification core](07-reunification-of-china.md#op
 - **After the faith debate:** Add +2 under a settled Confucian court or +1 under a settled Mahayana court. Under a settled Catholic or Protestant court, subtract 1 only if State Religion is in force; a church settlement under Freedom of Conscience or Total Separation has no penalty. If a later native law changes the official religion away from the settled faith, stop using that outcome’s drift. No faith can block restoration.
 - **Action:** **Invite the Zhu Court** with optional backing from the governing Ming Estates, or the governing Devout while they are the Ritual Academies. The invitation promises to recognize the estates, titles, and public rites of the Zhu court. The Maritime Houses take the approval penalty.
 - **Requires for ratification only:** Independence, direct and unoccupied Taiwan, and a current [mainland foothold](01-mainland-claim.md#mainland-foothold). An open reconquest journal by itself does not qualify.
-- **Invitation:** Campaign immediately after reassertion. Support can reach 300 while ratification is blocked.
+- **Invitation:** Campaign immediately after reassertion. Support can reach 400 while ratification is blocked.
 
 ### Zheng dynasty
 
@@ -63,8 +63,8 @@ Each quarter, roll a 35% chance to draw one eligible petition. Petitions share a
 
 ## Ratification
 
-- **Threshold:** Prompt automatically at 300 when eligible, including on regaining missing requirements. Present every eligible choice if multiple mandates qualify. Deferral silences repeat prompts while eligibility lasts; manual ratification remains available.
-- **Republican victory:** Presidential, Parliamentary and Council Republic lock the result immediately. Freeze the debate and skip deferral. Require Democracy, compatible subject status and laws; if blocked, show the requirements and resume automatically. An ordinary 300-point Republic also needs a legal transition.
+- **Threshold:** Prompt automatically at 400 when eligible, including on regaining missing requirements. Present every eligible choice if multiple mandates qualify. Deferral silences repeat prompts while eligibility lasts; manual ratification remains available.
+- **Republican victory:** Presidential, Parliamentary and Council Republic lock the result immediately. Freeze the debate and skip deferral. Require Democracy, compatible subject status and laws; if blocked, show the requirements and resume automatically. An ordinary 400-point Republic also needs a legal transition.
 - **Recommendation:** Prefer a ready endorsement, then Zheng, Republic, Ming. The AI weighs laws, holdings and government, preferring negotiation unless the winner leads both rivals by at least 50.
 - **Terms:** Apply the [ratification aftermath](outcome-modifiers.md#constitutional-debate) once and open the corresponding follow-up.
 

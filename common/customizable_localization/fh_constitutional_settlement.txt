@@ -52,3 +52,37 @@ fh_constitution_progress = {
 	}
 	text = { localization_key = fh_constitution_live }
 }
+
+fh_constitution_republic_rate = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { has_variable = fh_constitution_republic_won }
+		localization_key = fh_constitution_won
+	}
+	text = { localization_key = fh_constitution_republic_monthly }
+}
+
+fh_constitution_ming_rate = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { has_variable = fh_constitution_republic_won }
+		localization_key = fh_constitution_closed
+	}
+	text = {
+		trigger = { fh_constitution_ming_unlocked = no }
+		localization_key = fh_constitution_renounced
+	}
+	text = { localization_key = fh_constitution_ming_monthly }
+}
+
+fh_constitution_zheng_rate = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { has_variable = fh_constitution_republic_won }
+		localization_key = fh_constitution_closed
+	}
+	text = { localization_key = fh_constitution_zheng_monthly }
+}

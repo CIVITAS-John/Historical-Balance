@@ -20,7 +20,7 @@ All departures first look for a suitable port in Tungning's overseas provinces, 
 
 **The Future of Manila** opens after the Philippines holds Manila independently for 90 consecutive days. Within ten years, secure a commercial and defensive partnership at +50 relations, make the Philippines a direct subject, or own Manila and Cebu. Foreign rule closes the opportunity without penalty; renewed independence can open it again.
 
-**Who Shall Rule the Eastern Sea?** opens as soon as the mainland claim is settled. Campaign every three months for a republic, a Zhu monarchy with a Zheng cabinet, or a Zheng monarchy. At 300 support the court asks whether to ratify. A republican government wins immediately; the delegates choose between parliamentary and presidential rule under a founding Zheng President. Ratification opens a follow-up that requires six months of stable government under the chosen settlement.
+**Who Shall Rule the Eastern Sea?** opens as soon as the mainland claim is settled. Campaign every three months for a republic, a Zhu monarchy with a Zheng cabinet, or a Zheng monarchy. At 400 support the court asks whether to ratify. A republican government wins immediately; the delegates choose between parliamentary and presidential rule under a founding Zheng President. Ratification opens a follow-up that requires six months of stable government under the chosen settlement.
 
 **The Return to the Mainland** opens on reassertion or after Tungning gains a coastal foothold. Directly own all ordinary land in Fujian, Guangdong, or Zhejiang, clear enemy occupation, and reach 50% incorporation in that state to register automatically. Staff Government Administration and use local decrees to ease incorporation across the mainland core.
 
