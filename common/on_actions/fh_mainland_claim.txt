@@ -111,6 +111,19 @@ fh_mainland_record_taiping_launch = {
 			set_variable = { name = fh_mainland_qing value = scope:target }
 			set_variable = { name = fh_mainland_taiping value = scope:initiator }
 			set_variable = fh_mainland_taiping_snapshot
+			# Freeze relative army strength after the secession. With no Qing
+			# army, Taiping is dominant unless neither side fields an army.
+			if = {
+				limit = { scope:target = { army_power_projection > 0 } }
+				set_variable = {
+					name = fh_taiping_opening_ratio
+					value = { value = scope:initiator.army_power_projection divide = scope:target.army_power_projection }
+				}
+			}
+			else_if = {
+				limit = { scope:initiator = { army_power_projection > 0 } }
+				set_variable = { name = fh_taiping_opening_ratio value = 1.5 }
+			}
 			scope:initiator ?= {
 				every_scope_state = {
 					limit = { is_treaty_port = no }

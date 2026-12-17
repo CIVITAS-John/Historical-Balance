@@ -7,16 +7,28 @@ fh_taiping_prepare_schedule = {
 		fh_taiping_record_region = { REGION = STATE_SOUTHERN_ANHUI EXCLUDE_LAUNCH = yes }
 		fh_taiping_record_region = { REGION = STATE_JIANGXI EXCLUDE_LAUNCH = yes }
 		fh_taiping_record_region = { REGION = STATE_HUNAN EXCLUDE_LAUNCH = yes }
-		fh_taiping_record_region = { REGION = STATE_SHAOZHOU EXCLUDE_LAUNCH = yes }
 		fh_taiping_record_region = { REGION = STATE_GUANGXI EXCLUDE_LAUNCH = yes }
 		fh_taiping_record_region = { REGION = STATE_GUIZHOU EXCLUDE_LAUNCH = yes }
 		fh_taiping_record_region = { REGION = STATE_YUNNAN EXCLUDE_LAUNCH = yes }
 	}
 	else_if = {
 		limit = { NOT = { always = $EXPANDED$ } }
-		fh_taiping_record_region = { REGION = STATE_FUJIAN EXCLUDE_LAUNCH = no }
-		fh_taiping_record_region = { REGION = STATE_GUANGDONG EXCLUDE_LAUNCH = no }
-		fh_taiping_record_region = { REGION = STATE_ZHEJIANG EXCLUDE_LAUNCH = no }
+		if = {
+			limit = { has_variable = fh_taiping_demand_FUJIAN }
+			fh_taiping_record_region = { REGION = STATE_FUJIAN EXCLUDE_LAUNCH = no }
+		}
+		if = {
+			limit = { has_variable = fh_taiping_demand_SHAOZHOU }
+			fh_taiping_record_region = { REGION = STATE_SHAOZHOU EXCLUDE_LAUNCH = no }
+		}
+		if = {
+			limit = { has_variable = fh_taiping_demand_GUANGDONG }
+			fh_taiping_record_region = { REGION = STATE_GUANGDONG EXCLUDE_LAUNCH = no }
+		}
+		if = {
+			limit = { has_variable = fh_taiping_demand_ZHEJIANG }
+			fh_taiping_record_region = { REGION = STATE_ZHEJIANG EXCLUDE_LAUNCH = no }
+		}
 	}
 }
 
@@ -59,6 +71,7 @@ fh_taiping_receive_recognition = {
 		limit = { NOT = { has_variable = fh_taiping_received_recognition } }
 		set_variable = fh_taiping_received_recognition
 		fh_taiping_record_recognized_coast = { REGION = STATE_FUJIAN }
+		fh_taiping_record_recognized_coast = { REGION = STATE_SHAOZHOU }
 		fh_taiping_record_recognized_coast = { REGION = STATE_GUANGDONG }
 		fh_taiping_record_recognized_coast = { REGION = STATE_ZHEJIANG }
 	}
@@ -251,13 +264,13 @@ fh_taiping_cede_scheduled_states = {
 			fh_taiping_cede_scheduled_region = { REGION = STATE_SOUTHERN_ANHUI }
 			fh_taiping_cede_scheduled_region = { REGION = STATE_JIANGXI }
 			fh_taiping_cede_scheduled_region = { REGION = STATE_HUNAN }
-			fh_taiping_cede_scheduled_region = { REGION = STATE_SHAOZHOU }
 			fh_taiping_cede_scheduled_region = { REGION = STATE_GUANGXI }
 			fh_taiping_cede_scheduled_region = { REGION = STATE_GUIZHOU }
 			fh_taiping_cede_scheduled_region = { REGION = STATE_YUNNAN }
 		}
 		else = {
 			fh_taiping_cede_scheduled_region = { REGION = STATE_FUJIAN }
+			fh_taiping_cede_scheduled_region = { REGION = STATE_SHAOZHOU }
 			fh_taiping_cede_scheduled_region = { REGION = STATE_GUANGDONG }
 			fh_taiping_cede_scheduled_region = { REGION = STATE_ZHEJIANG }
 		}

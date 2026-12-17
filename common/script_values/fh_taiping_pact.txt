@@ -5,6 +5,10 @@
 		add = 1
 	}
 	if = {
+		limit = { fh_owns_mainland_foothold = { REGION = STATE_SHAOZHOU } }
+		add = 1
+	}
+	if = {
 		limit = { fh_owns_mainland_foothold = { REGION = STATE_GUANGDONG } }
 		add = 1
 	}
@@ -17,7 +21,7 @@
 fh_taiping_coastal_position = {
 	value = 0
 	if = {
-		limit = { fh_reunification_all_coasts_owned = yes }
+		limit = { fh_taiping_owned_coasts = 4 }
 		add = 4
 	}
 	else_if = {
@@ -26,99 +30,102 @@ fh_taiping_coastal_position = {
 				fh_taiping_owned_coasts >= 2
 				fh_mainland_region_can_register = { REGION = STATE_FUJIAN }
 				fh_mainland_region_can_register = { REGION = STATE_GUANGDONG }
+				fh_mainland_region_can_register = { REGION = STATE_SHAOZHOU }
 				fh_mainland_region_can_register = { REGION = STATE_ZHEJIANG }
 			}
 		}
 		add = 3
 	}
 	else_if = {
-		limit = { fh_mainland_has_foothold = yes }
+		limit = { fh_taiping_owned_coasts >= 1 }
 		add = 2
 	}
 	else_if = {
-		limit = { any_scope_state = { is_treaty_port = no fh_mainland_coast_state = yes } }
+		limit = { any_scope_state = { is_treaty_port = no OR = { fh_mainland_coast_state = yes state_region = s:STATE_SHAOZHOU } } }
 		add = 1
+	}
+}
+
+# Missing launch data gives neither side a strength adjustment.
+fh_taiping_strength_score = {
+	value = 0
+	if = {
+		limit = { has_variable = fh_taiping_opening_ratio }
+		if = { limit = { var:fh_taiping_opening_ratio < 0.25 } add = 3 }
+		else_if = { limit = { var:fh_taiping_opening_ratio < 0.5 } add = 2 }
+		else_if = { limit = { var:fh_taiping_opening_ratio < 0.75 } add = 1 }
+		else_if = { limit = { var:fh_taiping_opening_ratio >= 1.5 } subtract = 2 }
+		else_if = { limit = { var:fh_taiping_opening_ratio >= 1 } subtract = 1 }
 	}
 }
 
 fh_taiping_base_willingness = {
 	value = fh_taiping_coastal_position
-	if = {
-		limit = { country_has_state_religion = rel:protestant }
-		add = 3
-	}
-	else_if = {
-		limit = { country_has_state_religion = rel:catholic }
-		add = 2
-	}
-	else_if = {
-		limit = { NOT = { country_has_state_religion = rel:confucian } }
-		add = 1
-	}
-	if = {
-		limit = { var:fh_mainland_taiping ?= { relations:prev >= 20 } }
-		add = 1
-	}
+	add = fh_taiping_strength_score
+	if = { limit = { country_has_state_religion = rel:protestant } add = 2 }
+	else_if = { limit = { country_has_state_religion = rel:catholic } add = 1 }
+	else_if = { limit = { country_has_state_religion = rel:confucian } subtract = 1 }
+	if = { limit = { var:fh_mainland_taiping ?= { relations:prev >= 0 } } add = 1 }
+}
+
+fh_taiping_diplomatic_score = {
+	value = fh_taiping_base_willingness
+	if = { limit = { has_variable = fh_taiping_recognition_offer } add = 2 }
 }
 
 fh_taiping_willingness = {
-	value = fh_taiping_base_willingness
-	if = {
-		limit = {
-			OR = {
-				has_variable = fh_taiping_expanded
-				has_variable = fh_taiping_pledge_arms
-			}
-		}
-		add = 1
-	}
-	if = {
-		limit = {
-			OR = {
-				has_variable = fh_taiping_expanded
-				has_variable = fh_taiping_pledge_fleet
-			}
-		}
-		add = 1
-	}
-	if = {
-		limit = { has_variable = fh_taiping_recognition_offer }
-		add = 2
-	}
+	value = fh_taiping_diplomatic_score
+	if = { limit = { has_variable = fh_taiping_pledge_front } add = 3 }
+	if = { limit = { has_variable = fh_taiping_pledge_arms } add = 1 }
+	if = { limit = { fh_taiping_heavy_arms = yes } add = 1 }
+	if = { limit = { has_variable = fh_taiping_pledge_fleet } add = 1 }
+	if = { limit = { fh_taiping_heavy_fleet = yes } add = 1 }
 }
 
-# Script values load before naval mission types. Add fleet willingness in the bid trigger.
-fh_taiping_best_ordinary_willingness_without_fleet = {
-	value = fh_taiping_base_willingness
-	add = 2
-	if = {
-		limit = { fh_taiping_arms_credible = yes scaled_debt < 0.75 }
-		add = 1
-	}
-}
-
-# The table of drafts shows the expanded score before its mandatory pledges
-# are written. Ordinary draft toggles must not double-count either one.
+# The southern offer replaces the draft with both heavy commitments.
 fh_taiping_expanded_willingness = {
-	value = fh_taiping_willingness
+	value = fh_taiping_diplomatic_score
+	add = 4
+}
+
+fh_taiping_cost_FUJIAN = {
+	value = 1
 	if = {
-		limit = {
-			NOR = {
-				has_variable = fh_taiping_expanded
-				has_variable = fh_taiping_pledge_arms
-			}
-		}
+		limit = { any_in_list = { variable = fh_taiping_opening_regions this = s:STATE_FUJIAN } }
 		add = 1
 	}
+}
+
+fh_taiping_cost_SHAOZHOU = {
+	value = 1
 	if = {
-		limit = {
-			NOR = {
-				has_variable = fh_taiping_expanded
-				has_variable = fh_taiping_pledge_fleet
-			}
-		}
+		limit = { any_in_list = { variable = fh_taiping_opening_regions this = s:STATE_SHAOZHOU } }
 		add = 1
 	}
+}
+
+fh_taiping_cost_GUANGDONG = {
+	value = 1
+	if = {
+		limit = { any_in_list = { variable = fh_taiping_opening_regions this = s:STATE_GUANGDONG } }
+		add = 1
+	}
+}
+
+fh_taiping_cost_ZHEJIANG = {
+	value = 1
+	if = {
+		limit = { any_in_list = { variable = fh_taiping_opening_regions this = s:STATE_ZHEJIANG } }
+		add = 1
+	}
+}
+
+fh_taiping_coastal_price = {
+	value = 1
+	if = { limit = { has_variable = fh_taiping_demand_FUJIAN } add = fh_taiping_cost_FUJIAN }
+	if = { limit = { has_variable = fh_taiping_demand_SHAOZHOU } add = fh_taiping_cost_SHAOZHOU }
+	if = { limit = { has_variable = fh_taiping_demand_GUANGDONG } add = fh_taiping_cost_GUANGDONG }
+	if = { limit = { has_variable = fh_taiping_demand_ZHEJIANG } add = fh_taiping_cost_ZHEJIANG }
 }
 
 fh_taiping_depot_progress = {

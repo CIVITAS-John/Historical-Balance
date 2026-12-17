@@ -47,7 +47,7 @@ fh_taiping_native_arms_possible = {
 				has_type = goods_transfer
 				source_country = global_var:fh_tungning_founder
 				target_country = global_var:fh_tungning_founder.var:fh_mainland_taiping
-				input_goods = g:small_arms
+				input_goods = g:artillery
 			}
 		}
 	}
@@ -61,7 +61,7 @@ fh_taiping_native_arms_possible = {
 				article = goods_transfer
 				source_country = this
 				target_country = var:fh_mainland_taiping
-				inputs = { { good = g:small_arms } { quantity = $QUANTITY$ } }
+				inputs = { { good = g:artillery } { quantity = $QUANTITY$ } }
 			}
 		}
 	}
@@ -167,7 +167,7 @@ fh_taiping_fleet_credible = {
 	}
 }
 
-fh_taiping_can_back_rebellion = {
+fh_taiping_eligible_backer = {
 	fh_taiping_aid_diplomacy = yes
 	is_subject = no
 	aggressive_diplomatic_plays_permitted = yes
@@ -179,13 +179,18 @@ fh_taiping_can_back_rebellion = {
 	}
 	var:fh_mainland_taiping_play ?= {
 		is_war = no
-		escalation >= 21
 		escalation < 80
 		# Restrict the shortcut to already involved, undecided countries.
 		any_scope_play_involved = { this = global_var:fh_tungning_founder }
 		NOT = { any_scope_initiator_ally = { this = global_var:fh_tungning_founder } }
 		NOT = { any_scope_target_ally = { this = global_var:fh_tungning_founder } }
 	}
+}
+
+# A pledge can be made at launch. Actual intervention still waits for maneuvers.
+fh_taiping_can_back_rebellion = {
+	fh_taiping_eligible_backer = yes
+	var:fh_mainland_taiping_play ?= { escalation >= 21 }
 }
 
 fh_taiping_front_already_committed = {
@@ -202,7 +207,7 @@ fh_taiping_front_credible = {
 	fh_taiping_aid_diplomacy = yes
 	OR = {
 		fh_taiping_front_already_committed = yes
-		fh_taiping_can_back_rebellion = yes
+		fh_taiping_eligible_backer = yes
 	}
 }
 
@@ -220,6 +225,15 @@ fh_taiping_ai_front_credible = {
 		fh_taiping_front_already_committed = yes
 		fh_taiping_ai_can_back_rebellion = yes
 	}
+}
+
+# Expanded pacts always use both tiers, including pacts signed in older saves.
+fh_taiping_heavy_arms = {
+	OR = { has_variable = fh_taiping_expanded has_variable = fh_taiping_tier2_arms }
+}
+
+fh_taiping_heavy_fleet = {
+	OR = { has_variable = fh_taiping_expanded has_variable = fh_taiping_tier2_fleet }
 }
 
 fh_taiping_heavy_credible = {
@@ -268,7 +282,11 @@ fh_taiping_arms_can_send = {
 	}
 	trigger_else = {
 		NOT = { var:fh_taiping_arms_attempts ?= 3 }
-		fh_taiping_arms_credible = yes
+		trigger_if = {
+			limit = { fh_taiping_heavy_arms = yes }
+			fh_taiping_heavy_arms_credible = yes
+		}
+		trigger_else = { fh_taiping_arms_credible = yes }
 	}
 }
 
@@ -279,7 +297,7 @@ fh_taiping_fleet_can_send = {
 	NOT = { has_variable = fh_taiping_fleet_window }
 	NOT = { has_variable = fh_taiping_donation_service }
 	trigger_if = {
-		limit = { has_variable = fh_taiping_expanded }
+		limit = { fh_taiping_heavy_fleet = yes }
 		has_variable = fh_taiping_authorization
 		NOT = { has_variable = fh_taiping_heavy_fleet_started }
 		fh_taiping_squadron_available = { SHIPS = 6 }
@@ -290,7 +308,7 @@ fh_taiping_fleet_can_send = {
 fh_taiping_donation_can_send = {
 	fh_taiping_wartime_pact = yes
 	has_variable = fh_taiping_pledge_fleet
-	NOT = { has_variable = fh_taiping_expanded }
+	fh_taiping_heavy_fleet = no
 	NOT = { has_variable = fh_taiping_fleet_pending }
 	NOT = { has_variable = fh_taiping_fleet_window }
 	NOT = { has_variable = fh_taiping_donation_service }
@@ -362,7 +380,7 @@ fh_taiping_native_arms_running = {
 			has_type = goods_transfer
 			source_country = global_var:fh_tungning_founder
 			target_country = global_var:fh_tungning_founder.var:fh_mainland_taiping
-			input_goods = g:small_arms
+			input_goods = g:artillery
 			input_quantity >= global_var:fh_tungning_founder.fh_taiping_arms_weekly_quantity
 			num_contraventions = { target = global_var:fh_tungning_founder value = 0 }
 			num_contraventions = { target = global_var:fh_tungning_founder.var:fh_mainland_taiping value = 0 }
@@ -376,7 +394,7 @@ fh_taiping_reserved_squadron_ready = {
 	var:fh_taiping_reserved_squadron ?= {
 		owner ?= prev
 		trigger_if = {
-			limit = { prev = { has_variable = fh_taiping_expanded } }
+			limit = { prev = { fh_taiping_heavy_fleet = yes } }
 			fh_taiping_fleet_can_detach = { SHIPS = 6 }
 		}
 		trigger_else = { fh_taiping_fleet_can_detach = { SHIPS = 3 } }

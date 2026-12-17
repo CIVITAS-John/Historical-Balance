@@ -1,6 +1,6 @@
 ﻿fh_taiping_exportable_arms = {
-	value = market.mg:small_arms.market_export_cap
-	subtract = market.mg:small_arms.treaty_exports
+	value = market.mg:artillery.market_export_cap
+	subtract = market.mg:artillery.treaty_exports
 }
 
 fh_taiping_procurement_cost = {
@@ -13,10 +13,18 @@ fh_taiping_heavy_procurement_cost = {
 	multiply = 0.05
 }
 
+fh_taiping_artillery_tier = {
+	value = 1
+	if = { limit = { fh_taiping_heavy_arms = yes } add = 1 }
+}
+
 fh_taiping_arms_weekly_quantity = {
-	value = 10
-	if = {
-		limit = { has_variable = fh_taiping_expanded }
-		multiply = 2
-	}
+	value = fh_taiping_artillery_tier
+	multiply = 10
+}
+
+# Shanghai raises total offense to 15% without removing artillery defense.
+fh_taiping_shanghai_steps = {
+	value = 3
+	subtract = fh_taiping_artillery_tier
 }

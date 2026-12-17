@@ -20,7 +20,7 @@ fh_taiping_escort_detachment = {
 
 fh_taiping_heavy_convoys = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
-	ship_power_projection_mult = -0.25
+	ship_power_projection_mult = -0.30
 }
 
 fh_taiping_escort_supply = {
@@ -30,5 +30,5 @@ fh_taiping_escort_supply = {
 
 fh_taiping_heavy_supply = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
-	unit_supply_consumption_mult = -0.15
+	unit_supply_consumption_mult = -0.20
 }

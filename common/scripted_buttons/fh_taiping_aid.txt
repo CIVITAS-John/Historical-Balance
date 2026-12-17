@@ -44,7 +44,7 @@ fh_taiping_donate_ship = {
 	visible = {
 		has_variable = fh_taiping_pact_ratified
 		has_variable = fh_taiping_pledge_fleet
-		NOT = { has_variable = fh_taiping_expanded }
+		fh_taiping_heavy_fleet = no
 		has_dlc_feature = ep2_content
 	}
 	possible = {

@@ -10,7 +10,34 @@ fh_taiping_schedule_region_candidate = {
 	any_scope_state = { fh_taiping_schedule_state_candidate = yes }
 }
 
+fh_taiping_coast_available = {
+	s:$REGION$ = { any_scope_state = { fh_taiping_schedule_state_candidate = yes } }
+}
+
+fh_taiping_coastal_draft_valid = {
+	trigger_if = {
+		limit = { has_variable = fh_taiping_demand_FUJIAN }
+		fh_taiping_coast_available = { REGION = STATE_FUJIAN }
+	}
+	trigger_if = {
+		limit = { has_variable = fh_taiping_demand_SHAOZHOU }
+		fh_taiping_coast_available = { REGION = STATE_SHAOZHOU }
+	}
+	trigger_if = {
+		limit = { has_variable = fh_taiping_demand_GUANGDONG }
+		fh_taiping_coast_available = { REGION = STATE_GUANGDONG }
+	}
+	trigger_if = {
+		limit = { has_variable = fh_taiping_demand_ZHEJIANG }
+		fh_taiping_coast_available = { REGION = STATE_ZHEJIANG }
+	}
+}
+
 fh_taiping_schedule_state_candidate = {
+	NAND = {
+		is_capital = yes
+		owner ?= global_var:fh_tungning_founder.var:fh_mainland_taiping
+	}
 	is_treaty_port = no
 	owner ?= {
 		NOT = { this = global_var:fh_tungning_founder }
@@ -37,7 +64,6 @@ fh_taiping_expanded_schedule_available = {
 		s:STATE_SOUTHERN_ANHUI = { fh_taiping_schedule_region_candidate = yes }
 		s:STATE_JIANGXI = { fh_taiping_schedule_region_candidate = yes }
 		s:STATE_HUNAN = { fh_taiping_schedule_region_candidate = yes }
-		s:STATE_SHAOZHOU = { fh_taiping_schedule_region_candidate = yes }
 		s:STATE_GUANGXI = { fh_taiping_schedule_region_candidate = yes }
 		s:STATE_GUIZHOU = { fh_taiping_schedule_region_candidate = yes }
 		s:STATE_YUNNAN = { fh_taiping_schedule_region_candidate = yes }
@@ -50,6 +76,10 @@ fh_taiping_schedule_still_valid = {
 			variable = fh_taiping_signed_provinces
 			NOT = {
 				state ?= {
+					NAND = {
+						is_capital = yes
+						owner ?= global_var:fh_tungning_founder.var:fh_mainland_taiping
+					}
 					is_treaty_port = no
 					owner ?= {
 						OR = {

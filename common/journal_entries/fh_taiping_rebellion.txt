@@ -24,9 +24,15 @@
 	}
 
 	scripted_button = fh_reopen_taiping_fork
+	scripted_button = fh_taiping_select_FUJIAN
+	scripted_button = fh_taiping_select_SHAOZHOU
+	scripted_button = fh_taiping_select_GUANGDONG
+	scripted_button = fh_taiping_select_ZHEJIANG
 	scripted_button = fh_taiping_add_arms
+	scripted_button = fh_taiping_upgrade_arms
 	scripted_button = fh_taiping_drop_arms
 	scripted_button = fh_taiping_add_fleet
+	scripted_button = fh_taiping_upgrade_fleet
 	scripted_button = fh_taiping_drop_fleet
 	scripted_button = fh_taiping_add_front
 	scripted_button = fh_taiping_drop_front

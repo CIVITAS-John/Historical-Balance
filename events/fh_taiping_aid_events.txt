@@ -9,7 +9,15 @@ fh_taiping_aid.1 = {
 		var:fh_taiping_arms_treaty ?= scope:fh_taiping_dispatch
 		fh_taiping_native_arms_running = yes
 	}
-	immediate = { fh_taiping_record_arms_delivery = yes }
+	immediate = {
+		set_variable = fh_taiping_native_delivery
+		# Southern depots still require three and six months of deliveries.
+		if = {
+			limit = { NOT = { has_variable = fh_taiping_expanded } }
+			fh_taiping_record_arms_delivery = yes
+		}
+		fh_taiping_refresh_combat_aid = yes
+	}
 }
 
 fh_taiping_aid.2 = {
@@ -40,6 +48,7 @@ fh_taiping_aid.3 = {
 			fh_taiping_record_arms_delivery = yes
 		}
 		fh_taiping_stop_native_arms = yes
+		fh_taiping_refresh_combat_aid = yes
 	}
 }
 
@@ -95,7 +104,7 @@ fh_taiping_aid.5 = {
 					set_variable = { name = fh_taiping_shanghai_window value = yes days = 182 }
 					fh_taiping_refresh_combat_aid = yes
 					var:fh_mainland_taiping = {
-						add_modifier = { name = fh_taiping_shanghai_offensive days = 182 }
+						add_modifier = { name = fh_taiping_shanghai_offensive multiplier = prev.fh_taiping_shanghai_steps days = 182 }
 					}
 				}
 			}

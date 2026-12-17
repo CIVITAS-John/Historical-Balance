@@ -58,6 +58,8 @@ fh_taiping_send_offer = {
 		else_if = {
 			limit = { always = $RECOGNITION_ONLY$ }
 			set_variable = fh_taiping_recognition_only
+			remove_variable = fh_taiping_tier2_arms
+			remove_variable = fh_taiping_tier2_fleet
 			remove_variable = fh_taiping_pledge_arms
 			remove_variable = fh_taiping_pledge_fleet
 			remove_variable = fh_taiping_pledge_front
@@ -69,6 +71,10 @@ fh_taiping_send_offer = {
 					always = $RECOGNITION_ONLY$
 				}
 			}
+			remove_variable = fh_taiping_demand_FUJIAN
+			remove_variable = fh_taiping_demand_SHAOZHOU
+			remove_variable = fh_taiping_demand_GUANGDONG
+			remove_variable = fh_taiping_demand_ZHEJIANG
 			fh_taiping_prepare_schedule = { EXPANDED = yes }
 		}
 		else = { fh_taiping_prepare_schedule = { EXPANDED = no } }
@@ -129,6 +135,18 @@ fh_taiping_ratify = {
 	fh_taiping_sign_terms = yes
 }
 
+# Keep a region only when the current offer can pay for it.
+fh_taiping_ai_consider_coast = {
+	if = {
+		limit = { fh_taiping_coast_available = { REGION = STATE_$COAST$ } }
+		set_variable = fh_taiping_demand_$COAST$
+		if = {
+			limit = { fh_taiping_willingness < fh_taiping_coastal_price }
+			remove_variable = fh_taiping_demand_$COAST$
+		}
+	}
+}
+
 fh_taiping_ai_offer = {
 	if = {
 		limit = { fh_taiping_can_prepare = yes }
@@ -136,6 +154,12 @@ fh_taiping_ai_offer = {
 		remove_variable = fh_taiping_pledge_fleet
 		remove_variable = fh_taiping_pledge_front
 		remove_variable = fh_taiping_recognition_offer
+		remove_variable = fh_taiping_tier2_arms
+		remove_variable = fh_taiping_tier2_fleet
+		remove_variable = fh_taiping_demand_FUJIAN
+		remove_variable = fh_taiping_demand_SHAOZHOU
+		remove_variable = fh_taiping_demand_GUANGDONG
+		remove_variable = fh_taiping_demand_ZHEJIANG
 		if = {
 			limit = { fh_taiping_ai_front_credible = yes }
 			set_variable = fh_taiping_pledge_front
@@ -164,6 +188,7 @@ fh_taiping_ai_offer = {
 				scaled_debt < 0.50
 				fh_taiping_expanded_commitments_credible = yes
 				fh_taiping_expanded_schedule_available = yes
+				fh_taiping_expanded_willingness >= 6
 			}
 			if = {
 				limit = { fh_taiping_expanded_willingness < 8 }
@@ -178,11 +203,31 @@ fh_taiping_ai_offer = {
 		else_if = {
 			limit = { fh_taiping_ordinary_commitments_credible = yes }
 			if = {
-				limit = { fh_taiping_willingness < 4 }
-				set_variable = fh_taiping_recognition_offer
+				limit = {
+					fh_taiping_willingness < 3
+					has_variable = fh_taiping_pledge_arms
+					fh_taiping_heavy_arms_credible = yes
+				}
+				set_variable = fh_taiping_tier2_arms
 			}
 			if = {
-				limit = { fh_taiping_willingness >= 4 }
+				limit = {
+					fh_taiping_willingness < 3
+					has_variable = fh_taiping_pledge_fleet
+					fh_taiping_squadron_available = { SHIPS = 6 }
+				}
+				set_variable = fh_taiping_tier2_fleet
+			}
+			if = {
+				limit = { fh_taiping_willingness < 3 }
+				set_variable = fh_taiping_recognition_offer
+			}
+			fh_taiping_ai_consider_coast = { COAST = FUJIAN }
+			fh_taiping_ai_consider_coast = { COAST = SHAOZHOU }
+			fh_taiping_ai_consider_coast = { COAST = GUANGDONG }
+			fh_taiping_ai_consider_coast = { COAST = ZHEJIANG }
+			if = {
+				limit = { fh_taiping_willingness >= fh_taiping_coastal_price }
 				fh_taiping_send_offer = { EXPANDED = no RECOGNITION_ONLY = no REPORT = 21 }
 			}
 		}
@@ -327,22 +372,53 @@ fh_taiping_preview_schedule = {
 		fh_taiping_preview_region = { REGION = STATE_SOUTHERN_ANHUI EXPANDED = yes RECORDED = $RECORDED$ }
 		fh_taiping_preview_region = { REGION = STATE_JIANGXI EXPANDED = yes RECORDED = $RECORDED$ }
 		fh_taiping_preview_region = { REGION = STATE_HUNAN EXPANDED = yes RECORDED = $RECORDED$ }
-		fh_taiping_preview_region = { REGION = STATE_SHAOZHOU EXPANDED = yes RECORDED = $RECORDED$ }
 		fh_taiping_preview_region = { REGION = STATE_GUANGXI EXPANDED = yes RECORDED = $RECORDED$ }
 		fh_taiping_preview_region = { REGION = STATE_GUIZHOU EXPANDED = yes RECORDED = $RECORDED$ }
 		fh_taiping_preview_region = { REGION = STATE_YUNNAN EXPANDED = yes RECORDED = $RECORDED$ }
 	}
 	else = {
 		if = {
+			limit = { fh_taiping_heavy_arms = yes }
+			custom_tooltip = fh_taiping_heavy_arms_preview
+		}
+		else_if = {
 			limit = { has_variable = fh_taiping_pledge_arms }
 			custom_tooltip = fh_taiping_ordinary_arms_preview
 		}
 		if = {
+			limit = { fh_taiping_heavy_fleet = yes }
+			custom_tooltip = fh_taiping_heavy_fleet_preview
+		}
+		else_if = {
 			limit = { has_variable = fh_taiping_pledge_fleet }
 			custom_tooltip = fh_taiping_ordinary_fleet_preview
 		}
-		fh_taiping_preview_region = { REGION = STATE_FUJIAN EXPANDED = no RECORDED = $RECORDED$ }
-		fh_taiping_preview_region = { REGION = STATE_GUANGDONG EXPANDED = no RECORDED = $RECORDED$ }
-		fh_taiping_preview_region = { REGION = STATE_ZHEJIANG EXPANDED = no RECORDED = $RECORDED$ }
+		if = {
+			limit = { OR = { always = $RECORDED$ has_variable = fh_taiping_demand_FUJIAN } }
+			fh_taiping_preview_region = { REGION = STATE_FUJIAN EXPANDED = no RECORDED = $RECORDED$ }
+		}
+		if = {
+			limit = { OR = { always = $RECORDED$ has_variable = fh_taiping_demand_SHAOZHOU } }
+			fh_taiping_preview_region = { REGION = STATE_SHAOZHOU EXPANDED = no RECORDED = $RECORDED$ }
+		}
+		if = {
+			limit = { OR = { always = $RECORDED$ has_variable = fh_taiping_demand_GUANGDONG } }
+			fh_taiping_preview_region = { REGION = STATE_GUANGDONG EXPANDED = no RECORDED = $RECORDED$ }
+		}
+		if = {
+			limit = { OR = { always = $RECORDED$ has_variable = fh_taiping_demand_ZHEJIANG } }
+			fh_taiping_preview_region = { REGION = STATE_ZHEJIANG EXPANDED = no RECORDED = $RECORDED$ }
+		}
+	}
+}
+
+fh_taiping_toggle_demand = {
+	if = {
+		limit = { has_variable = fh_taiping_demand_$COAST$ }
+		remove_variable = fh_taiping_demand_$COAST$
+	}
+	else_if = {
+		limit = { fh_taiping_coast_available = { REGION = STATE_$COAST$ } }
+		set_variable = fh_taiping_demand_$COAST$
 	}
 }

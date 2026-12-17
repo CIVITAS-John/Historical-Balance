@@ -36,7 +36,7 @@ fh_taiping_start_native_arms = {
 				article = goods_transfer
 				source_country = this
 				target_country = var:fh_mainland_taiping
-				inputs = { { goods = g:small_arms } { quantity = $QUANTITY$ } }
+				inputs = { { goods = g:artillery } { quantity = $QUANTITY$ } }
 			}
 		}
 	}
@@ -48,7 +48,7 @@ fh_taiping_start_native_arms = {
 				has_type = goods_transfer
 				source_country = global_var:fh_tungning_founder
 				target_country = global_var:fh_tungning_founder.var:fh_mainland_taiping
-				input_goods = g:small_arms
+				input_goods = g:artillery
 				input_quantity = $QUANTITY$
 			}
 		}
@@ -64,7 +64,7 @@ fh_taiping_start_native_arms = {
 			set_variable = fh_taiping_native_arms_started
 			trigger_event = { id = fh_taiping_aid.2 days = 90 }
 		}
-		else = { trigger_event = { id = fh_taiping_aid.1 days = 8 } }
+		trigger_event = { id = fh_taiping_aid.1 days = 8 }
 		trigger_event = { id = fh_taiping_aid.3 days = 182 }
 	}
 }
@@ -104,6 +104,14 @@ fh_taiping_send_arms = {
 			}
 		}
 		else_if = {
+			limit = { fh_taiping_heavy_arms = yes }
+			if = {
+				limit = { fh_taiping_native_arms_possible = { QUANTITY = 20 } }
+				fh_taiping_start_native_arms = { QUANTITY = 20 }
+			}
+			else = { fh_taiping_fund_arms = { COST = fh_taiping_heavy_procurement_cost DAYS = 182 } }
+		}
+		else_if = {
 			limit = { fh_taiping_native_arms_possible = { QUANTITY = 10 } }
 			fh_taiping_start_native_arms = { QUANTITY = 10 }
 		}
@@ -132,11 +140,12 @@ fh_taiping_stop_native_arms = {
 					has_type = goods_transfer
 					source_country = global_var:fh_tungning_founder
 					target_country = global_var:fh_tungning_founder.var:fh_mainland_taiping
-					input_goods = g:small_arms
+					input_goods = g:artillery
 				}
 			}
 			withdraw = { country = prev apply_break_penalties = no }
 		}
+		remove_variable = fh_taiping_native_delivery
 		remove_variable = fh_taiping_arms_treaty
 	}
 }
@@ -159,7 +168,7 @@ fh_taiping_send_squadron = {
 	if = {
 		limit = { fh_taiping_fleet_can_send = yes }
 		if = {
-			limit = { has_variable = fh_taiping_expanded }
+			limit = { fh_taiping_heavy_fleet = yes }
 			fh_taiping_choose_squadron = { SHIPS = 6 }
 		}
 		else = { fh_taiping_choose_squadron = { SHIPS = 3 } }
@@ -171,7 +180,7 @@ fh_taiping_squadron_arrives = {
 	if = {
 		limit = { fh_taiping_reserved_squadron_ready = yes }
 		if = {
-			limit = { has_variable = fh_taiping_expanded }
+			limit = { fh_taiping_heavy_fleet = yes }
 			set_variable = fh_taiping_heavy_fleet_started
 			set_variable = { name = fh_taiping_fleet_window value = yes days = 365 }
 		}
@@ -194,7 +203,7 @@ fh_taiping_refresh_squadron = {
 			set_variable = fh_taiping_aid_delivered
 			fh_taiping_activate_trade = yes
 			if = {
-				limit = { has_variable = fh_taiping_expanded }
+				limit = { fh_taiping_heavy_fleet = yes }
 				fh_taiping_start_fleet_streak = yes
 				add_modifier = { name = fh_taiping_heavy_convoys days = 365 }
 				var:fh_mainland_taiping = { add_modifier = { name = fh_taiping_heavy_supply days = 365 } }
@@ -206,7 +215,7 @@ fh_taiping_refresh_squadron = {
 		}
 		else_if = {
 			limit = {
-				has_variable = fh_taiping_expanded
+				fh_taiping_heavy_fleet = yes
 				NOT = { has_variable = fh_taiping_fleet_streak }
 				NOT = { has_variable = fh_taiping_fleet_six_months }
 			}
@@ -221,7 +230,7 @@ fh_taiping_refresh_squadron = {
 			limit = {
 				NOT = { has_variable = fh_taiping_fleet_pending }
 				NAND = {
-					has_variable = fh_taiping_expanded
+					fh_taiping_heavy_fleet = yes
 					has_variable = fh_taiping_fleet_window
 				}
 			}
@@ -338,13 +347,22 @@ fh_taiping_refresh_combat_aid = {
 	if = {
 		limit = {
 			fh_taiping_wartime_pact = yes
-			has_variable = fh_taiping_procurement_recent
-			NOT = { has_variable = fh_taiping_shanghai_started }
+			OR = {
+				has_variable = fh_taiping_procurement_recent
+				AND = {
+					has_variable = fh_taiping_native_delivery
+					fh_taiping_native_arms_running = yes
+				}
+			}
 		}
 		var:fh_mainland_taiping ?= {
 			if = {
 				limit = { NOT = { has_modifier = fh_taiping_procurement_bonus } }
-				add_modifier = { name = fh_taiping_procurement_bonus days = 182 }
+				add_modifier = {
+					name = fh_taiping_procurement_bonus
+					multiplier = prev.fh_taiping_artillery_tier
+					days = 182
+				}
 			}
 		}
 	}
@@ -396,7 +414,7 @@ fh_taiping_aid_monthly = {
 		if = {
 			limit = {
 				OR = {
-					has_variable = fh_taiping_expanded
+					fh_taiping_heavy_fleet = yes
 					fh_mainland_officers_southern = no
 					NOT = { has_variable = fh_taiping_aid_delivered }
 				}
