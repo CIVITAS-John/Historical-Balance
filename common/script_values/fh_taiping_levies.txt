@@ -1,9 +1,17 @@
-﻿# heavenly.4 installs Peasant Levies before transferring the states.
+﻿# Taiping starts with Peasant Levies; Qing may have reformed its army.
 # State.GetConscriptionLimit is a GUI getter, so mirror the workforce
 # calculation here and deduct any battalions inherited with the state.
 fh_taiping_unused_levies = {
 	every_scope_pop = {
-		limit = { is_pop_type = peasants }
+		limit = {
+			trigger_if = {
+				limit = { prev.owner = { modifier:country_can_only_conscript_peasants_bool = yes } }
+				is_pop_type = peasants
+			}
+			trigger_else = {
+				NOR = { is_pop_type = soldiers is_pop_type = officers is_pop_type = slaves }
+			}
+		}
 		add = workforce
 	}
 	multiply = modifier:state_conscription_rate_add

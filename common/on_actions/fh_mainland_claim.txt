@@ -89,6 +89,11 @@ fh_taiping_opening_readiness = {
 				add_organization = { value = 100 subtract = organization }
 			}
 		}
+		# Fill Qing's remaining slots before measuring the opening balance.
+		# The readiness and supply bonuses belong to Taiping alone.
+		scope:target = {
+			every_scope_state = { fh_taiping_muster_levies = yes }
+		}
 	}
 }
 

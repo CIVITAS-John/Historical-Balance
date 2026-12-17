@@ -2,12 +2,7 @@
 	name = fh_taiping_supply_arsenals
 	desc = fh_taiping_supply_arsenals_desc
 	visible = { has_variable = fh_taiping_pact_ratified has_variable = fh_taiping_pledge_arms }
-	possible = {
-		custom_tooltip = {
-			text = fh_taiping_supply_arsenals_ready
-			fh_taiping_arms_can_send = yes
-		}
-	}
+	possible = { fh_taiping_arms_can_send = yes }
 	selected = {
 		OR = {
 			has_variable = fh_taiping_arms_treaty

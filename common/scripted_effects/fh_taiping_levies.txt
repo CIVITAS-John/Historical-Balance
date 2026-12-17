@@ -1,8 +1,15 @@
 ﻿# Keep combat_unit.count a literal as in vanilla formation definitions.
-# One local army per contributing state, up to the Peasant Levies cap.
+# Higher-cap army laws can supply more than one 25-battalion formation.
 fh_taiping_muster_levies = {
 	save_temporary_scope_as = fh_levy_state
-	save_temporary_scope_value_as = { name = fh_levies value = fh_taiping_unused_levies }
+	set_variable = { name = fh_levies_remaining value = fh_taiping_unused_levies }
+	while = {
+		limit = { var:fh_levies_remaining > 25 }
+		fh_taiping_levy_army = { COUNT = 25 }
+		change_variable = { name = fh_levies_remaining subtract = 25 }
+	}
+	save_temporary_scope_value_as = { name = fh_levies value = var:fh_levies_remaining }
+	remove_variable = fh_levies_remaining
 	if = { limit = { scope:fh_levies = 25 } fh_taiping_levy_army = { COUNT = 25 } }
 	else_if = { limit = { scope:fh_levies = 24 } fh_taiping_levy_army = { COUNT = 24 } }
 	else_if = { limit = { scope:fh_levies = 23 } fh_taiping_levy_army = { COUNT = 23 } }

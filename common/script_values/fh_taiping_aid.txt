@@ -1,19 +1,4 @@
-﻿fh_taiping_exportable_arms = {
-	value = market.mg:artillery.market_export_cap
-	subtract = market.mg:artillery.treaty_exports
-}
-
-fh_taiping_procurement_cost = {
-	value = gold_reserves_limit
-	multiply = 0.025
-}
-
-fh_taiping_heavy_procurement_cost = {
-	value = gold_reserves_limit
-	multiply = 0.05
-}
-
-fh_taiping_artillery_tier = {
+﻿fh_taiping_artillery_tier = {
 	value = 1
 	if = { limit = { fh_taiping_heavy_arms = yes } add = 1 }
 }

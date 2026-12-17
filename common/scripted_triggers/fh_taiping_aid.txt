@@ -13,41 +13,21 @@ fh_taiping_aid_diplomacy = {
 	}
 }
 
-fh_taiping_arms_route = {
-	fh_taiping_aid_diplomacy = yes
-	in_default = no
-	market.owner ?= this
-	var:fh_mainland_taiping ?= {
-		is_country_alive = yes
-		NOT = { market ?= prev.market }
-		NOT = { has_diplomatic_pact = { who = prev type = embargo is_initiator = yes } }
-	}
-	NOT = { has_diplomatic_pact = { who = var:fh_mainland_taiping type = embargo is_initiator = yes } }
-	is_market_reachable_for_trade = var:fh_mainland_taiping.market
-	OR = {
-		market = { is_adjacent_to_market = prev.var:fh_mainland_taiping.market }
-		AND = {
-			has_port_country = yes
-			var:fh_mainland_taiping ?= { has_port_country = yes }
-			supply_network_strength >= 0.75
-		}
-	}
-}
-
+# Let the installed goods_transfer article validate both markets and the
+# requested quantity. There is no separate player-created trade route.
 fh_taiping_native_arms_possible = {
-	fh_taiping_arms_route = yes
-	fh_taiping_exportable_arms >= $QUANTITY$
-	has_technology_researched = international_trade
-	is_junior_in_customs_union = no
-	var:fh_mainland_taiping ?= { is_junior_in_customs_union = no }
-	NOT = {
-		any_scope_treaty = {
-			binds = prev.var:fh_mainland_taiping
-			any_scope_article = {
-				has_type = goods_transfer
-				source_country = global_var:fh_tungning_founder
-				target_country = global_var:fh_tungning_founder.var:fh_mainland_taiping
-				input_goods = g:artillery
+	fh_taiping_aid_diplomacy = yes
+	custom_tooltip = {
+		text = fh_taiping_arms_no_duplicate_tt
+		NOT = {
+			any_scope_treaty = {
+				binds = prev.var:fh_mainland_taiping
+				any_scope_article = {
+					has_type = goods_transfer
+					source_country = global_var:fh_tungning_founder
+					target_country = global_var:fh_tungning_founder.var:fh_mainland_taiping
+					input_goods = g:artillery
+				}
 			}
 		}
 	}
@@ -68,21 +48,11 @@ fh_taiping_native_arms_possible = {
 }
 
 fh_taiping_arms_credible = {
-	fh_taiping_arms_route = yes
-	fh_taiping_exportable_arms >= 10
-	OR = {
-		fh_taiping_native_arms_possible = { QUANTITY = 10 }
-		gold_reserves >= fh_taiping_procurement_cost
-	}
+	fh_taiping_native_arms_possible = { QUANTITY = 10 }
 }
 
 fh_taiping_heavy_arms_credible = {
-	fh_taiping_arms_route = yes
-	fh_taiping_exportable_arms >= 20
-	OR = {
-		fh_taiping_native_arms_possible = { QUANTITY = 20 }
-		gold_reserves >= fh_taiping_heavy_procurement_cost
-	}
+	fh_taiping_native_arms_possible = { QUANTITY = 20 }
 }
 
 fh_taiping_fleet_route = {
@@ -262,10 +232,13 @@ fh_taiping_can_join_signed_pact = {
 
 fh_taiping_wartime_pact = {
 	fh_taiping_aid_pact_live = yes
-	var:fh_mainland_taiping_play ?= { is_war = yes }
+	var:fh_mainland_taiping_play ?= { save_temporary_scope_as = fh_aid_play }
+	var:fh_mainland_taiping ?= {
+		any_scope_war = { diplomatic_play ?= scope:fh_aid_play }
+	}
 }
 
-fh_taiping_arms_can_send = {
+fh_taiping_arms_dispatch_due = {
 	fh_taiping_wartime_pact = yes
 	has_variable = fh_taiping_pledge_arms
 	NOT = { has_variable = fh_taiping_arms_cooldown }
@@ -273,25 +246,23 @@ fh_taiping_arms_can_send = {
 	trigger_if = {
 		limit = { has_variable = fh_taiping_expanded }
 		has_variable = fh_taiping_authorization
-		NOT = { var:fh_taiping_arms_attempts ?= 2 }
-		trigger_if = {
-			limit = { has_variable = fh_taiping_procurement_method }
-			fh_taiping_arms_route = yes
-			fh_taiping_exportable_arms >= 20
-			gold_reserves >= fh_taiping_heavy_procurement_cost
-		}
-		trigger_else = {
-			NOT = { has_variable = fh_taiping_native_arms_started }
-			fh_taiping_heavy_arms_credible = yes
-		}
+		NOT = { has_variable = fh_taiping_native_arms_started }
+		NOT = { var:fh_taiping_depots_supplied ?= 2 }
+	}
+	trigger_else = { NOT = { var:fh_taiping_arms_attempts ?= 3 } }
+}
+
+fh_taiping_arms_can_send = {
+	custom_tooltip = {
+		text = fh_taiping_supply_arsenals_ready
+		fh_taiping_arms_dispatch_due = yes
+	}
+	trigger_if = {
+		limit = { fh_taiping_heavy_arms = yes }
+		fh_taiping_heavy_arms_credible = yes
 	}
 	trigger_else = {
-		NOT = { var:fh_taiping_arms_attempts ?= 3 }
-		trigger_if = {
-			limit = { fh_taiping_heavy_arms = yes }
-			fh_taiping_heavy_arms_credible = yes
-		}
-		trigger_else = { fh_taiping_arms_credible = yes }
+		fh_taiping_arms_credible = yes
 	}
 }
 
@@ -338,10 +309,7 @@ fh_taiping_shanghai_opportunity = {
 		has_variable = fh_taiping_fleet_service
 		has_variable = fh_taiping_donation_service
 	}
-	OR = {
-		fh_taiping_native_arms_running = yes
-		has_variable = fh_taiping_procurement_recent
-	}
+	fh_taiping_native_arms_running = yes
 	p:xB01101 ?= {
 		state = { is_treaty_port = no }
 		owner = { fh_taiping_shanghai_qing_side = yes }
@@ -374,10 +342,6 @@ fh_taiping_shanghai_opportunity = {
 # and avoids crediting a shipment that is already failing.
 fh_taiping_native_arms_running = {
 	fh_taiping_wartime_pact = yes
-	fh_taiping_arms_route = yes
-	is_junior_in_customs_union = no
-	var:fh_mainland_taiping ?= { is_junior_in_customs_union = no }
-	fh_taiping_exportable_arms >= 0
 	any_scope_treaty = {
 		this = prev.var:fh_taiping_arms_treaty
 		binds = prev.var:fh_mainland_taiping
