@@ -1,5 +1,5 @@
-﻿# Retain the vanilla play IDs, eligibility, involvement and Taiping mirror.
-# Only the opening goal changes: country annexation must wait for peace.
+﻿# Retain the vanilla play IDs and Taiping mirror. Country annexation
+# must wait for peace.
 REPLACE:dp_taiping_rebellion = {
 	war_goal = fh_china_annex
 	mirror_war_goal = yes
@@ -18,7 +18,14 @@ REPLACE:dp_taiping_rebellion = {
 		}
 	}
 
+	# Tributaries are not forced to serve, but Qing can still seek their
+	# support. Exclude direct subjects from its side, including Korea.
+	target_side_join_trigger = {
+		NOT = { is_direct_subject_of = c:CHI }
+	}
+
 	additional_involvement_trigger = {
+		NOT = { is_direct_subject_of = c:CHI }
 		NOT = { is_country_type = decentralized }
 		aggressive_diplomatic_plays_permitted = yes
 

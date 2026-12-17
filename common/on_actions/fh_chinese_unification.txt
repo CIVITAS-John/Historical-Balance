@@ -2,6 +2,31 @@
 	on_actions = { fh_china_add_state_goals }
 }
 
+on_journal_entry_concluded = {
+	on_actions = { fh_taiping_restore_qing_vassals }
+}
+
+# Match vanilla je_taiping's victory outcome. A truce with a surviving
+# Heavenly Kingdom is the failure outcome and must not restore vassalage.
+fh_taiping_restore_qing_vassals = {
+	trigger = {
+		has_variable_list = fh_taiping_former_vassals
+		owner ?= c:CHI
+		NOT = { exists = c:TPG }
+	}
+	effect = {
+		every_in_list = {
+			variable = fh_taiping_former_vassals
+			limit = {
+				is_direct_subject_of = c:CHI
+				is_subject_type = subject_type_tributary
+			}
+			change_subject_type = subject_type_vassal
+		}
+		clear_variable_list = fh_taiping_former_vassals
+	}
+}
+
 # Enumerate the principals once, before intervention. A lost state gets
 # its own native retake goal; do not reissue the original on later ticks.
 fh_china_add_state_goals = {

@@ -143,19 +143,23 @@
 	}
 }
 
-# heavenly.4 adds Qing's entry before creating the play. By the play-start
-# hook, Korea and other subjects may already have been called in.
+# heavenly.4 opens Qing's journal before the play can call its vassals.
+# Keep the roster on this instance, independent of Tungning's journal.
 INJECT:je_taiping = {
 	immediate = {
 		c:TPG ?= { save_scope_as = taiping_scope }
 		c:CHI ?= {
 			every_subject_or_below = {
 				limit = {
-					is_subject_of = c:CHI
-					NOT = { has_diplomatic_pact = { who = c:CHI type = exempt_from_service } }
+					is_direct_subject_of = c:CHI
+					is_subject_type = subject_type_vassal
 				}
-				c:CHI = {
-					create_diplomatic_pact = { country = prev type = exempt_from_service }
+				change_subject_type = subject_type_tributary
+				if = {
+					limit = { is_subject_type = subject_type_tributary }
+					scope:journal_entry = {
+						add_to_variable_list = { name = fh_taiping_former_vassals target = prev }
+					}
 				}
 			}
 		}
