@@ -9,7 +9,7 @@ fh_taiping_can_open_audience = {
 	has_variable = fh_mainland_claim_reasserted
 	NOT = { has_variable = fh_taiping_opened }
 	fh_taiping_conflict_active = yes
-	fh_taiping_settlement_partners_at_peace = yes
+	NOT = { has_war_with = var:fh_mainland_taiping }
 }
 
 fh_taiping_ai_has_viable_bid = {

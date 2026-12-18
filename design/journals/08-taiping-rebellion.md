@@ -58,7 +58,7 @@ Use the same willingness score with a threshold of **8** to reflect the larger c
 
 | Expanded commitment | What Tungning actually delivers |
 | --- | --- |
-| **Supply two army depots** | Sign a six-month Goods Transfer treaty for 20 Artillery per week. Credit the first depot after three verified months and the second after six. |
+| **Supply two army depots** | Supply 20 Artillery per week for six months. Credit the first depot after three verified months and the second after six. |
 | **Hold the river approaches** | Detach a squadron of at least six combat ships from port for up to 12 months. Require a legal route to the agreed operating area; Taiping need not own a port. Apply −30% naval projection to Tungning and −20% unit supply consumption to Taiping while the escorts are in place. Recheck the reserved fleet, sea route, and port each month. No ordinary escort stacking or permanent donation substitute. |
 
 Show the costs before signing. Signing makes the aid actions available; it does not charge the treasury or deploy a fleet. Authorize artillery from signing and naval deployment once war begins, both within 12 months of signing. Track completed shipments and consecutive months of active naval aid. The southern cessions are earned only after both depot deliveries and **six consecutive months** of the squadron’s service while the recorded conflict is active. Short interruptions reset the service streak; the squadron’s 12-month clock starts on arrival and keeps running. The fleet can continue to help until that clock or war ends. If peace comes early or the commitments fail, settled recognition and any legal trade article stand, but no southern cession is owed. Optional entry into the war is additional support; it cannot substitute for either heavy commitment. Expanded aid can satisfy the ordinary Shanghai conditions after the first depot is supplied, with the same cap and no bonus stacking.
@@ -67,22 +67,19 @@ Show the costs before signing. Signing makes the aid actions available; it does 
 
 | Commitment | Requirement and cost | Effect |
 | --- | --- | --- |
-| **Supply the arsenals** | From signing, even during diplomatic maneuvers, send 10 or 20 Artillery per week by six-month Goods Transfer treaty. Tungning need not enter the war. The game checks treaty eligibility. Up to three ordinary dispatches. | Verified treaty deliveries grant +5% or +10% army offense and defense. Shipments refresh without stacking. |
+| **Supply the arsenals** | Send 10 or 20 Artillery weekly for 26 weeks. Prefer a Goods Transfer treaty; otherwise pay £18,200 or £36,400 upfront for direct procurement at base price. | +10% or +20% army offense. Only one shipment at a time. A direct order grants the combat benefit without creating market goods. |
 | **Commit a squadron** | Detach 3 or 6 combat ships from port for 6 or 12 months respectively. Tier I also permits donating one eligible combat ship permanently instead. | Escorts reduce Tungning’s naval projection by 15% or 30% and Taiping’s supply consumption by 10% or 20%. Loss of the route or ships ends these effects. |
 | **Back the Heavenly Kingdom** | Pledge at launch. If the original play still accepts backers and Tungning meets its involvement rules, offer to join the initiator with the normal risks of war. | Tungning can fight on the agreed front. Fleet commitments still require a separate detachment from port or an eligible donation. Do not enter a war by script after the play closes. |
 
 Credit for an existing deployment in the same war is deferred because Victoria 3 1.15.2 can crash at startup when it loads the naval mission check.
 
-The player authorizes each contribution. The AI commits only if it can meet the delivery conditions without going into default and if the aid can improve Taiping’s position. Check current routes and war sides before each delivery. Do not give cash, ships, or buffs for a pledge alone.
+Tungning may send artillery and offer Shanghai support independently throughout the open journal. Neither action requires a pact, a pledge or entry into the Qing war. Unsigned aid uses Tier I regardless of draft terms and cannot fulfill a later pledge. A signed pact uses the corresponding artillery or naval tier. War between Tungning and Taiping prevents the journal opening or closes it and ends support. Isolationism is not a separate veto on trade privileges.
 
 ## The Shanghai question
 
-Offer **The Shanghai Roads** if Taiping has a reachable position on the lower Yangtze and the Qing side still controls ordinary Shanghai (`p:xB01101` in `STATE_SUZHOU`). Use actual city ownership and inspect treaty-port enclaves separately. If a foreign power owns the city outright, or Taiping already controls it, skip the assault opportunity.
+Offer **The Shanghai Roads** once, regardless of prior shipments, fleet deployment, city control or other wars. Taiping can decline or guarantee the concessions for up to six months of +15% army offense (+30% with a signed Tier II naval commitment). This bonus is independent of artillery deliveries and ends when support closes.
 
-- **A guarantee to the foreign settlements:** With both arms delivered and naval help active, Taiping can accept written guarantees for existing concessions and keep the squadron on the approach to Shanghai proper. For up to six months, give its army **+15% offense** for the Shanghai campaign, including the artillery bonus and retaining its defense. Scope to the theater if supported; otherwise enable the country-wide modifier only during the opportunity and only if Taiping is fighting no other war, so it cannot help on another front. Aid still helps through the normal supply and fleet effects if Taiping refuses the guarantee.
-- **Keep the fleet clear:** Tungning can limit itself to existing aid without risking a dispute with the treaty powers. No Shanghai bonus or automatic change to their relations or intervention.
-
-End the theater effect when the opportunity, relevant aid, or original conflict ends. Even with full aid, Taiping must take the city through normal war and peace. Neither choice transfers treaty ports, compels neutrality, or opens a war against foreign powers. The fictional guarantee takes its cue from [Anson Burlingame’s 1862 dispatch on Shanghai and the treaty settlements](https://history.state.gov/historicaldocuments/frus1862/d671).
+Even with full aid, Taiping must take the city through normal war and peace. Neither choice transfers treaty ports, compels neutrality, or opens a war against foreign powers. The fictional guarantee takes its cue from [Anson Burlingame’s 1862 dispatch on Shanghai and the treaty settlements](https://history.state.gov/historicaldocuments/frus1862/d671).
 
 ## Collect the promises
 

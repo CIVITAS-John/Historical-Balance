@@ -1,6 +1,14 @@
-﻿fh_taiping_artillery_tier = {
+﻿# Freeze the tier of an order even if a draft changes or is signed later.
+fh_taiping_artillery_tier = {
 	value = 1
-	if = { limit = { fh_taiping_heavy_arms = yes } add = 1 }
+	if = {
+		limit = { has_variable = fh_taiping_dispatch_tier }
+		value = var:fh_taiping_dispatch_tier
+	}
+	else_if = {
+		limit = { has_variable = fh_taiping_pact_ratified fh_taiping_heavy_arms = yes }
+		add = 1
+	}
 }
 
 fh_taiping_arms_weekly_quantity = {
@@ -8,8 +16,16 @@ fh_taiping_arms_weekly_quantity = {
 	multiply = 10
 }
 
-# Shanghai raises total offense to 15% without removing artillery defense.
+# 26 weeks at the base price of £70 per unit.
+fh_taiping_order_cost = {
+	value = fh_taiping_arms_weekly_quantity
+	multiply = 1820
+}
+
 fh_taiping_shanghai_steps = {
-	value = 3
-	subtract = fh_taiping_artillery_tier
+	value = 1
+	if = {
+		limit = { has_variable = fh_taiping_pact_ratified fh_taiping_heavy_fleet = yes }
+		add = 1
+	}
 }

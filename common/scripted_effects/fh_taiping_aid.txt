@@ -58,42 +58,76 @@ fh_taiping_start_native_arms = {
 		limit = { exists = scope:fh_new_arms_treaty }
 		set_variable = { name = fh_taiping_arms_treaty value = scope:fh_new_arms_treaty }
 		scope:fh_new_arms_treaty = { save_scope_as = fh_taiping_dispatch }
-		fh_taiping_count_dispatch = yes
-		if = {
-			limit = { has_variable = fh_taiping_expanded }
-			set_variable = fh_taiping_native_arms_started
-			trigger_event = { id = fh_taiping_aid.2 days = 90 }
-		}
 		trigger_event = { id = fh_taiping_aid.1 days = 8 }
-		trigger_event = { id = fh_taiping_aid.3 days = 182 }
 	}
-}
-
-fh_taiping_count_dispatch = {
-	if = {
-		limit = { NOT = { has_variable = fh_taiping_arms_attempts } }
-		set_variable = { name = fh_taiping_arms_attempts value = 0 }
-	}
-	change_variable = { name = fh_taiping_arms_attempts add = 1 }
-	set_variable = { name = fh_taiping_arms_cooldown value = yes days = 182 }
 }
 
 fh_taiping_send_arms = {
 	if = {
 		limit = { fh_taiping_arms_can_send = yes }
 		if = {
-			limit = { fh_taiping_heavy_arms = yes }
-			fh_taiping_start_native_arms = { QUANTITY = 20 }
+			limit = { has_variable = fh_taiping_pact_ratified fh_taiping_heavy_arms = yes }
+			set_variable = { name = fh_taiping_dispatch_tier value = 2 }
 		}
-		else = { fh_taiping_start_native_arms = { QUANTITY = 10 } }
+		else = { set_variable = { name = fh_taiping_dispatch_tier value = 1 } }
+		set_variable = { name = fh_taiping_arms_cooldown value = yes days = 182 }
+		# Only a shipment against a signed pledge can earn pact concessions.
 		if = {
-			limit = { has_variable = fh_taiping_arms_treaty }
-			fh_show_journal_action_report = { EVENT = 24 }
+			limit = {
+				NAND = { has_variable = fh_taiping_pact_ratified has_variable = fh_taiping_pledge_arms }
+			}
+			set_variable = fh_taiping_voluntary_order
 		}
+		else = {
+			if = {
+				limit = { NOT = { has_variable = fh_taiping_arms_attempts } }
+				set_variable = { name = fh_taiping_arms_attempts value = 0 }
+			}
+			change_variable = { name = fh_taiping_arms_attempts add = 1 }
+		}
+		if = {
+			limit = { var:fh_taiping_dispatch_tier = 2 }
+			if = {
+				limit = { fh_taiping_heavy_arms_credible = yes }
+				fh_taiping_start_native_arms = { QUANTITY = 20 }
+			}
+		}
+		else_if = {
+			limit = { fh_taiping_arms_credible = yes }
+			fh_taiping_start_native_arms = { QUANTITY = 10 }
+		}
+		# A direct order pays for the same service without a market article.
+		if = {
+			limit = { NOT = { has_variable = fh_taiping_arms_treaty } }
+			add_treasury = { value = fh_taiping_order_cost multiply = -1 }
+			set_variable = fh_taiping_direct_order
+			if = {
+				limit = {
+					NOR = { has_variable = fh_taiping_expanded has_variable = fh_taiping_voluntary_order }
+				}
+				fh_taiping_record_arms_delivery = yes
+			}
+			fh_taiping_refresh_combat_aid = yes
+		}
+		if = {
+			limit = {
+				has_variable = fh_taiping_pact_ratified
+				has_variable = fh_taiping_expanded
+				has_variable = fh_taiping_authorization
+				NOT = { has_variable = fh_taiping_native_arms_started }
+			}
+			set_variable = fh_taiping_native_arms_started
+			trigger_event = { id = fh_taiping_aid.2 days = 90 }
+		}
+		trigger_event = { id = fh_taiping_aid.3 days = 182 }
+		fh_show_journal_action_report = { EVENT = 24 }
 	}
 }
 
-fh_taiping_stop_native_arms = {
+fh_taiping_stop_arms = {
+	remove_variable = fh_taiping_direct_order
+	remove_variable = fh_taiping_voluntary_order
+	remove_variable = fh_taiping_dispatch_tier
 	if = {
 		limit = { has_variable = fh_taiping_arms_treaty }
 		# Binding period is a minimum commitment, not automatic expiry.
@@ -314,8 +348,14 @@ fh_taiping_refresh_combat_aid = {
 	}
 	if = {
 		limit = {
-			has_variable = fh_taiping_native_delivery
-			fh_taiping_native_arms_running = yes
+			fh_taiping_support_open = yes
+			OR = {
+				has_variable = fh_taiping_direct_order
+				AND = {
+					has_variable = fh_taiping_native_delivery
+					fh_taiping_native_arms_running = yes
+				}
+			}
 		}
 		var:fh_mainland_taiping ?= {
 			if = {
@@ -340,7 +380,7 @@ fh_taiping_refresh_combat_aid = {
 
 fh_taiping_aid_refresh = {
 	if = {
-		limit = { fh_taiping_pact_unsettled = yes }
+		limit = { fh_taiping_support_open = yes }
 		# Native weekly checks handle interrupted deliveries. Don't tear up
 		# the treaty on a failed week; the scheduled expiry still closes it.
 		if = {
@@ -348,8 +388,7 @@ fh_taiping_aid_refresh = {
 				has_variable = fh_taiping_arms_treaty
 				NOT = { any_scope_treaty = { this = prev.var:fh_taiping_arms_treaty } }
 			}
-			remove_variable = fh_taiping_native_delivery
-			remove_variable = fh_taiping_arms_treaty
+			fh_taiping_stop_arms = yes
 		}
 		if = {
 			limit = {
@@ -375,7 +414,21 @@ fh_taiping_aid_monthly = {
 	# AI uses the same authorization and delivery checks as the buttons.
 	if = {
 		limit = { is_ai = yes has_variable = fh_taiping_pact_ratified in_default = no }
-		fh_taiping_send_arms = yes
+		if = {
+			limit = {
+				has_variable = fh_taiping_pledge_arms
+				trigger_if = {
+					limit = { has_variable = fh_taiping_expanded }
+					has_variable = fh_taiping_authorization
+					NOT = { has_variable = fh_taiping_native_arms_started }
+				}
+				trigger_else_if = {
+					limit = { has_variable = fh_taiping_arms_attempts }
+					var:fh_taiping_arms_attempts < 3
+				}
+			}
+			fh_taiping_send_arms = yes
+		}
 		if = {
 			limit = {
 				OR = {
@@ -405,7 +458,7 @@ fh_taiping_aid_monthly = {
 }
 
 fh_taiping_aid_cleanup = {
-	fh_taiping_stop_native_arms = yes
+	fh_taiping_stop_arms = yes
 	fh_taiping_clear_squadron = yes
 	remove_variable = fh_taiping_donation_service
 	remove_variable = fh_taiping_shanghai_window

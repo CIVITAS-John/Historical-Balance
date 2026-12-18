@@ -7,7 +7,7 @@ fh_taiping_aid.1 = {
 	trigger = {
 		fh_is_tungning_founder = yes
 		var:fh_taiping_arms_treaty ?= scope:fh_taiping_dispatch
-		fh_taiping_aid_pact_live = yes
+		fh_taiping_support_open = yes
 		has_variable = fh_taiping_arms_cooldown
 	}
 	immediate = {
@@ -16,7 +16,10 @@ fh_taiping_aid.1 = {
 			set_variable = fh_taiping_native_delivery
 			# Southern depots still require three and six months of deliveries.
 			if = {
-				limit = { NOT = { has_variable = fh_taiping_expanded } }
+				limit = {
+					has_variable = fh_taiping_pact_ratified
+					NOR = { has_variable = fh_taiping_expanded has_variable = fh_taiping_voluntary_order }
+				}
 				fh_taiping_record_arms_delivery = yes
 			}
 			fh_taiping_refresh_combat_aid = yes
@@ -30,8 +33,14 @@ fh_taiping_aid.2 = {
 	hidden = yes
 	trigger = {
 		fh_is_tungning_founder = yes
-		var:fh_taiping_arms_treaty ?= scope:fh_taiping_dispatch
-		fh_taiping_native_arms_running = yes
+		fh_taiping_support_open = yes
+		OR = {
+			has_variable = fh_taiping_direct_order
+			AND = {
+				var:fh_taiping_arms_treaty ?= scope:fh_taiping_dispatch
+				fh_taiping_native_arms_running = yes
+			}
+		}
 	}
 	immediate = { fh_taiping_record_arms_delivery = yes }
 }
@@ -41,18 +50,25 @@ fh_taiping_aid.3 = {
 	hidden = yes
 	trigger = {
 		fh_is_tungning_founder = yes
-		var:fh_taiping_arms_treaty ?= scope:fh_taiping_dispatch
+		OR = {
+			has_variable = fh_taiping_direct_order
+			var:fh_taiping_arms_treaty ?= scope:fh_taiping_dispatch
+		}
 	}
 	immediate = {
 		if = {
 			limit = {
 				has_variable = fh_taiping_expanded
 				var:fh_taiping_depots_supplied ?= 1
-				fh_taiping_native_arms_running = yes
+				fh_taiping_support_open = yes
+				OR = {
+					has_variable = fh_taiping_direct_order
+					fh_taiping_native_arms_running = yes
+				}
 			}
 			fh_taiping_record_arms_delivery = yes
 		}
-		fh_taiping_stop_native_arms = yes
+		fh_taiping_stop_arms = yes
 		fh_taiping_refresh_combat_aid = yes
 	}
 }

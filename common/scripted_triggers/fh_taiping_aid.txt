@@ -238,37 +238,27 @@ fh_taiping_wartime_pact = {
 	}
 }
 
-fh_taiping_arms_dispatch_due = {
-	fh_taiping_aid_pact_live = yes
-	has_variable = fh_taiping_pledge_arms
-	NOT = { has_variable = fh_taiping_arms_cooldown }
-	NOT = { has_variable = fh_taiping_arms_treaty }
-	trigger_if = {
-		limit = { has_variable = fh_taiping_expanded }
-		has_variable = fh_taiping_authorization
-		NOT = { has_variable = fh_taiping_native_arms_started }
-		trigger_if = {
-			limit = { has_variable = fh_taiping_depots_supplied }
-			var:fh_taiping_depots_supplied < 2
-		}
-	}
-	trigger_else_if = {
-		limit = { has_variable = fh_taiping_arms_attempts }
-		var:fh_taiping_arms_attempts < 3
+# Voluntary support follows the journal, not the terms of a draft or pact.
+fh_taiping_support_open = {
+	has_variable = fh_taiping_opened
+	var:fh_mainland_taiping ?= { is_country_alive = yes }
+	NOR = {
+		has_variable = fh_taiping_closed
+		has_variable = fh_taiping_aid_stopped
+		has_variable = fh_taiping_war_ending
+		has_war_with = var:fh_mainland_taiping
 	}
 }
 
 fh_taiping_arms_can_send = {
+	fh_taiping_support_open = yes
 	custom_tooltip = {
 		text = fh_taiping_supply_arsenals_ready
-		fh_taiping_arms_dispatch_due = yes
-	}
-	trigger_if = {
-		limit = { fh_taiping_heavy_arms = yes }
-		fh_taiping_heavy_arms_credible = yes
-	}
-	trigger_else = {
-		fh_taiping_arms_credible = yes
+		NOR = {
+			has_variable = fh_taiping_arms_cooldown
+			has_variable = fh_taiping_arms_treaty
+			has_variable = fh_taiping_direct_order
+		}
 	}
 }
 
@@ -298,56 +288,15 @@ fh_taiping_donation_can_send = {
 	fh_taiping_donation_credible = yes
 }
 
-fh_taiping_shanghai_qing_side = {
-	save_temporary_scope_as = fh_taiping_city_country
-	OR = {
-		this = global_var:fh_tungning_founder.var:fh_mainland_qing
-		global_var:fh_tungning_founder.var:fh_mainland_taiping_play ?= {
-			any_scope_target_ally = { this = scope:fh_taiping_city_country }
-		}
-	}
-}
-
 fh_taiping_shanghai_opportunity = {
-	fh_taiping_wartime_pact = yes
-	has_variable = fh_taiping_arms_delivered
-	OR = {
-		has_variable = fh_taiping_fleet_service
-		has_variable = fh_taiping_donation_service
-	}
-	fh_taiping_native_arms_running = yes
-	p:xB01101 ?= {
-		state = { is_treaty_port = no }
-		owner = { fh_taiping_shanghai_qing_side = yes }
-		controller = { fh_taiping_shanghai_qing_side = yes }
-	}
-	var:fh_mainland_taiping ?= {
-		has_military_reach = { target = p:xB01101.state min_reach = 0.2 }
-		any_scope_war = {
-			count = 1
-			always = yes
-		}
-		any_scope_state = {
-			is_treaty_port = no
-			fh_mainland_state_unoccupied = yes
-			OR = {
-				state_region = s:STATE_NANJING
-				state_region = s:STATE_SOUTHERN_ANHUI
-				state_region = s:STATE_JIANGXI
-				state_region = s:STATE_JIANGSU
-				state_region = s:STATE_ZHEJIANG
-				state_region = s:STATE_SUZHOU
-			}
-		}
-	}
-	fh_taiping_fleet_route = yes
+	fh_taiping_support_open = yes
 }
 
 # The native weekly fulfillment check freezes an article after repeated
 # contraventions. Requiring zero from either party excludes frozen articles
 # and avoids crediting a shipment that is already failing.
 fh_taiping_native_arms_running = {
-	fh_taiping_aid_pact_live = yes
+	fh_taiping_support_open = yes
 	any_scope_treaty = {
 		this = prev.var:fh_taiping_arms_treaty
 		binds = prev.var:fh_mainland_taiping

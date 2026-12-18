@@ -1,7 +1,7 @@
 ﻿fh_taiping_supply_arsenals = {
 	name = fh_taiping_supply_arsenals
 	desc = fh_taiping_supply_arsenals_desc
-	visible = { has_variable = fh_taiping_pact_ratified has_variable = fh_taiping_pledge_arms }
+	visible = { fh_taiping_support_open = yes }
 	possible = { fh_taiping_arms_can_send = yes }
 	selected = {
 		OR = {
@@ -74,7 +74,7 @@ fh_taiping_shanghai_roads = {
 	name = fh_taiping_shanghai_roads
 	desc = fh_taiping_shanghai_roads_desc
 	visible = {
-		has_variable = fh_taiping_pact_ratified
+		fh_taiping_support_open = yes
 		NOT = { has_variable = fh_taiping_shanghai_offered }
 	}
 	possible = {

@@ -14,9 +14,25 @@ fh_taiping_recipient_check_aid = {
 			global_var:fh_tungning_founder ?= {
 				is_country_alive = yes
 				var:fh_mainland_taiping ?= prev
-				fh_taiping_aid_pact_live = yes
+				fh_taiping_support_open = yes
 			}
 		}
 	}
 	effect = { fh_taiping_clear_recipient_aid = yes }
+}
+
+on_diplo_play_war_start = {
+	on_actions = { fh_taiping_check_hostilities }
+}
+
+fh_taiping_check_hostilities = {
+	trigger = {
+		global_var:fh_tungning_founder ?= {
+			has_journal_entry = fh_je_taiping_rebellion
+			has_war_with = var:fh_mainland_taiping
+		}
+	}
+	effect = {
+		global_var:fh_tungning_founder = { fh_taiping_close = yes }
+	}
 }

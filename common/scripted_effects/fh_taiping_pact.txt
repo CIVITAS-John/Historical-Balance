@@ -2,6 +2,7 @@
 	if = {
 		limit = {
 			fh_is_tungning_founder = yes
+			NOT = { has_war_with = var:fh_mainland_taiping }
 			NOT = { has_variable = fh_taiping_opened }
 		}
 		set_variable = fh_taiping_opened
@@ -277,10 +278,7 @@ fh_taiping_close = {
 
 fh_taiping_stop_aid = {
 	if = {
-		limit = {
-			has_variable = fh_taiping_pact_ratified
-			NOT = { has_variable = fh_taiping_aid_stopped }
-		}
+		limit = { NOT = { has_variable = fh_taiping_aid_stopped } }
 		set_variable = fh_taiping_aid_stopped
 		fh_taiping_aid_cleanup = yes
 	}
@@ -312,6 +310,10 @@ fh_taiping_review = {
 			fh_taiping_end_offer = { RESULT = 2 }
 		}
 		if = {
+			limit = { has_war_with = var:fh_mainland_taiping }
+			fh_taiping_close = yes
+		}
+		else_if = {
 			limit = {
 				fh_taiping_conflict_active = no
 				NOR = {
@@ -327,10 +329,7 @@ fh_taiping_review = {
 			else = { fh_taiping_close = yes }
 		}
 		else_if = {
-			limit = {
-				has_variable = fh_taiping_pact_ratified
-				fh_taiping_conflict_active = yes
-			}
+			limit = { fh_taiping_support_open = yes }
 			fh_taiping_aid_refresh = yes
 			fh_taiping_activate_trade = yes
 		}

@@ -105,12 +105,10 @@ fh_taiping_settlement_partners_at_peace = {
 
 fh_taiping_trade_conditions = {
 	fh_taiping_settlement_partners_at_peace = yes
-	country_has_isolationism = no
 	is_junior_in_customs_union = no
 	NOT = { market ?= var:fh_mainland_taiping.market }
 	NOT = { has_diplomatic_pact = { who = var:fh_mainland_taiping type = embargo is_initiator = yes } }
 	var:fh_mainland_taiping ?= {
-		country_has_isolationism = no
 		is_junior_in_customs_union = no
 		NOT = { has_diplomatic_pact = { who = prev type = embargo is_initiator = yes } }
 	}
