@@ -1,0 +1,26 @@
+﻿fh_rebellion_front = {
+	OR = {
+		is_diplomatic_play_type = dp_taiping_rebellion
+		is_diplomatic_play_type = dp_fh_chinese_civil_war
+	}
+}
+
+fh_rebellion_principal = {
+	OR = { c:CHI ?= this c:TPG ?= this }
+}
+
+fh_rebellion_combatant = {
+	OR = { fh_rebellion_principal = yes fh_is_tungning_founder = yes }
+	any_scope_war = { diplomatic_play ?= { fh_rebellion_front = yes } }
+}
+
+# Region scope, after the last ordinary holding was lost. Check the
+# recipient rather than has_war_with: peace may already have taken effect.
+fh_rebellion_transferred_region = {
+	any_scope_state = {
+		is_treaty_port = no
+		owner ?= {
+			OR = { fh_rebellion_principal = yes fh_is_tungning_founder = yes }
+		}
+	}
+}

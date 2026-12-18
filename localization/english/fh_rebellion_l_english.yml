@@ -1,0 +1,11 @@
+﻿l_english:
+ fh_provincial_recovery: "Provincial Reinforcements"
+ fh_rebellion_campaign: "War Across the Provinces"
+ fh_provincial_recovery_tt: "Each lost region calls up the remaining conscript reserves and extends #bold Provincial Reinforcements#! by #v 3 months#!. Army Offense and Defense rise by #positive_value 10%#! each, regardless of how many regions fall."
+ fh_rebellion.5.t: "The Xiang Army"
+ fh_rebellion.5.zeng: "Zeng Guofan’s dispatch from Hunan asks for leave to recruit by district. A captain who knows the fathers of his men, he writes, will have less trouble finding the sons when the drums sound. The court has agreed to let the provincial gentry collect the money and the captains choose their men."
+ fh_rebellion.5.d: "The news of defeat has reached the gentry before the official couriers. In Hunan, men who once met to mark examination papers now draw up lists of recruits. Officers are to answer for the men they bring from their own districts, and the district treasuries for their pay. The Qing court has put its seal to the arrangement."
+ fh_rebellion.5.a: "The provinces will raise their own armies."
+ fh_rebellion.6.t: "The Heavenly Muster"
+ fh_rebellion.6.d: "A retreating column brought the seals of the lost administration into camp. By morning the Heavenly Kingdom’s clerks had opened the surviving household registers. Each congregation must send men to the ranks and leave sufficient hands to carry rice to the front."
+ fh_rebellion.6.a: "The muster rolls grow longer."

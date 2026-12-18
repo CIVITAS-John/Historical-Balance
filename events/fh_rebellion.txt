@@ -1,0 +1,137 @@
+﻿namespace = fh_rebellion
+
+# Let the post-secession states, law modifiers and inherited units settle.
+# Only the launch queues this pass; a loaded campaign does not replay it.
+fh_rebellion.1 = {
+	type = country_event
+	hidden = yes
+	trigger = { has_variable = fh_muster_pending }
+	immediate = {
+		if = {
+			limit = { any_diplomatic_play = { fh_mainland_taiping_rebellion = yes } }
+			c:CHI ?= { every_scope_state = { fh_taiping_muster_levies = yes } }
+			every_scope_state = { fh_taiping_muster_levies = yes }
+			fh_taiping_ready_armies = yes
+			trigger_event = { id = fh_rebellion.7 days = 1 }
+		}
+	}
+}
+
+# Power projection may still be cached on the day of the second muster.
+fh_rebellion.7 = {
+	type = country_event
+	hidden = yes
+	trigger = { has_variable = fh_muster_pending }
+	immediate = {
+		remove_variable = fh_muster_pending
+		if = {
+			limit = { any_diplomatic_play = { fh_mainland_taiping_rebellion = yes } }
+			global_var:fh_tungning_founder ?= {
+				if = {
+					limit = {
+						var:fh_mainland_taiping ?= root
+						has_variable = fh_mainland_taiping_snapshot
+						NOT = { has_variable = fh_taiping_opening_ratio }
+					}
+					if = {
+						limit = { c:CHI = { army_power_projection > 0 } }
+						set_variable = {
+							name = fh_taiping_opening_ratio
+							value = { value = root.army_power_projection divide = c:CHI.army_power_projection }
+						}
+					}
+					else_if = {
+						limit = { root = { army_power_projection > 0 } }
+						set_variable = { name = fh_taiping_opening_ratio value = 1.5 }
+					}
+					fh_mainland_refresh = yes
+					if = {
+						limit = { has_variable = fh_audience_after_muster }
+						remove_variable = fh_audience_after_muster
+						fh_taiping_request_audience = yes
+					}
+				}
+			}
+		}
+	}
+}
+
+# A single running clock consumes one quarter per loss. More losses add time,
+# never a second modifier or a second clock.
+fh_rebellion.2 = {
+	type = country_event
+	hidden = yes
+	trigger = { has_variable = fh_recovery_quarters }
+	immediate = {
+		change_variable = { name = fh_recovery_quarters subtract = 1 }
+		if = {
+			limit = { var:fh_recovery_quarters > 0 }
+			trigger_event = { id = fh_rebellion.2 months = 3 }
+		}
+		else = {
+			remove_variable = fh_recovery_quarters
+			remove_modifier = fh_provincial_recovery
+		}
+	}
+}
+
+# Batch simultaneous losses until the state transfers have finished.
+fh_rebellion.3 = {
+	type = country_event
+	hidden = yes
+	trigger = { has_variable = fh_recovery_muster_pending }
+	immediate = {
+		remove_variable = fh_recovery_muster_pending
+		if = {
+			limit = {
+				is_country_alive = yes
+				any_scope_state = { is_treaty_port = no }
+				NOT = { has_variable = fh_emergency_army_formed }
+			}
+			fh_rebellion_raise_provincial_army = yes
+		}
+		every_scope_state = { fh_taiping_muster_levies = yes }
+	}
+}
+
+fh_rebellion.4 = {
+	type = country_event
+	hidden = yes
+	immediate = { fh_rebellion_refresh = yes }
+}
+
+fh_rebellion.5 = {
+	type = country_event
+	placement = root
+	title = fh_rebellion.5.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { c:CHI ?= { any_scope_character = { has_template = chi_general_zeng_guofan } } }
+				desc = fh_rebellion.5.zeng
+			}
+			desc = fh_rebellion.5.d
+		}
+	}
+	event_image = { texture = "gfx/event_pictures/fictional_history/qing_archives.dds" }
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	duration = 1
+	option = {
+		name = fh_rebellion.5.a
+		custom_tooltip = fh_provincial_recovery_tt
+	}
+}
+
+fh_rebellion.6 = {
+	type = country_event
+	placement = root
+	title = fh_rebellion.6.t
+	desc = fh_rebellion.6.d
+	event_image = { texture = "gfx/event_pictures/fictional_history/taiping_envoys.dds" }
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	duration = 1
+	option = {
+		name = fh_rebellion.6.a
+		custom_tooltip = fh_provincial_recovery_tt
+	}
+}

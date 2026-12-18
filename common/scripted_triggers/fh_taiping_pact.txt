@@ -5,6 +5,7 @@
 }
 
 fh_taiping_can_open_audience = {
+	NOT = { var:fh_mainland_taiping ?= { has_variable = fh_muster_pending } }
 	fh_is_tungning_founder = yes
 	has_variable = fh_mainland_claim_reasserted
 	NOT = { has_variable = fh_taiping_opened }
@@ -36,6 +37,7 @@ fh_taiping_ai_has_viable_bid = {
 }
 
 fh_taiping_can_prepare = {
+	NOT = { var:fh_mainland_taiping ?= { has_variable = fh_muster_pending } }
 	fh_is_tungning_founder = yes
 	has_variable = fh_taiping_opened
 	has_variable = fh_mainland_claim_reasserted

@@ -82,11 +82,15 @@ fh_mainland_owned_foothold_state = {
 	}
 }
 
+# State control can remain with the owner during a partial occupation.
+fh_registration_state_secure = {
+	fh_mainland_state_unoccupied = yes
+	NOT = { any_province = { controller ?= { has_war_with = prev.owner } } }
+}
+
 fh_mainland_registration_candidate = {
 	fh_mainland_owned_foothold_state = yes
-	state_region = {
-		NOT = { any_scope_state = { is_treaty_port = no fh_mainland_state_unoccupied = no } }
-	}
+	fh_registration_state_secure = yes
 }
 
 fh_mainland_foothold_leader_state = {

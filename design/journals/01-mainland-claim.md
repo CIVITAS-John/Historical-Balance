@@ -11,7 +11,7 @@ The memorials laid before Zheng Wenhai still speak in the name of Great Ming. Th
 
 ## Mainland foothold
 
-The objectives are **Fujian**, **Western Guangdong**, and **Zhejiang**. Check each Victoria 3 state region separately.
+A foothold can be any of the ten coastal core regions (Fujian, Western Guangdong, Zhejiang, Eastern Guangdong, Suzhou, Jiangsu, Shandong, Zhili, Beijing, Shengjing) or **Nanjing**. This does not expand the list of diplomatic claims. Check each Victoria 3 state region separately.
 
 - **Counts:** Tungning directly owns all land in the region apart from treaty-port enclaves. It must own ordinary land in the region.
 - **Exempt:** Actual treaty-port enclaves can remain in foreign hands. A designated port province held as ordinary territory is still required.

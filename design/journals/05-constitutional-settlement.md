@@ -27,11 +27,16 @@ Each mandate runs from **0 to 400**. Sum monthly drift before applying it. There
 
 | Mainland reach | Ming mandate each month |
 | --- | ---: |
-| One qualifying coastal region | +1 |
-| A coastal region and at least one other fully held core region | +2 |
-| A coastal region and either at least four other fully held core regions or directly held Nanjing or Beijing | +3 |
+| One fully owned mainland core | +1 |
+| Two fully owned mainland cores | +2 |
+| Four fully owned mainland cores | +3 |
+| Nanjing | +4 |
+| Beijing | +5 |
+| Both imperial capitals | +6 |
 
-Count inland reach from the [reunification core](07-reunification-of-china.md#opening-and-progress), excluding Fujian, Guangdong, and Zhejiang. Use the same direct ownership and treaty-port rules. Chartered subjects and occupations do not count. The court loses **8 points each month** it does not directly hold ordinary Taiwan under the same ownership rule or Taiwan is under enemy occupation. The Taiwan penalty applies even at maximum mainland reach.
+While campaigning after reassertion, taking Beijing (+30), Nanjing (+20), and holding both together (+40) each give a separate choice between Ming and Zheng support. Each fires once, including on refresh of an older campaign. Retaking a lost seat cannot repeat the award.
+
+Count all regions of the [reunification core](07-reunification-of-china.md#opening-and-progress), even without a southeastern foothold. Use the same direct ownership and treaty-port rules. Chartered subjects and occupations do not count. The court loses **8 points each month** it does not directly hold ordinary Taiwan under the same ownership rule or Taiwan is under enemy occupation. The Taiwan penalty applies even at maximum mainland reach.
 
 - **While the faith debate is active:** Add +1 if the ancestral side leads the bar and has nominated Confucianism; subtract 1 if the Christian side leads with a Christian nomination and the Catholic Missions are in government. During the settlement audience, use the frozen bar and nominations until the court acts. A tie, no leading nomination, or an interrupted debate gives no drift. This measures support for the rites in the proposed constitution; it changes neither official faith nor Devout identity.
 - **After the faith debate:** Add +2 under a settled Confucian court or +1 under a settled Mahayana court. Under a settled Catholic or Protestant court, subtract 1 only if State Religion is in force; a church settlement under Freedom of Conscience or Total Separation has no penalty. If a later native law changes the official religion away from the settled faith, stop using that outcome’s drift. No faith can block restoration.

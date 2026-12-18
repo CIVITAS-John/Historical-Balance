@@ -1,0 +1,105 @@
+﻿# Country scope. The initial snapshot comes after secession. Track ordinary
+# holdings by region, since the engine can replace the state during a merger.
+fh_rebellion_refresh = {
+	if = {
+		limit = { has_modifier = fh_rebellion_campaign fh_rebellion_principal = yes }
+		save_temporary_scope_as = fh_defender
+		every_in_list = {
+			variable = fh_defended_regions
+			limit = {
+				NOT = { any_scope_state = { is_treaty_port = no owner = scope:fh_defender } }
+				fh_rebellion_transferred_region = yes
+			}
+			scope:fh_defender = { fh_rebellion_lose_region = yes }
+		}
+		clear_variable_list = fh_defended_regions
+	}
+	if = {
+		limit = { fh_rebellion_combatant = yes }
+		if = {
+			limit = { NOT = { has_modifier = fh_rebellion_campaign } }
+			add_modifier = { name = fh_rebellion_campaign }
+		}
+		if = {
+			limit = { fh_rebellion_principal = yes }
+			every_scope_state = {
+				limit = { is_treaty_port = no }
+				state_region = { save_temporary_scope_as = fh_region_changed }
+				owner = { fh_rebellion_check_region = yes }
+			}
+		}
+	}
+	else_if = {
+		limit = { has_modifier = fh_rebellion_campaign }
+		remove_modifier = fh_rebellion_campaign
+	}
+}
+
+fh_rebellion_check_region = {
+	if = {
+		limit = { has_modifier = fh_rebellion_campaign }
+		save_temporary_scope_as = fh_defender
+		if = {
+			limit = {
+				scope:fh_region_changed = {
+					any_scope_state = { is_treaty_port = no owner = scope:fh_defender }
+				}
+				NOT = { any_in_list = { variable = fh_defended_regions this = scope:fh_region_changed } }
+			}
+			add_to_variable_list = { name = fh_defended_regions target = scope:fh_region_changed }
+		}
+		else_if = {
+			limit = {
+				any_in_list = { variable = fh_defended_regions this = scope:fh_region_changed }
+				scope:fh_region_changed = {
+					NOT = { any_scope_state = { is_treaty_port = no owner = scope:fh_defender } }
+				}
+			}
+			remove_list_variable = { name = fh_defended_regions target = scope:fh_region_changed }
+			if = {
+				limit = { scope:fh_region_changed = { fh_rebellion_transferred_region = yes } }
+				fh_rebellion_lose_region = yes
+			}
+		}
+	}
+}
+
+fh_rebellion_lose_region = {
+	if = {
+		limit = { has_variable = fh_recovery_quarters }
+		change_variable = { name = fh_recovery_quarters add = 1 }
+	}
+	else = {
+		set_variable = { name = fh_recovery_quarters value = 1 }
+		add_modifier = { name = fh_provincial_recovery }
+		trigger_event = { id = fh_rebellion.2 months = 3 }
+	}
+	if = {
+		limit = { NOT = { has_variable = fh_recovery_muster_pending } }
+		set_variable = fh_recovery_muster_pending
+		trigger_event = { id = fh_rebellion.3 days = 1 }
+	}
+}
+
+# Wait for all peace transfers before announcing the first response. An
+# annexed country has no remaining administration to raise a provincial army.
+fh_rebellion_raise_provincial_army = {
+	set_variable = fh_emergency_army_formed
+	if = {
+		limit = { c:CHI ?= this }
+		if = {
+			limit = {
+				game_date >= 1851.1.1
+				game_date <= 1870.1.1
+				NOT = { is_template_used = chi_general_zeng_guofan }
+			}
+			create_character = { template = chi_general_zeng_guofan is_general = yes }
+		}
+		trigger_event = { id = fh_rebellion.5 popup = yes }
+		global_var:fh_tungning_founder ?= { trigger_event = { id = fh_rebellion.5 popup = yes } }
+	}
+	else = {
+		trigger_event = { id = fh_rebellion.6 popup = yes }
+		global_var:fh_tungning_founder ?= { trigger_event = { id = fh_rebellion.6 popup = yes } }
+	}
+}

@@ -41,6 +41,7 @@ fh_taiping_levy_army = {
 	owner = {
 		create_military_formation = {
 			type = army
+			save_scope_as = fh_new_levy_army
 			hq_region = scope:fh_levy_state.region
 			combat_unit = {
 				type = unit_type:combat_unit_type_irregular_infantry
@@ -49,5 +50,26 @@ fh_taiping_levy_army = {
 				count = $COUNT$
 			}
 		}
+		# Raise the new reserve formation, not Qing's entire standing army.
+		# A final peace loss still allocates slots without mobilizing at peace.
+		if = {
+			limit = {
+				OR = {
+					any_diplomatic_play = { fh_mainland_taiping_rebellion = yes }
+					fh_rebellion_combatant = yes
+				}
+			}
+			scope:fh_new_levy_army ?= { fully_mobilize_army = yes }
+		}
+	}
+}
+
+fh_taiping_ready_armies = {
+	every_military_formation = {
+		if = {
+			limit = { is_army = yes }
+			fully_mobilize_army = yes
+		}
+		add_organization = { value = 100 subtract = organization }
 	}
 }

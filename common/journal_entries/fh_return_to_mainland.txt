@@ -60,8 +60,12 @@
 					custom_tooltip_no_bullet = fh_foothold_map_leader
 				}
 				if = {
-					limit = { fh_mainland_state_unoccupied = no }
+					limit = { fh_registration_state_secure = no }
 					custom_tooltip_no_bullet = fh_foothold_map_occupied
+				}
+				else_if = {
+					limit = { fh_mainland_owned_foothold_state = no }
+					custom_tooltip_no_bullet = fh_foothold_map_split
 				}
 				else_if = {
 					limit = { is_incorporated = yes }

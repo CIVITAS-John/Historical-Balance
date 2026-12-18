@@ -1,0 +1,19 @@
+﻿# Keep vanilla's identity, hostility effects and journal cleanup, including on old saves.
+REPLACE:taiping_taiping_rebellion = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_war_support_casualties_mult = -0.75
+	state_radicalism_increases_violent_hostility_mult = 0.05
+	state_radicalism_increases_cultural_erasure_mult = 0.05
+	state_radicalism_increases_open_prejudice_mult = 0.05
+}
+
+fh_provincial_recovery = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	unit_army_offense_mult = 0.10
+	unit_army_defense_mult = 0.10
+}
+
+fh_rebellion_campaign = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	unit_devastation_mult = 0.25
+}

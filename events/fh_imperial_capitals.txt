@@ -4,7 +4,15 @@ fh_imperial_capitals.1 = {
 	type = country_event
 	placement = root
 	title = fh_imperial_capitals.1.t
-	desc = fh_imperial_capitals.1.d
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { has_variable = fh_taiping_pact_ratified }
+				desc = fh_imperial_capitals.1.pact
+			}
+			desc = fh_imperial_capitals.1.d
+		}
+	}
 	event_image = { texture = "gfx/event_pictures/fictional_history/tungning_audience.dds" }
 	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 	duration = 1

@@ -1,23 +1,4 @@
-﻿on_diplomatic_play_started = {
-	on_actions = { fh_banner_precedence_taiping_started }
-}
-
-fh_banner_precedence_taiping_started = {
-	trigger = {
-		is_diplomatic_play_type = dp_taiping_rebellion
-		scope:target ?= { c:CHI ?= this }
-	}
-	effect = {
-		scope:target = {
-			set_variable = fh_banner_precedence_removed
-			active_law:lawgroup_citizenship ?= {
-				fh_remove_law_amendment = { AMENDMENT = amendment_fh_banner_precedence }
-			}
-		}
-	}
-}
-
-on_state_owner_change = {
+﻿on_state_owner_change = {
 	on_actions = { fh_coastal_registers_formosa_changed }
 }
 

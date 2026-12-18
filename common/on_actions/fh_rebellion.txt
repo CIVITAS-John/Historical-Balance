@@ -1,0 +1,65 @@
+﻿on_diplo_play_war_start = {
+	on_actions = { fh_rebellion_front_changed }
+}
+
+on_won_war = { on_actions = { fh_rebellion_leave_front } }
+on_lost_war = { on_actions = { fh_rebellion_leave_front } }
+on_inconclusive_war = { on_actions = { fh_rebellion_leave_front } }
+
+fh_rebellion_leave_front = {
+	trigger = {
+		has_modifier = fh_rebellion_campaign
+		scope:diplomatic_play ?= { fh_rebellion_front = yes }
+	}
+	effect = { trigger_event = { id = fh_rebellion.4 days = 1 } }
+}
+
+# Recheck after native war membership and final peace transfers settle.
+fh_rebellion_front_changed = {
+	trigger = { fh_rebellion_front = yes }
+	effect = {
+		c:CHI ?= { trigger_event = { id = fh_rebellion.4 days = 1 } }
+		c:TPG ?= { trigger_event = { id = fh_rebellion.4 days = 1 } }
+		global_var:fh_tungning_founder ?= { trigger_event = { id = fh_rebellion.4 days = 1 } }
+	}
+}
+
+# Catch up active saves, late entrants, separate peace and merged states.
+on_monthly_pulse_country = {
+	on_actions = { fh_rebellion_update_country }
+}
+
+fh_rebellion_update_country = {
+	trigger = {
+		OR = {
+			fh_rebellion_principal = yes
+			fh_is_tungning_founder = yes
+			has_modifier = fh_rebellion_campaign
+		}
+	}
+	effect = { fh_rebellion_refresh = yes }
+}
+
+on_state_owner_change = {
+	on_actions = { fh_rebellion_land_changed }
+}
+
+on_state_created = {
+	on_actions = { fh_rebellion_land_changed }
+}
+
+# Check the recorded holdings, not wargoal callbacks: timer enforcement
+# and peace can report the same transfer twice.
+fh_rebellion_land_changed = {
+	trigger = {
+		OR = {
+			c:CHI ?= { has_modifier = fh_rebellion_campaign }
+			c:TPG ?= { has_modifier = fh_rebellion_campaign }
+		}
+	}
+	effect = {
+		state_region = { save_temporary_scope_as = fh_region_changed }
+		c:CHI ?= { fh_rebellion_check_region = yes }
+		c:TPG ?= { fh_rebellion_check_region = yes }
+	}
+}

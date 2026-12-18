@@ -1,6 +1,7 @@
 ﻿l_english:
  fh_imperial_capitals.1.t: "The Gates of Beijing"
  fh_imperial_capitals.1.d: "The keys to the gates have been laid out on a square of yellow silk. The clerk who brought them has one question before he sets off again for the north. Whose name shall he enter on the receipt?"
+ fh_imperial_capitals.1.pact: "When our envoys bargained with the Heavenly Kingdom, they brought a chart of the southern coast. Today the courier from Beijing has spread that very chart across the council table, blank side up. He sets the keys to the northern gates on it and asks in whose name he should write the receipt."
  fh_imperial_capitals.1.ming: "Receive them in trust for the House of Zhu."
  fh_imperial_capitals.1.ming_tt: "Ming mandate: #positive_value +30#!."
  fh_imperial_capitals.1.zheng: "The House of Zheng won these keys."
