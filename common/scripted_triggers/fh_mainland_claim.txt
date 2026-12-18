@@ -19,12 +19,16 @@ fh_mainland_debate_active = {
 	}
 }
 
-fh_mainland_has_foothold = {
+fh_mainland_has_southeast_coast = {
 	OR = {
 		fh_owns_mainland_foothold = { REGION = STATE_FUJIAN }
 		fh_owns_mainland_foothold = { REGION = STATE_GUANGDONG }
 		fh_owns_mainland_foothold = { REGION = STATE_ZHEJIANG }
 	}
+}
+
+fh_mainland_has_foothold = {
+	any_scope_state = { fh_mainland_owned_foothold_state = yes }
 }
 
 fh_mainland_ai_public_challenge = {

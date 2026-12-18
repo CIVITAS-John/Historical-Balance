@@ -39,11 +39,7 @@ fh_mainland_integration_severe = {
 }
 
 fh_mainland_integration_priority = {
-	OR = {
-		fh_mainland_coast_state = yes
-		state_region = s:STATE_NANJING
-		state_region = s:STATE_BEIJING
-	}
+	state_region = { fh_mainland_registration_region = yes }
 }
 
 fh_mainland_integration_ai_commissioners = {

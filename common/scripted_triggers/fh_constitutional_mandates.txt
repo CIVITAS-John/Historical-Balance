@@ -78,10 +78,9 @@ fh_constitution_voting_law = {
 	}
 }
 
-# The Ming court counts JE07's inland core, but never its chartered subjects.
-fh_constitution_owned_inland_region = {
+# The Ming court counts JE07's entire core, but never its chartered subjects.
+fh_constitution_owned_core_region = {
 	fh_mainland_core_region = yes
-	fh_reunification_coastal_region = no
 	fh_mainland_region_directly_owned_by = { OWNER = global_var:fh_tungning_founder }
 }
 

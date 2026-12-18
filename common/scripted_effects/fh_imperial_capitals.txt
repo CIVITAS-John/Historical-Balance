@@ -1,0 +1,50 @@
+﻿# Ownership changes and monthly refreshes also catch saves that already hold a seat.
+fh_review_imperial_capitals = {
+	if = {
+		limit = {
+			fh_constitution_campaigning = yes
+			fh_constitution_ming_unlocked = yes
+			NOR = {
+				has_variable = fh_taiping_fork_pending
+				has_variable = fh_mainland_claim_abandoned
+				has_variable = fh_two_capitals_heard
+			}
+		}
+		if = {
+			limit = {
+				NOT = { has_variable = fh_beijing_heard }
+				fh_owns_mainland_foothold = { REGION = STATE_BEIJING }
+			}
+			set_variable = fh_beijing_heard
+			trigger_event = { id = fh_imperial_capitals.1 popup = yes }
+		}
+		if = {
+			limit = {
+				NOT = { has_variable = fh_nanjing_heard }
+				fh_owns_mainland_foothold = { REGION = STATE_NANJING }
+			}
+			set_variable = fh_nanjing_heard
+			trigger_event = { id = fh_imperial_capitals.2 popup = yes }
+		}
+		if = {
+			limit = {
+				has_variable = fh_beijing_heard
+				has_variable = fh_nanjing_heard
+				fh_owns_mainland_foothold = { REGION = STATE_BEIJING }
+				fh_owns_mainland_foothold = { REGION = STATE_NANJING }
+			}
+			set_variable = fh_two_capitals_heard
+			trigger_event = { id = fh_imperial_capitals.3 popup = yes }
+		}
+	}
+}
+
+fh_capital_endorsement = {
+	if = {
+		limit = { fh_constitution_campaigning = yes fh_constitution_ming_unlocked = yes }
+		fh_constitution_read_mandates = yes
+		change_variable = { name = $MANDATE$ add = $POINTS$ }
+		fh_constitution_write_mandates = yes
+		fh_constitution_review = yes
+	}
+}

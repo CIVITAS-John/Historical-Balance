@@ -89,6 +89,7 @@ fh_mainland_refresh = {
 			fh_taiping_request_audience = yes
 		}
 		fh_refresh_reunification_opening = yes
+		fh_review_imperial_capitals = yes
 	}
 }
 
@@ -249,6 +250,7 @@ fh_mainland_reassert = {
 		fh_mainland_open_foothold = yes
 		fh_constitution_try_open = yes
 		fh_refresh_reunification_opening = yes
+		fh_review_imperial_capitals = yes
 		fh_mainland_claim_radicals = { VALUE = fh_mainland_remove_large_radicals }
 		if = {
 			limit = { always = $PUBLIC$ }

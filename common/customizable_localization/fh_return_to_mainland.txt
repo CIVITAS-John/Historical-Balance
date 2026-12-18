@@ -3,16 +3,48 @@
 	random_valid = no
 
 	text = {
-		trigger = { fh_mainland_foothold_leader = 1 }
+		trigger = { any_scope_state = { state_region = s:STATE_FUJIAN fh_mainland_foothold_leader_state = yes } }
 		localization_key = fh_mainland_leader_fujian
 	}
 	text = {
-		trigger = { fh_mainland_foothold_leader = 2 }
+		trigger = { any_scope_state = { state_region = s:STATE_GUANGDONG fh_mainland_foothold_leader_state = yes } }
 		localization_key = fh_mainland_leader_guangdong
 	}
 	text = {
-		trigger = { fh_mainland_foothold_leader = 3 }
+		trigger = { any_scope_state = { state_region = s:STATE_ZHEJIANG fh_mainland_foothold_leader_state = yes } }
 		localization_key = fh_mainland_leader_zhejiang
+	}
+	text = {
+		trigger = { any_scope_state = { state_region = s:STATE_SHAOZHOU fh_mainland_foothold_leader_state = yes } }
+		localization_key = fh_mainland_leader_shaozhou
+	}
+	text = {
+		trigger = { any_scope_state = { state_region = s:STATE_SUZHOU fh_mainland_foothold_leader_state = yes } }
+		localization_key = fh_mainland_leader_suzhou
+	}
+	text = {
+		trigger = { any_scope_state = { state_region = s:STATE_JIANGSU fh_mainland_foothold_leader_state = yes } }
+		localization_key = fh_mainland_leader_jiangsu
+	}
+	text = {
+		trigger = { any_scope_state = { state_region = s:STATE_SHANDONG fh_mainland_foothold_leader_state = yes } }
+		localization_key = fh_mainland_leader_shandong
+	}
+	text = {
+		trigger = { any_scope_state = { state_region = s:STATE_ZHILI fh_mainland_foothold_leader_state = yes } }
+		localization_key = fh_mainland_leader_zhili
+	}
+	text = {
+		trigger = { any_scope_state = { state_region = s:STATE_BEIJING fh_mainland_foothold_leader_state = yes } }
+		localization_key = fh_mainland_leader_beijing
+	}
+	text = {
+		trigger = { any_scope_state = { state_region = s:STATE_SHENGJING fh_mainland_foothold_leader_state = yes } }
+		localization_key = fh_mainland_leader_shengjing
+	}
+	text = {
+		trigger = { any_scope_state = { state_region = s:STATE_NANJING fh_mainland_foothold_leader_state = yes } }
+		localization_key = fh_mainland_leader_nanjing
 	}
 	text = { localization_key = fh_mainland_leader_none }
 }

@@ -29,13 +29,13 @@
 	map_color = {
 		if = {
 			limit = {
-				fh_mainland_coast_state = yes
+				state_region = { fh_mainland_registration_region = yes }
 				is_treaty_port = no
 			}
 			if = {
 				limit = {
 					owner ?= { fh_is_tungning_founder = yes }
-					fh_mainland_state_unoccupied = yes
+					fh_mainland_registration_candidate = yes
 				}
 				value = "russification_blue"
 			}
@@ -45,7 +45,7 @@
 
 	map_tooltip = {
 		if = {
-			limit = { fh_mainland_coast_state = yes }
+			limit = { state_region = { fh_mainland_registration_region = yes } }
 			if = {
 				limit = { is_treaty_port = yes }
 				custom_tooltip_no_bullet = fh_foothold_map_treaty_port
@@ -94,11 +94,7 @@
 				fh_mainland_registration_available = yes
 				custom_tooltip = {
 					text = fh_mainland_registration_milestone
-					OR = {
-						fh_mainland_region_can_register = { REGION = STATE_FUJIAN }
-						fh_mainland_region_can_register = { REGION = STATE_GUANGDONG }
-						fh_mainland_region_can_register = { REGION = STATE_ZHEJIANG }
-					}
+					fh_mainland_foothold_progress >= 50
 				}
 			}
 		}

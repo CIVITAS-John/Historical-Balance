@@ -55,21 +55,43 @@ fh_mainland_region_can_register = {
 	}
 }
 
-fh_mainland_foothold_leader_state = {
+# The ten port regions of the mainland core, plus the southern capital.
+# Separate from the southeast claims, pact schedule and reunification checklist.
+fh_mainland_registration_region = {
 	OR = {
-		AND = {
-			state_region = s:STATE_FUJIAN
-			owner ?= { fh_mainland_foothold_leader = 1 }
-		}
-		AND = {
-			state_region = s:STATE_GUANGDONG
-			owner ?= { fh_mainland_foothold_leader = 2 }
-		}
-		AND = {
-			state_region = s:STATE_ZHEJIANG
-			owner ?= { fh_mainland_foothold_leader = 3 }
-		}
+		this = s:STATE_FUJIAN
+		this = s:STATE_GUANGDONG
+		this = s:STATE_ZHEJIANG
+		this = s:STATE_SHAOZHOU
+		this = s:STATE_SUZHOU
+		this = s:STATE_JIANGSU
+		this = s:STATE_SHANDONG
+		this = s:STATE_ZHILI
+		this = s:STATE_BEIJING
+		this = s:STATE_SHENGJING
+		this = s:STATE_NANJING
 	}
+}
+
+fh_mainland_owned_foothold_state = {
+	is_treaty_port = no
+	save_temporary_scope_as = fh_candidate_foothold
+	state_region = {
+		fh_mainland_registration_region = yes
+		fh_mainland_region_directly_owned_by = { OWNER = scope:fh_candidate_foothold.owner }
+	}
+}
+
+fh_mainland_registration_candidate = {
+	fh_mainland_owned_foothold_state = yes
+	state_region = {
+		NOT = { any_scope_state = { is_treaty_port = no fh_mainland_state_unoccupied = no } }
+	}
+}
+
+fh_mainland_foothold_leader_state = {
+	fh_mainland_registration_candidate = yes
+	fh_mainland_state_progress >= owner.fh_mainland_foothold_progress
 }
 
 fh_mainland_registration_available = {

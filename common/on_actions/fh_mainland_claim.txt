@@ -48,11 +48,7 @@ on_state_created = {
 fh_mainland_coast_changed = {
 	trigger = {
 		has_global_variable = fh_tungning_founder
-		OR = {
-			state_region = s:STATE_FUJIAN
-			state_region = s:STATE_GUANGDONG
-			state_region = s:STATE_ZHEJIANG
-		}
+		state_region = { fh_mainland_registration_region = yes }
 	}
 	effect = { global_var:fh_tungning_founder ?= { fh_mainland_refresh = yes } }
 }

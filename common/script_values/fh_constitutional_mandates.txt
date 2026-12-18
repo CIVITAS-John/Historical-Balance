@@ -71,25 +71,31 @@ fh_constitution_ming_drift = {
 fh_constitution_ming_mainland_drift = {
 	value = 0
 	if = {
-		limit = { fh_mainland_has_foothold = yes }
-		if = {
-			limit = {
-				OR = {
-					fh_owns_mainland_foothold = { REGION = STATE_NANJING }
-					fh_owns_mainland_foothold = { REGION = STATE_BEIJING }
-					any_state_region = {
-						count >= 4
-						fh_constitution_owned_inland_region = yes
-					}
-				}
-			}
-			add = { value = 3 desc = fh_support_heartland }
+		limit = {
+			fh_owns_mainland_foothold = { REGION = STATE_BEIJING }
+			fh_owns_mainland_foothold = { REGION = STATE_NANJING }
 		}
-		else_if = {
-			limit = { any_state_region = { fh_constitution_owned_inland_region = yes } }
-			add = { value = 2 desc = fh_support_inland }
-		}
-		else = { add = { value = 1 desc = fh_support_coast } }
+		add = { value = 6 desc = fh_support_both_seats }
+	}
+	else_if = {
+		limit = { fh_owns_mainland_foothold = { REGION = STATE_BEIJING } }
+		add = { value = 5 desc = STATE_BEIJING }
+	}
+	else_if = {
+		limit = { fh_owns_mainland_foothold = { REGION = STATE_NANJING } }
+		add = { value = 4 desc = STATE_NANJING }
+	}
+	else_if = {
+		limit = { any_state_region = { count >= 4 fh_constitution_owned_core_region = yes } }
+		add = { value = 3 desc = fh_support_core_4 }
+	}
+	else_if = {
+		limit = { any_state_region = { count >= 2 fh_constitution_owned_core_region = yes } }
+		add = { value = 2 desc = fh_support_core_2 }
+	}
+	else_if = {
+		limit = { any_state_region = { count >= 1 fh_constitution_owned_core_region = yes } }
+		add = { value = 1 desc = fh_support_core_1 }
 	}
 }
 

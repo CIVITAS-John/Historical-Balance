@@ -10,7 +10,7 @@ fh_reunification_provincial_access = {
 	fh_reunification_route_open = yes
 	has_variable = fh_reunification_opened
 	is_subject = no
-	fh_mainland_has_foothold = yes
+	fh_mainland_has_southeast_coast = yes
 }
 
 fh_reunification_can_negotiate = {

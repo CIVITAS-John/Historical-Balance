@@ -1,0 +1,76 @@
+﻿namespace = fh_imperial_capitals
+
+fh_imperial_capitals.1 = {
+	type = country_event
+	placement = root
+	title = fh_imperial_capitals.1.t
+	desc = fh_imperial_capitals.1.d
+	event_image = { texture = "gfx/event_pictures/fictional_history/tungning_audience.dds" }
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	duration = 1
+	cancellation_trigger = { fh_constitution_campaigning = no }
+
+	option = {
+		name = fh_imperial_capitals.1.ming
+		custom_tooltip = fh_imperial_capitals.1.ming_tt
+		hidden_effect = { fh_capital_endorsement = { MANDATE = fh_constitution_ming POINTS = 30 } }
+		ai_chance = { base = 1 }
+	}
+
+	option = {
+		name = fh_imperial_capitals.1.zheng
+		custom_tooltip = fh_imperial_capitals.1.zheng_tt
+		hidden_effect = { fh_capital_endorsement = { MANDATE = fh_constitution_zheng POINTS = 30 } }
+		ai_chance = { base = 1 }
+	}
+}
+
+fh_imperial_capitals.2 = {
+	type = country_event
+	placement = root
+	title = fh_imperial_capitals.2.t
+	desc = fh_imperial_capitals.2.d
+	event_image = { texture = "gfx/event_pictures/fictional_history/tungning_audience.dds" }
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	duration = 1
+	cancellation_trigger = { fh_constitution_campaigning = no }
+
+	option = {
+		name = fh_imperial_capitals.2.ming
+		custom_tooltip = fh_imperial_capitals.2.ming_tt
+		hidden_effect = { fh_capital_endorsement = { MANDATE = fh_constitution_ming POINTS = 20 } }
+		ai_chance = { base = 1 }
+	}
+
+	option = {
+		name = fh_imperial_capitals.2.zheng
+		custom_tooltip = fh_imperial_capitals.2.zheng_tt
+		hidden_effect = { fh_capital_endorsement = { MANDATE = fh_constitution_zheng POINTS = 20 } }
+		ai_chance = { base = 1 }
+	}
+}
+
+fh_imperial_capitals.3 = {
+	type = country_event
+	placement = root
+	title = fh_imperial_capitals.3.t
+	desc = fh_imperial_capitals.3.d
+	event_image = { texture = "gfx/event_pictures/fictional_history/tungning_audience.dds" }
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	duration = 1
+	cancellation_trigger = { fh_constitution_campaigning = no }
+
+	option = {
+		name = fh_imperial_capitals.3.ming
+		custom_tooltip = fh_imperial_capitals.3.ming_tt
+		hidden_effect = { fh_capital_endorsement = { MANDATE = fh_constitution_ming POINTS = 40 } }
+		ai_chance = { base = 1 }
+	}
+
+	option = {
+		name = fh_imperial_capitals.3.zheng
+		custom_tooltip = fh_imperial_capitals.3.zheng_tt
+		hidden_effect = { fh_capital_endorsement = { MANDATE = fh_constitution_zheng POINTS = 40 } }
+		ai_chance = { base = 1 }
+	}
+}
