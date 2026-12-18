@@ -198,6 +198,9 @@ fh_heavenly_kingdom.1 = {
 				}
 			}
 			assign_taiping_states = yes
+			# The play records compulsory backers at creation. Changing subject
+			# type later does not remove them from an existing play.
+			je:je_taiping = { fh_taiping_suspend_vassal_service = yes }
 			scope:heavenly_kingdom_scope ?= {
 				create_diplomatic_play = {
 					name = taiping_rebellion
