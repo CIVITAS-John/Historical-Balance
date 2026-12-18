@@ -7,7 +7,7 @@ fh_taiping_aid.1 = {
 	trigger = {
 		fh_is_tungning_founder = yes
 		var:fh_taiping_arms_treaty ?= scope:fh_taiping_dispatch
-		fh_taiping_wartime_pact = yes
+		fh_taiping_aid_pact_live = yes
 		has_variable = fh_taiping_arms_cooldown
 	}
 	immediate = {

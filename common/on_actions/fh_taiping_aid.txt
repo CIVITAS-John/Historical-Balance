@@ -14,7 +14,7 @@ fh_taiping_recipient_check_aid = {
 			global_var:fh_tungning_founder ?= {
 				is_country_alive = yes
 				var:fh_mainland_taiping ?= prev
-				fh_taiping_wartime_pact = yes
+				fh_taiping_aid_pact_live = yes
 			}
 		}
 	}

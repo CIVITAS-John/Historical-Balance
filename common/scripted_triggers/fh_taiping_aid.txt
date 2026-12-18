@@ -239,7 +239,7 @@ fh_taiping_wartime_pact = {
 }
 
 fh_taiping_arms_dispatch_due = {
-	fh_taiping_wartime_pact = yes
+	fh_taiping_aid_pact_live = yes
 	has_variable = fh_taiping_pledge_arms
 	NOT = { has_variable = fh_taiping_arms_cooldown }
 	NOT = { has_variable = fh_taiping_arms_treaty }
@@ -247,9 +247,15 @@ fh_taiping_arms_dispatch_due = {
 		limit = { has_variable = fh_taiping_expanded }
 		has_variable = fh_taiping_authorization
 		NOT = { has_variable = fh_taiping_native_arms_started }
-		NOT = { var:fh_taiping_depots_supplied ?= 2 }
+		trigger_if = {
+			limit = { has_variable = fh_taiping_depots_supplied }
+			var:fh_taiping_depots_supplied < 2
+		}
 	}
-	trigger_else = { NOT = { var:fh_taiping_arms_attempts ?= 3 } }
+	trigger_else_if = {
+		limit = { has_variable = fh_taiping_arms_attempts }
+		var:fh_taiping_arms_attempts < 3
+	}
 }
 
 fh_taiping_arms_can_send = {
@@ -341,7 +347,7 @@ fh_taiping_shanghai_opportunity = {
 # contraventions. Requiring zero from either party excludes frozen articles
 # and avoids crediting a shipment that is already failing.
 fh_taiping_native_arms_running = {
-	fh_taiping_wartime_pact = yes
+	fh_taiping_aid_pact_live = yes
 	any_scope_treaty = {
 		this = prev.var:fh_taiping_arms_treaty
 		binds = prev.var:fh_mainland_taiping
