@@ -2,7 +2,7 @@
 	on_actions = { fh_china_add_state_goals }
 }
 
-# heavenly.4 activates Qing's entry before it creates the rebellion play.
+# The uprising event activates Qing's entry before it creates the rebellion play.
 on_journal_entry_activated = {
 	on_actions = { fh_taiping_release_qing_vassals }
 }

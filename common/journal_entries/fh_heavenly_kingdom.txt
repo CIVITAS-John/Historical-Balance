@@ -1,4 +1,4 @@
-﻿# Vanilla 1.15.3: ease only the uprising threshold from 1851, after the Society forms.
+﻿# Keep vanilla Society formation and spread; use the same uprising test for country creation.
 REPLACE:je_heavenly_kingdom_main = {
 	icon = "gfx/interface/icons/event_icons/event_protest.dds"
 
@@ -109,16 +109,8 @@ REPLACE:je_heavenly_kingdom_main = {
 			}
 		}
 		effect = {
-			# heavenly.4 removes the modifiers, then tries to pick a cult center
-			# with 15% radicals. Supply a fallback before it clears the candidates.
-			hidden_effect = {
-				random_scope_state = {
-					limit = { fh_taiping_uprising_state = yes }
-					save_scope_as = heavenly_kingdom_spawn
-				}
-			}
 			trigger_event = {
-				id = heavenly.4
+				id = fh_heavenly_kingdom.1
 			}
 		}
 	}
