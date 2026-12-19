@@ -5,7 +5,6 @@ fh_china_take_state = {
 	settings = {
 		require_target_be_part_of_war
 		annexes_entire_state
-		skip_build_list
 		validate_target_not_treaty_port
 		validate_conflicts_conquer_state
 		conflicts_with_country_creation
@@ -14,7 +13,11 @@ fh_china_take_state = {
 	execution_priority = 69
 	contestion_type = control_target_state
 	target_type = state
-	possible = { always = no }
+	# Offer an opening demand only. The start hook adds the other states.
+	possible = {
+		NOT = { exists = scope:diplomatic_play }
+		fh_china_can_unify_against = yes
+	}
 	valid = {
 		scope:diplomatic_play ?= {
 			OR = {

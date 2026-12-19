@@ -58,24 +58,14 @@ REPLACE:dp_unify_china = {
 	selectable_in_lens = {
 		OR = {
 			has_journal_entry = je_reunify_china
+			fh_china_unification_founder = yes
 			global_var:chinese_central_government ?= THIS
 			c:CHI ?= this
 		}
 	}
 
 	possible = {
-		NOT = { is_country_type = decentralized }
-		is_subject = no
-		is_china_unification_pair = { TARGET = scope:target_country }
-		trigger_if = {
-			limit = { fh_is_tungning_founder = yes }
-			fh_civil_war_pact_allows = { TARGET = scope:target_country }
-		}
-
-		scope:target_country = {
-			NOT = { is_country_type = decentralized }
-			aggressive_diplomatic_plays_permitted = yes
-		}
+		fh_china_can_unify_against = yes
 	}
 
 	ai_acceptance_max = 75

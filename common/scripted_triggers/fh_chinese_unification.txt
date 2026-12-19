@@ -1,0 +1,33 @@
+﻿# Tungning can contest the breakup before the vanilla journal activates.
+fh_china_unification_founder = {
+	fh_is_tungning_founder = yes
+	has_global_variable = china_shatters
+}
+
+fh_china_can_unify_against = {
+	NOT = { is_country_type = decentralized }
+	is_subject = no
+	OR = {
+		is_china_unification_pair = { TARGET = scope:target_country }
+		AND = {
+			fh_china_unification_founder = yes
+			scope:target_country = {
+				OR = {
+					fh_mainland_central_government = yes
+					fh_mainland_is_taiping_rival = yes
+					# A warlord can survive outside the charter system's core regions.
+					has_variable = warlord_state
+					fh_provincial_government = yes
+				}
+			}
+		}
+	}
+	trigger_if = {
+		limit = { fh_is_tungning_founder = yes }
+		fh_civil_war_pact_allows = { TARGET = scope:target_country }
+	}
+	scope:target_country = {
+		NOT = { is_country_type = decentralized }
+		aggressive_diplomatic_plays_permitted = yes
+	}
+}
