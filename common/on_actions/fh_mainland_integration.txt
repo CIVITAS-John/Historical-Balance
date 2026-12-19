@@ -16,6 +16,7 @@ fh_mainland_integration_country_pulse = {
 			}
 			fh_mainland_monthly_integration = yes
 		}
+		fh_mainland_refresh_magistrates = yes
 	}
 }
 

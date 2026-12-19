@@ -3,7 +3,6 @@
 		limit = { is_building_type = building_government_administration }
 		add = fh_staffed_administration_levels
 	}
-	max = 10
 }
 
 fh_mainland_turmoil_factor = {
@@ -24,15 +23,54 @@ fh_mainland_turmoil_factor = {
 
 fh_mainland_base_rate = {
 	value = fh_mainland_staffed_offices
+	max = 10
 	multiply = 0.04
 	add = 0.40
 }
 
-fh_mainland_magistrate_bonus = 0.15
+# Workforce-scaled Bureaucracy per level in vanilla 07_government.txt.
+fh_mainland_office_bureaucracy = {
+	if = {
+		limit = { has_active_production_method = pm_simple_organization }
+		value = 10
+	}
+	else_if = {
+		limit = { has_active_production_method = pm_horizontal_drawer_cabinets }
+		value = 50
+	}
+	else_if = {
+		limit = { has_active_production_method = pm_vertical_filing_cabinets }
+		value = 65
+	}
+	else_if = {
+		limit = { has_active_production_method = pm_switch_boards }
+		value = 100
+	}
+	multiply = fh_staffed_administration_levels
+}
+
+fh_mainland_magistrate_bureaucracy = {
+	every_scope_building = {
+		limit = { is_building_type = building_government_administration }
+		add = fh_mainland_office_bureaucracy
+	}
+	multiply = 0.50
+}
+
+fh_mainland_total_magistrate_bureaucracy = {
+	every_scope_state = {
+		limit = {
+			has_decree = fh_decree_county_magistrates
+			fh_mainland_integration_decree_state = yes
+		}
+		add = fh_mainland_magistrate_bureaucracy
+	}
+}
 
 fh_mainland_commissioner_bonus = {
 	value = fh_mainland_staffed_offices
 	multiply = 0.02
+	max = 0.50
 }
 
 fh_mainland_rate_no_decree = {
@@ -41,9 +79,8 @@ fh_mainland_rate_no_decree = {
 }
 
 fh_mainland_rate_magistrates = {
-	value = fh_mainland_base_rate
-	add = fh_mainland_magistrate_bonus
-	multiply = fh_mainland_turmoil_factor
+	value = fh_mainland_rate_no_decree
+	multiply = 0.50
 }
 
 fh_mainland_rate_commissioners = {

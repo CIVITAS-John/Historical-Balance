@@ -20,6 +20,21 @@ fh_mainland_clear_integration_modifier = {
 	}
 }
 
+fh_mainland_refresh_magistrates = {
+	if = {
+		limit = { has_modifier = fh_county_magistrates_bureaucracy }
+		remove_modifier = fh_county_magistrates_bureaucracy
+	}
+	if = {
+		limit = { fh_mainland_total_magistrate_bureaucracy > 0 }
+		add_modifier = {
+			name = fh_county_magistrates_bureaucracy
+			multiplier = fh_mainland_total_magistrate_bureaucracy
+			days = 35
+		}
+	}
+}
+
 fh_mainland_clear_integration_country = {
 	every_scope_state = {
 		limit = {
@@ -31,6 +46,7 @@ fh_mainland_clear_integration_country = {
 		fh_mainland_clear_decrees = yes
 		fh_mainland_clear_integration_modifier = yes
 	}
+	fh_mainland_refresh_magistrates = yes
 }
 
 fh_mainland_refresh_integration_speed = {
@@ -51,6 +67,7 @@ fh_mainland_suspend_integration_decrees = {
 		fh_mainland_clear_decrees = yes
 		fh_mainland_refresh_integration_speed = yes
 	}
+	fh_mainland_refresh_magistrates = yes
 }
 
 fh_mainland_monthly_integration = {

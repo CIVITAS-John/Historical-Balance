@@ -13,7 +13,7 @@ fh_imperial_capitals.1 = {
 			desc = fh_imperial_capitals.1.d
 		}
 	}
-	event_image = { texture = "gfx/event_pictures/fictional_history/tungning_audience.dds" }
+	event_image = { texture = "gfx/event_pictures/fictional_history/beijing_keys.dds" }
 	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 	duration = 1
 	cancellation_trigger = { fh_constitution_campaigning = no }
@@ -40,7 +40,7 @@ fh_imperial_capitals.2 = {
 	placement = root
 	title = fh_imperial_capitals.2.t
 	desc = fh_imperial_capitals.2.d
-	event_image = { texture = "gfx/event_pictures/fictional_history/tungning_audience.dds" }
+	event_image = { texture = "gfx/event_pictures/fictional_history/nanjing_xiaoling.dds" }
 	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 	duration = 1
 	cancellation_trigger = { fh_constitution_campaigning = no }
@@ -67,7 +67,7 @@ fh_imperial_capitals.3 = {
 	placement = root
 	title = fh_imperial_capitals.3.t
 	desc = fh_imperial_capitals.3.d
-	event_image = { texture = "gfx/event_pictures/fictional_history/tungning_audience.dds" }
+	event_image = { texture = "gfx/event_pictures/fictional_history/two_capitals.dds" }
 	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 	duration = 1
 	cancellation_trigger = { fh_constitution_campaigning = no }

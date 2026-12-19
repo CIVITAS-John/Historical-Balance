@@ -71,8 +71,7 @@ fh_rebellion_lose_region = {
 	}
 	else = {
 		set_variable = { name = fh_recovery_quarters value = 1 }
-		add_modifier = { name = fh_provincial_recovery }
-		trigger_event = { id = fh_rebellion.2 months = 3 }
+		fh_rebellion_start_quarter = yes
 	}
 	if = {
 		limit = { NOT = { has_variable = fh_recovery_muster_pending } }
@@ -81,10 +80,21 @@ fh_rebellion_lose_region = {
 	}
 }
 
+# Show the current quarter's expiry. Later losses queue full quarters
+# without resetting the one already in progress.
+fh_rebellion_start_quarter = {
+	add_modifier = { name = fh_provincial_recovery months = 3 }
+	trigger_event = { id = fh_rebellion.2 months = 3 }
+}
+
 # Wait for all peace transfers before announcing the first response. An
 # annexed country has no remaining administration to raise a provincial army.
 fh_rebellion_raise_provincial_army = {
 	set_variable = fh_emergency_army_formed
+	every_scope_war = {
+		limit = { diplomatic_play ?= { fh_rebellion_front = yes } }
+		add_war_war_support = { target = root value = 20 }
+	}
 	if = {
 		limit = { c:CHI ?= this }
 		if = {

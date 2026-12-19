@@ -2,7 +2,7 @@
 # The integration scripts check has_decree and apply the effects once.
 state_fh_magistrates_bool = {
 	script_only = yes
-	color = good
+	color = neutral
 	boolean = yes
 	game_data = { ai_value = 0 }
 }

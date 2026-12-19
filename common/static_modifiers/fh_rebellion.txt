@@ -11,6 +11,7 @@ fh_provincial_recovery = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
 	unit_army_offense_mult = 0.10
 	unit_army_defense_mult = 0.10
+	building_training_rate_mult = 0.50
 }
 
 fh_rebellion_campaign = {

@@ -63,15 +63,17 @@ fh_rebellion.2 = {
 	hidden = yes
 	trigger = { has_variable = fh_recovery_quarters }
 	immediate = {
+		# Also clear the untimed modifier from older saves before renewal.
+		if = {
+			limit = { has_modifier = fh_provincial_recovery }
+			remove_modifier = fh_provincial_recovery
+		}
 		change_variable = { name = fh_recovery_quarters subtract = 1 }
 		if = {
 			limit = { var:fh_recovery_quarters > 0 }
-			trigger_event = { id = fh_rebellion.2 months = 3 }
+			fh_rebellion_start_quarter = yes
 		}
-		else = {
-			remove_variable = fh_recovery_quarters
-			remove_modifier = fh_provincial_recovery
-		}
+		else = { remove_variable = fh_recovery_quarters }
 	}
 }
 

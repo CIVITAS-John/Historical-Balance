@@ -2,3 +2,8 @@
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds"
 	state_incorporation_speed_mult = -1
 }
+
+fh_county_magistrates_bureaucracy = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds"
+	country_bureaucracy_add = 1
+}

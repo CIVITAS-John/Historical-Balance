@@ -12,15 +12,14 @@
 	modifier = {
 		state_fh_magistrates_bool = yes
 		state_radicals_from_political_movements_mult = -0.25
-		state_construction_mult = -0.10
 	}
 	ai_weight = {
 		if = {
 			limit = {
-				incorporation_progress > 0
+				fh_mainland_magistrate_bureaucracy > 0
+				turmoil >= 0.25
 				turmoil < 0.50
 				fh_mainland_state_unoccupied = yes
-				fh_mainland_integration_ai_commissioners = no
 			}
 			value = 35
 			if = {
@@ -44,7 +43,7 @@ fh_decree_taiwan_commissioners = {
 	}
 	modifier = {
 		state_fh_commissioners_bool = yes
-		state_radicals_from_political_movements_mult = 0.20
+		state_radicals_from_political_movements_mult = 0.25
 	}
 	ai_weight = {
 		if = {
@@ -77,7 +76,11 @@ fh_decree_public_relief = {
 			turmoil >= 0.25
 		}
 	}
-	modifier = { state_fh_public_relief_bool = yes }
+	modifier = {
+		state_fh_public_relief_bool = yes
+		state_food_security_add = 0.05
+		state_tax_collection_mult = -1
+	}
 	ai_weight = {
 		if = {
 			limit = {
