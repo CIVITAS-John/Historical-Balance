@@ -1,0 +1,22 @@
+﻿# Display the scripted monthly effects alongside the native decree modifiers.
+# The integration scripts check has_decree and apply the effects once.
+state_fh_magistrates_bool = {
+	script_only = yes
+	color = good
+	boolean = yes
+	game_data = { ai_value = 0 }
+}
+
+state_fh_commissioners_bool = {
+	script_only = yes
+	color = good
+	boolean = yes
+	game_data = { ai_value = 0 }
+}
+
+state_fh_public_relief_bool = {
+	script_only = yes
+	color = good
+	boolean = yes
+	game_data = { ai_value = 0 }
+}

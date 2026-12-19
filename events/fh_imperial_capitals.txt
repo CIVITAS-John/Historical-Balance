@@ -21,6 +21,7 @@ fh_imperial_capitals.1 = {
 	option = {
 		name = fh_imperial_capitals.1.ming
 		custom_tooltip = fh_imperial_capitals.1.ming_tt
+		fh_capital_reduce_radicals = yes
 		hidden_effect = { fh_capital_endorsement = { MANDATE = fh_constitution_ming POINTS = 30 } }
 		ai_chance = { base = 1 }
 	}
@@ -28,6 +29,7 @@ fh_imperial_capitals.1 = {
 	option = {
 		name = fh_imperial_capitals.1.zheng
 		custom_tooltip = fh_imperial_capitals.1.zheng_tt
+		fh_capital_reduce_radicals = yes
 		hidden_effect = { fh_capital_endorsement = { MANDATE = fh_constitution_zheng POINTS = 30 } }
 		ai_chance = { base = 1 }
 	}
@@ -46,6 +48,7 @@ fh_imperial_capitals.2 = {
 	option = {
 		name = fh_imperial_capitals.2.ming
 		custom_tooltip = fh_imperial_capitals.2.ming_tt
+		fh_capital_reduce_radicals = yes
 		hidden_effect = { fh_capital_endorsement = { MANDATE = fh_constitution_ming POINTS = 20 } }
 		ai_chance = { base = 1 }
 	}
@@ -53,6 +56,7 @@ fh_imperial_capitals.2 = {
 	option = {
 		name = fh_imperial_capitals.2.zheng
 		custom_tooltip = fh_imperial_capitals.2.zheng_tt
+		fh_capital_reduce_radicals = yes
 		hidden_effect = { fh_capital_endorsement = { MANDATE = fh_constitution_zheng POINTS = 20 } }
 		ai_chance = { base = 1 }
 	}

@@ -39,6 +39,22 @@ fh_review_imperial_capitals = {
 	}
 }
 
+fh_capital_reduce_radicals = {
+	custom_tooltip = {
+		text = fh_capital_reduce_radicals_tt
+		every_scope_culture = {
+			limit = {
+				prev = {
+					country_average_culture_pop_acceptance = { culture = prev value >= acceptance_status_4 }
+				}
+			}
+			prev = {
+				add_radicals = { culture = prev value = -0.05 }
+			}
+		}
+	}
+}
+
 fh_capital_endorsement = {
 	if = {
 		limit = { fh_constitution_campaigning = yes fh_constitution_ming_unlocked = yes }
