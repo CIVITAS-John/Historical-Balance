@@ -45,12 +45,6 @@ fh_reunification_coastal_region = {
 	}
 }
 
-fh_reunification_all_coasts_owned = {
-	fh_owns_mainland_foothold = { REGION = STATE_FUJIAN }
-	fh_owns_mainland_foothold = { REGION = STATE_GUANGDONG }
-	fh_owns_mainland_foothold = { REGION = STATE_ZHEJIANG }
-}
-
 fh_reunification_inland_seat_region = {
 	OR = {
 		this = s:STATE_NANJING
@@ -71,7 +65,7 @@ fh_reunification_secured_inland_seat = {
 }
 
 # Coverage is per current state, including every ordinary fragment in a
-# split region. The coast and an inland seat have stricter, separate checks.
+# split region. One historic capital must also be held directly.
 fh_reunification_covered_state = {
 	OR = {
 		is_treaty_port = yes
@@ -89,44 +83,18 @@ fh_reunification_region_complete = {
 	NOT = { any_scope_state = { fh_reunification_covered_state = no } }
 }
 
-fh_reunification_core_covered = {
+# Only charters needed to reach the majority affect the reward.
+fh_reunification_uses_charters = {
 	NOT = {
 		any_state_region = {
-			fh_mainland_core_region = yes
-			fh_reunification_region_complete = no
+			count >= 15
+			fh_constitution_owned_core_region = yes
 		}
-	}
-}
-
-# Once the map is complete, any ordinary core land not held directly
-# means that at least one charter made a difference.
-fh_reunification_uses_charters = {
-	any_state_region = {
-		fh_mainland_core_region = yes
-		any_scope_state = {
-			is_treaty_port = no
-			NOT = { owner ?= { fh_is_tungning_founder = yes } }
-		}
-	}
-}
-
-fh_reunification_map_region_complete = {
-	state_region = {
-		trigger_if = {
-			limit = { fh_reunification_coastal_region = yes }
-			fh_mainland_region_directly_owned_by = { OWNER = global_var:fh_tungning_founder }
-		}
-		trigger_else = { fh_reunification_region_complete = yes }
 	}
 }
 
 fh_reunification_map_occupation = {
 	is_treaty_port = no
-	state_region = {
-		OR = {
-			fh_reunification_coastal_region = yes
-			fh_reunification_inland_seat_region = yes
-		}
-	}
+	state_region = { fh_reunification_inland_seat_region = yes }
 	fh_mainland_state_unoccupied = no
 }

@@ -1,14 +1,14 @@
 # The Reunification of China
 
-Once Tungning owns **Fujian, Guangdong, and Zhejiang**, it can seek a national settlement. Bring the Chinese core under direct rule or bring regional governments into the union under provincial charters. Decide where the court will sit and what terms to offer Taiwan and the southern holdings.
+**The Mandate of China** is the final proclamation in this journal. A majority of the core can recognize Tungning even while other governments hold out.
 
 ## Opening and progress
 
-**Opens once Tungning directly owns all ordinary land in all three coastal regions.** Actual treaty-port enclaves can remain in foreign hands. Occupying someone else’s land, holding a treaty port alone, or owning land through a subject does not count. Enemy occupation of Tungning’s own land can block proclamation, but it does not delay opening. Neither [foothold registration](06-mainland-reconquest.md#consolidate-the-foothold) nor incorporation progress is required. Both journals can be active at once. If the Taiping choice is pending, wait for reassertion; permanent abandonment closes the route.
+The journal is visible to the founding country from the start. Reassert the mainland claim to open it. A pending Taiping choice delays opening; renunciation closes the route. Existing campaigns also check on the monthly refresh. [The Return to the Mainland](06-mainland-reconquest.md) can proceed independently.
 
-The journal stays open if coastal land is lost and shows what must be recovered. A tributary can consult the map. Tungning must be independent and still directly own at least one complete coastal region to make provincial offers or hold the national seat audience. [Press the Mainland Claims](06-mainland-reconquest.md#decision-press-the-mainland-claims) follows its own rules.
+An independent Tungning can offer provincial terms once it directly owns any one complete core region. [Press the Mainland Claims](06-mainland-reconquest.md#decision-press-the-mainland-claims) keeps its own rules.
 
-**Map checklist.** Directly own all ordinary land in Fujian, Guangdong, Zhejiang, and either Nanjing or Beijing. The rest of the core, including the other inland seat, can be held directly or through loyal direct subjects with ratified provincial charters. Check each owner in a split region. Ignore current treaty-port enclaves; ordinary foreign holdings still count as missing. Occupation, alliances, and informal pledges give no ownership credit.
+**Count 15 of 29 regions.** A region counts once when Tungning and its loyal chartered subjects hold all its ordinary land between them. Any other ordinary holding leaves the region incomplete. Ignore treaty ports; a port alone never counts. Occupying foreign land gives no credit. Incorporation is optional.
 
 | Core district | State regions |
 | --- | --- |
@@ -20,7 +20,7 @@ The journal stays open if coastal land is lost and shows what must be recovered.
 
 Taiwan, Southeast Asia, Busan, Mongolia and the other northern steppe regions, Xinjiang, Tibet, and Outer Manchuria are outside the core. The journal grants no claims there. Qing or Taiping can remain independent outside the core; moving or renaming their governments does not check off land.
 
-Show which regions are complete, who holds outstanding land, and which charters have stopped counting. Flag any enemy occupation in the three coastal regions, Nanjing, and Beijing so the player can see whether proclamation is blocked. [Mainland incorporation](06-mainland-reconquest.md#mainland-integration) continues state by state; a seat must be incorporated if the court is to move there.
+On the map, green marks direct rule, blue a qualifying charter, red outstanding land and grey treaty ports. Hover over a fragment to check the whole region. Amber marks occupation in Beijing or Nanjing.
 
 ## A place for the provincial governments
 
@@ -38,23 +38,11 @@ The Ming Estates favor charters and keeping county magistrates. The School of Pr
 
 ## Where the government sits
 
-**A Court on Two Shores** opens with this journal. Keep Taiwan if eligible, plan a move to a coastal foothold, or defer. If you already moved the capital through ordinary play, confirm its current seat if eligible, with no reward.
-
-Read the [constitutional settlement](05-constitutional-settlement.md) when each audience meets. A republic puts the seat to its assembly. Under an active Southern Ming charter the Zheng First Minister presents the move under the Zhu seal; the sitting ministers can still act during a vacancy. A confirmed Zheng crown gives extra weight to keeping its fleet headquarters in Taiwan. If none of these governments is in force, the ministries hear the same choices. Ratification and enthronement do not move the seat.
-
-| Choice | What happens |
-| --- | --- |
-| **Keep Taiwan** | On confirmation, Tungning gets +5% Ship Power Projection for two years, so fleets on Project Power missions generate more Involvement. |
-| **Move the court** | −5% national Bureaucracy output during six months of preparation. On arrival the seat gets +10% Taxation Capacity for two years, helping collect existing taxes where capacity is short. The market capital stays put. |
-| **Defer** | Choose later at no cost. |
-
-Start **The Transfer of the Offices** only after confirming a directly owned, fully incorporated, unoccupied destination under the map rule. A treaty port cannot be the seat. Preview incomplete destinations and show what is missing without charging Bureaucracy. If a confirmed destination stops qualifying, cancel the transfer, remove the penalty, and let the player choose again. No arrival bonus applies.
-
-**The National Seat** is an optional second audience for an independent Tungning that has secured the coast and either Nanjing or Beijing. Confirm the eligible capital or move to a qualifying Nanjing or Beijing under the same rules. Across both audiences, only the first completed choice to keep Taiwan or move the court earns a reward. If the seat is lost, occupied, or moved manually, choose again when a seat qualifies. Losing Taiwan removes it as an option. The AI weighs staffing and occupation risk against fleet needs.
+The **Move the Capital** decision moves the government immediately to Beijing or Nanjing if Tungning owns and controls the destination and has not renounced its claims. It requires neither incorporation nor this journal. The government may stay in Taiwan. Transfers underway in older saves can still finish after proclamation.
 
 ## The home and southern settlements
 
-Choose Taiwan’s policy while Tungning holds it and the Southern Compact while it has an eligible direct subject or owned holding there.
+These choices are optional. Deferred decisions remain available after proclamation. Choose Taiwan’s policy while Tungning holds it and the Southern Compact while it has an eligible direct subject or owned holding there.
 
 | Question | Local settlement | Central direction |
 | --- | --- | --- |
@@ -67,29 +55,19 @@ In a republic the AI is more likely to grant Taiwan an assembly. Under Southern 
 
 ## Proclaim the settlement
 
-**Proclaim the Reunification** requires all of the following:
-
-- Tungning is independent and at peace, the map checklist is complete, and Fujian, Guangdong, Zhejiang, and at least one of Nanjing or Beijing are directly held and free of enemy occupation.
-- An eligible political capital is confirmed and no transfer is underway. Taiwan can remain the capital.
-- All available Taiwan and southern policies have been chosen. A question waiting on another journal can be answered later. A Taiping pact still awaiting the end of the war or a cession reply blocks proclamation.
-
-Show which requirements are still missing on the button, and recheck them on confirmation. If the court stays in Taiwan, none of the mainland regions needs to finish incorporating for proclamation. Mainland states can keep incorporating afterward and use the same decrees until they finish.
+Select **Claim the Mandate of China** as an independent Tungning at peace with the mainland claim intact. Hold at least 15 complete regions and directly own and control Beijing or Nanjing. Settle any outstanding Taiping pact first. Confirming the proclamation checks the map again and ends the journal. The existing capital and overseas policies do not affect the result.
 
 | Settlement | National reward | Immediate reaction |
 | --- | --- | --- |
-| **Chartered union:** At least one required province counts through a charter. | **+20 Prestige and +10 base Legitimacy** for **5 years**. | Reduce radicals among Ming Estates supporters once (5%). |
-| **Directly administered union:** Tungning owns all required land directly. | **+25 Prestige and +10 base Legitimacy** for **7 years**. | Reduce radicals among School of Practical Learning supporters once (5%) and increase radicals among Ming Estates supporters once (2%). |
+| **Chartered Mandate:** Fewer than 15 regions are held directly. | **+20 Prestige and +10 base Legitimacy** for **5 years**. | Reduce radicals among Ming Estates supporters once (5%). |
+| **Direct Mandate:** Tungning holds at least 15 regions directly, even if others have charters. | **+25 Prestige and +10 base Legitimacy** for **7 years**. | Reduce radicals among School of Practical Learning supporters once (5%) and increase radicals among Ming Estates supporters once (2%). |
 
-Both grant [The Reunification Settlement](outcome-modifiers.md#reunification). These are one-time changes to radicals; the Taiwan and southern penalties instead change how many new radicals political movements generate while active. Proclamation grants no territory and preserves Tungning’s country identity and constitutional settlement. Frontier disputes and any future conflict with Taiping remain separate.
+See [rewards](outcome-modifiers.md#reunification). Proclamation grants no territory and preserves Tungning’s country identity and constitutional settlement. Frontier disputes and any future conflict with Taiping remain separate.
 
 ## Static checks
 
-- Use journal key `fh_je_reunification_of_china` and open it once on the full-coast ownership check. Trace two coasts and a partial third, a subject holding the third, all three before incorporation, enemy occupation of an owned coast, loss and recovery, the pending Taiping fork, and permanent abandonment. Check that completing the foothold journal alone does not open this one.
-- Trace intact and fragmented Qing, rival Taiping, split states, ordinary foreign holdings, and treaty ports. Check that a charter cannot substitute for direct ownership of the coast or at least one inland seat. A disloyal subject or one that changes overlord stops contributing, but loyal chartered land can finish the rest of the core without annexation.
-- Proclaim from Taiwan with the entire core accounted for and the mainland still incorporating. Block proclamation if a required directly held region is occupied or an inland seat is missing. Verify that incorporation and decrees continue after proclamation.
-- Trace capital preview, confirmation, successful transfer, and cancellation on loss or occupation. Check manual confirmation without reward, no repeated reward on reselection, and no move at Ming enthronement. Check political and market capitals separately.
-- Open the seat, policy and proclamation audiences before ratification, under a republic, under both Ming cabinet blocs, during a vacancy or suspended charter, and under a Zheng crown. Check that the current government speaks but neither the map nor the reward changes.
+- Check visibility before reassertion, opening without a coast, monthly catch-up, pending Taiping choice, renunciation and one-time completion.
+- Check 14 and 15 regions, split ownership, charter loyalty, treaty ports and foreign land. Verify 15 direct regions win the Direct Mandate even with other charters.
+- Check both historic capitals, occupation, proclamation from Taiwan, unresolved pacts and transfers already in progress.
 - Trace Taiwan and southern holdings lost, recovered, newly eligible after proclamation, and pending another journal. Check effects apply once per eligible state or subject, end on loss, and cannot restart a timed term on recovery.
 - Keep the result tied to the founding country through native tag changes. Vanilla China formation and unification plays do not grant this settlement.
-- The Manila policy pause reads `fh_manila_unresolved` (the active journal only). Proclamation reads `fh_taiping_pact_ratified` with an active rebellion or `fh_taiping_cession_pending`. The Taiping pact and cession flags are the interface for JE 08.
-- Vanilla references: `common/strategic_regions/east_asia_strategic_regions.txt`, `common/journal_entries/00_reunify_china.txt`, `events/warlord_china_events.txt`, `common/country_formation/00_formable_countries.txt`, `common/laws/00_navy_model.txt` (ship power projection), and `events/meiji_restoration.txt` (capital movement).

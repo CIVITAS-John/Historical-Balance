@@ -1,6 +1,6 @@
 ﻿fh_can_choose_imperial_capital = {
 	fh_is_tungning_founder = yes
-	NOT = { has_variable = fh_mainland_claim_abandoned }
+	fh_mainland_claim_relinquished = no
 	OR = {
 		fh_imperial_capital_destination = { REGION = STATE_BEIJING }
 		fh_imperial_capital_destination = { REGION = STATE_NANJING }

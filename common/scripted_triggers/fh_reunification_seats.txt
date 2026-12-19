@@ -86,7 +86,6 @@ fh_reunification_can_move_seat = {
 
 fh_reunification_transfer_valid = {
 	fh_reunification_settlements_open = yes
-	has_journal_entry = fh_je_reunification_of_china
 	capital ?= var:fh_reunification_transfer_origin
 	OR = {
 		AND = {
@@ -102,7 +101,7 @@ fh_reunification_transfer_valid = {
 			fh_reunification_seat_ready = { REGION = STATE_ZHEJIANG }
 		}
 		AND = {
-			fh_reunification_can_negotiate = yes
+			is_subject = no
 			OR = {
 				AND = {
 					var:fh_reunification_transfer_region ?= s:STATE_NANJING
@@ -140,38 +139,6 @@ fh_reunification_well_staffed_seat = {
 		any_scope_building = {
 			is_building_type = building_government_administration
 			fh_staffed_administration_levels >= 4
-		}
-	}
-}
-
-fh_reunification_ai_wants_national_seat = {
-	is_ai = yes
-	fh_reunification_national_seat_open = yes
-	NOT = { has_variable = fh_reunification_seat_audience_pending }
-	OR = {
-		AND = {
-			fh_reunification_capital_confirmed = no
-			OR = {
-				fh_reunification_seat_ready = { REGION = STATE_NANJING }
-				fh_reunification_seat_ready = { REGION = STATE_BEIJING }
-			}
-		}
-		AND = {
-			NOT = { has_variable = fh_reunification_ai_national_audience_held }
-			is_at_war = no
-			NAND = { capital.state_region ?= s:STATE_FORMOSA navy_size >= 10 }
-			OR = {
-				AND = {
-					NOT = { capital.state_region ?= s:STATE_NANJING }
-					fh_reunification_seat_ready = { REGION = STATE_NANJING }
-					fh_reunification_well_staffed_seat = { REGION = STATE_NANJING }
-				}
-				AND = {
-					NOT = { capital.state_region ?= s:STATE_BEIJING }
-					fh_reunification_seat_ready = { REGION = STATE_BEIJING }
-					fh_reunification_well_staffed_seat = { REGION = STATE_BEIJING }
-				}
-			}
 		}
 	}
 }

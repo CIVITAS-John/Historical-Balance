@@ -26,7 +26,7 @@ A northern landing can decide the constitutional debate. Each fully owned mainla
 
 **The Return to the Mainland** opens on reassertion or after Tungning gains a mainland foothold. Directly own all ordinary land in any coastal region of the Chinese core or Nanjing, clear enemy occupation, and reach 50% incorporation in that state to register automatically. Staff Government Administration and use local decrees to ease incorporation across the mainland core.
 
-**The Reunification of China** opens once Tungning directly holds Fujian, Guangdong, and Zhejiang. Use the journal map to check the rest of the core, offer provincial charters through diplomacy, and settle the political capital and local policies. Proclamation requires a secure coast, a directly held and secure Nanjing or Beijing, and a complete core. Keeping the court in Taiwan does not require mainland incorporation.
+**The Reunification of China** opens when Tungning reasserts its mainland claim. To claim **The Mandate of China**, be independent and at peace, settle any Taiping pact, and hold 15 of the 29 core regions. Loyal chartered subjects count, but you must own and control Beijing or Nanjing directly. Use **Move the Capital** if you wish. Neither relocation, incorporation nor overseas policy decisions are required.
 
 **Chinese unification wars** and the Taiping Rebellion now give each side objectives on the other’s states. Hold an objective until its occupation timer fills to take ownership during the war. The other side can retake it. Countrywide annexation waits for settlement.
 

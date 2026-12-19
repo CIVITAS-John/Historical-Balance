@@ -1,0 +1,10 @@
+﻿fh_reunification_regions = {
+	value = 0
+	every_state_region = {
+		limit = {
+			fh_mainland_core_region = yes
+			fh_reunification_region_complete = yes
+		}
+		add = 1
+	}
+}

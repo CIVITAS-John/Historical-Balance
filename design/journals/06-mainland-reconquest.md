@@ -2,7 +2,7 @@
 
 A fleet can take a port. To govern the counties behind it, the court needs clerks who know whose names have gone missing from the rolls, who still holds the deeds, and which fields can pay the tax. The first mainland administration begins with those registers.
 
-This journal is about establishing a mainland administration. Directly own all land except treaty-port enclaves in **one** [coastal core region or Nanjing](01-mainland-claim.md#mainland-foothold), clear any enemy occupation, and use **Incorporate State**. At **50% incorporation**, the foothold registers automatically. [The Reunification of China](07-reunification-of-china.md#opening-and-progress) opens separately when Tungning directly owns **Fujian, Guangdong and Zhejiang**.
+This journal is about establishing a mainland administration. Directly own all land except treaty-port enclaves in **one** [coastal core region or Nanjing](01-mainland-claim.md#mainland-foothold), clear any enemy occupation, and use **Incorporate State**. At **50% incorporation**, the foothold registers automatically. [The Reunification of China](07-reunification-of-china.md#opening-and-progress) opens separately when Tungning reasserts its mainland claim.
 
 ## Opening
 
@@ -60,7 +60,7 @@ Commissioners count every built level each month, regardless of staffing or Turm
 
 - Check zero, inherited, partially staffed and 25+ building levels for each decree. Check switches, the pending Taiping choice, permanent abandonment, tag changes, and a victorious revolution. Verify that effects never stack or pass to a separate successor.
 - Trace full and partial ownership, Macao as a treaty port or ordinary foreign land, treaty-port-only and subject holdings, occupation, recapture, state splits and merges, and incorporation completion. Check simultaneous acquisitions, automatic registration of just one region, loss and recovery, and old saves and reloads. The completed entry cannot repeat, and the levies stay off.
-- Register Beijing or Nanjing with all three southeastern regions missing: reunification stays closed. Acquire all three coasts before starting incorporation: reunification opens and the foothold journal stays active.
+- Reassert without owning the southeastern coast: reunification opens independently of foothold registration.
 - Trace reassertion, final renunciation, and a pending Qing offer. Check an early Qing war end, war lasting beyond expiry, backdown, defeat, a peace transfer that forces reassertion, and delivered versus unfulfilled Taiping aid. The no-war penalty only applies when Tungning did not follow through; the constitutional debate opens once.
 - Check the claims preview with no eligible target, split ownership, a truce, and changed ownership before confirmation. Verify that only the preset demands are exempt from Infamy.
 - Use standalone Tiger and `git diff --check` after scripting. Vanilla references: `common/decrees/00_decree.txt`, `common/journal_entries/06_morocco_lands_of_anarchy.txt`, `common/on_actions/00_code_on_actions.txt`, `map_data/state_regions/11_east_asia.txt`, and `common/treaty_articles/14_treaty_port.txt`. See the Balkan War button and play in `common/scripted_buttons/00_balkan_wars_buttons.txt` and `common/diplomatic_plays/00_diplomatic_plays.txt`.

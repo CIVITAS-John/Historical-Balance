@@ -1,8 +1,20 @@
 ﻿fh_reunification_route_open = {
 	fh_is_tungning_founder = yes
 	NOR = {
-		has_variable = fh_mainland_claim_abandoned
+		fh_mainland_claim_relinquished = yes
 		has_variable = fh_taiping_fork_pending
+	}
+}
+
+fh_reunification_can_open = {
+	custom_tooltip = {
+		text = fh_reunification_reassert_tt
+		fh_reunification_route_open = yes
+		has_variable = fh_mainland_claim_reasserted
+		NOR = {
+			has_variable = fh_reunification_opened
+			has_variable = fh_reunification_proclaimed
+		}
 	}
 }
 
@@ -10,7 +22,7 @@ fh_reunification_provincial_access = {
 	fh_reunification_route_open = yes
 	has_variable = fh_reunification_opened
 	is_subject = no
-	fh_mainland_has_southeast_coast = yes
+	any_state_region = { fh_constitution_owned_core_region = yes }
 }
 
 fh_reunification_can_negotiate = {
@@ -26,26 +38,12 @@ fh_reunification_can_proclaim = {
 	is_subject = no
 	is_at_war = no
 	custom_tooltip = {
-		text = fh_reunification_coast_tt
-		fh_reunification_direct_region_secure = { REGION = STATE_FUJIAN }
-		fh_reunification_direct_region_secure = { REGION = STATE_GUANGDONG }
-		fh_reunification_direct_region_secure = { REGION = STATE_ZHEJIANG }
-	}
-	custom_tooltip = {
 		text = fh_reunification_seat_tt
 		fh_reunification_secured_inland_seat = yes
 	}
 	custom_tooltip = {
 		text = fh_reunification_core_tt
-		fh_reunification_core_covered = yes
-	}
-	custom_tooltip = {
-		text = fh_reunification_capital_tt
-		fh_reunification_capital_confirmed = yes
-	}
-	custom_tooltip = {
-		text = fh_reunification_policies_tt
-		fh_reunification_policies_settled = yes
+		fh_reunification_regions >= 15
 	}
 	custom_tooltip = {
 		text = fh_reunification_taiping_tt

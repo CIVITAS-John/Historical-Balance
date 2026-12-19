@@ -1,10 +1,4 @@
 ﻿l_english:
- fh_reunification_coastal_audience: "A Court on Two Shores"
- fh_reunification_coastal_audience_desc: "Stay put or take the court to Fujian, Guangdong or Zhejiang."
- fh_reunification_national_audience: "The National Seat"
- fh_reunification_national_audience_desc: "Keep the present seat or return to Nanjing or Beijing."
- fh_reunification_needs_seat_audience_tt: "No seat confirmed or transfer underway"
- fh_reunification_needs_national_audience_tt: "$fh_tungning_name$ independent, directly holding a whole coast and unoccupied Nanjing or Beijing. No transfer underway"
  fh_reunification_destination_owner_tt: "Own all ordinary land there directly. Treaty ports exempt."
  fh_reunification_destination_incorporated_tt: "Ordinary state fully incorporated"
  fh_reunification_destination_occupation_tt: "Ordinary state unoccupied"

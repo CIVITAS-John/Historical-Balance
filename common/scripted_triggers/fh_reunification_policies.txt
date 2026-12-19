@@ -78,17 +78,6 @@ fh_reunification_policy_available = {
 	fh_reunification_$POLICY$_question_available = yes
 }
 
-fh_reunification_policies_settled = {
-	OR = {
-		has_variable = fh_reunification_taiwan_policy
-		fh_reunification_taiwan_question_available = no
-	}
-	OR = {
-		has_variable = fh_reunification_south_policy
-		fh_reunification_south_question_available = no
-	}
-}
-
 fh_reunification_south_tribute_valid = {
 	fh_reunification_southern_subject = yes
 	overlord ?= { var:fh_reunification_south_policy ?= 1 }

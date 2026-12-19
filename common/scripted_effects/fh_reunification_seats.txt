@@ -1,17 +1,4 @@
-﻿fh_open_reunification_seats = {
-	set_variable = { name = fh_reunification_opening_capital value = capital }
-	set_variable = { name = fh_reunification_seat_audience_pending days = 33 }
-	trigger_event = { id = fh_reunification_seats.1 days = 1 popup = yes }
-}
-
-fh_reunification_show_seat_audience = {
-	if = {
-		limit = { NOT = { has_variable = fh_reunification_seat_audience_pending } }
-		set_variable = { name = fh_reunification_seat_audience_pending days = 32 }
-		trigger_event = { id = $EVENT$ popup = yes }
-	}
-}
-
+﻿# Retain handlers for audiences and transfers already in progress in older saves.
 fh_reunification_record_current_seat = {
 	set_variable = { name = fh_reunification_confirmed_seat value = capital }
 }
@@ -130,25 +117,6 @@ fh_reunification_update_seat = {
 		else = { fh_reunification_finish_transfer = yes }
 	}
 	var:fh_reunification_arrival_seat ?= { fh_reunification_clean_arrival_tax = yes }
-	if = {
-		limit = {
-			is_ai = yes
-			fh_reunification_coastal_seat_open = yes
-			NOT = { has_variable = fh_reunification_seat_audience_pending }
-			OR = {
-				fh_reunification_current_seat_valid = yes
-				fh_reunification_seat_ready = { REGION = STATE_FUJIAN }
-				fh_reunification_seat_ready = { REGION = STATE_GUANGDONG }
-				fh_reunification_seat_ready = { REGION = STATE_ZHEJIANG }
-			}
-		}
-		fh_reunification_show_seat_audience = { EVENT = fh_reunification_seats.1 }
-	}
-	else_if = {
-		limit = { fh_reunification_ai_wants_national_seat = yes }
-		set_variable = fh_reunification_ai_national_audience_held
-		fh_reunification_show_seat_audience = { EVENT = fh_reunification_seats.2 }
-	}
 }
 
 # State transfer callbacks can strip this before the next country update.

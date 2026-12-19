@@ -1,9 +1,8 @@
 ﻿fh_refresh_reunification_opening = {
 	if = {
 		limit = {
-			fh_reunification_route_open = yes
-			NOT = { has_variable = fh_reunification_opened }
-			fh_reunification_all_coasts_owned = yes
+			fh_reunification_can_open = yes
+			NOT = { has_journal_entry = fh_je_reunification_of_china }
 		}
 		add_journal_entry = { type = fh_je_reunification_of_china }
 	}
