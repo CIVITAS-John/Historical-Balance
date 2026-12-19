@@ -26,7 +26,53 @@ fh_rebellion_front_changed = {
 
 # Catch up active saves, late entrants, separate peace and merged states.
 on_monthly_pulse_country = {
-	on_actions = { fh_rebellion_update_country }
+	on_actions = { fh_rebellion_evacuate fh_rebellion_update_country }
+}
+
+on_battle_lost = { on_actions = { fh_rebellion_evacuate } }
+on_empty_battle_lost = { on_actions = { fh_rebellion_evacuate } }
+
+fh_rebellion_evacuate = {
+	trigger = {
+		fh_rebellion_principal = yes
+		fh_rebellion_combatant = yes
+		capital ?= { controller ?= { has_war_with = root } }
+	}
+	effect = {
+		if = {
+			limit = { c:CHI ?= this }
+			if = {
+				limit = { fh_rebellion_safe_seat = { REGION = STATE_XIAN } }
+				set_capital = STATE_XIAN
+			}
+			else_if = {
+				limit = { fh_rebellion_safe_seat = { REGION = STATE_SHANXI } }
+				set_capital = STATE_SHANXI
+			}
+			else_if = {
+				limit = { fh_rebellion_safe_seat = { REGION = STATE_SICHUAN } }
+				set_capital = STATE_SICHUAN
+			}
+		}
+		else = {
+			if = {
+				limit = { fh_rebellion_safe_seat = { REGION = STATE_NANJING } }
+				set_capital = STATE_NANJING
+			}
+			else_if = {
+				limit = { fh_rebellion_safe_seat = { REGION = STATE_EASTERN_HUBEI } }
+				set_capital = STATE_EASTERN_HUBEI
+			}
+			else_if = {
+				limit = { fh_rebellion_safe_seat = { REGION = STATE_JIANGXI } }
+				set_capital = STATE_JIANGXI
+			}
+			else_if = {
+				limit = { fh_rebellion_safe_seat = { REGION = STATE_GUANGXI } }
+				set_capital = STATE_GUANGXI
+			}
+		}
+	}
 }
 
 fh_rebellion_update_country = {

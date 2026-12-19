@@ -5,6 +5,14 @@
 	}
 }
 
+fh_rebellion_safe_seat = {
+	any_scope_state = {
+		state_region = s:$REGION$
+		is_treaty_port = no
+		controller ?= owner
+	}
+}
+
 fh_rebellion_principal = {
 	OR = { c:CHI ?= this c:TPG ?= this }
 }
