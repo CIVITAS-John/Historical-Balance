@@ -1,11 +1,9 @@
-﻿# Retain the vanilla play IDs and Taiping mirror. Country annexation
-# must wait for peace.
+﻿# Open with a state demand. The start hook adds the opposing demands.
 REPLACE:dp_taiping_rebellion = {
-	war_goal = fh_china_annex
-	mirror_war_goal = yes
+	war_goal = fh_china_take_state
 	add_infamy_for_starting_initiator_wargoals = no
 
-	texture = "gfx/interface/icons/war_goals/annex_country.dds"
+	texture = "gfx/interface/icons/war_goals/conquer_state.dds"
 
 	selectable_in_lens = {
 		always = no
@@ -53,9 +51,9 @@ REPLACE:dp_taiping_rebellion = {
 }
 
 REPLACE:dp_unify_china = {
-	war_goal = fh_china_annex
+	war_goal = fh_china_take_state
 
-	texture = "gfx/interface/icons/war_goals/annex_country.dds"
+	texture = "gfx/interface/icons/war_goals/conquer_state.dds"
 
 	selectable_in_lens = {
 		OR = {
@@ -91,10 +89,9 @@ REPLACE:dp_unify_china = {
 
 # Separate principals give Tungning its own occupation timers and peace.
 dp_fh_chinese_civil_war = {
-	war_goal = fh_china_annex
-	mirror_war_goal = yes
+	war_goal = fh_china_take_state
 	add_infamy_for_starting_initiator_wargoals = no
-	texture = "gfx/interface/icons/war_goals/annex_country.dds"
+	texture = "gfx/interface/icons/war_goals/conquer_state.dds"
 	selectable_in_lens = { always = no }
 	possible = {
 		fh_civil_war_can_fight = { TARGET = scope:target_country }

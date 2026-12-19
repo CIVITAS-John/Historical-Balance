@@ -205,6 +205,7 @@ fh_heavenly_kingdom.1 = {
 				create_diplomatic_play = {
 					name = taiping_rebellion
 					target_country = c:CHI
+					target_state = c:CHI.capital
 					type = dp_taiping_rebellion
 				}
 				hidden_effect = { #Why? Because the Taiping Rebellion play grants an insane amount of infamy.

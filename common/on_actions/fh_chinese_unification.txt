@@ -40,6 +40,17 @@ fh_china_add_state_goals = {
 		exists = scope:target
 	}
 	effect = {
+		# A state demand cannot be mirrored onto the same state. Counter
+		# with the initiator's capital before adding secondary demands.
+		if = {
+			limit = { fh_rebellion_front = yes }
+			add_war_goal = {
+				holder = scope:target
+				type = fh_china_take_state
+				target_state = scope:initiator.capital
+				primary_demand = yes
+			}
+		}
 		scope:target = { fh_china_contest_states = { HOLDER = scope:initiator } }
 		scope:initiator = { fh_china_contest_states = { HOLDER = scope:target } }
 	}

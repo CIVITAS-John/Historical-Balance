@@ -2,7 +2,11 @@
 # the principal's actual state, never the entire split state region.
 fh_china_contest_states = {
 	every_scope_state = {
-		limit = { is_treaty_port = no }
+		limit = {
+			is_treaty_port = no
+			# The opening demand already covers one state.
+			NOT = { is_target_of_wargoal = $HOLDER$ }
+		}
 		root = {
 			add_war_goal = {
 				holder = $HOLDER$
@@ -50,6 +54,7 @@ fh_civil_war_open_front = {
 			name = dp_fh_chinese_civil_war
 			type = dp_fh_chinese_civil_war
 			target_country = $TARGET$
+			target_state = $TARGET$.capital
 		}
 	}
 }

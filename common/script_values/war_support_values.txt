@@ -278,6 +278,14 @@ war_support_from_stalled_goal_held_by_us = {
 		max = 1
 		multiply = define:NWar|WAR_SUPPORT_CHANGE_STALLED_GOAL_CONVERGENCE
 		multiply = "scope:war.war_goal_time_ramp"
+		# Reduce only the drain above neutral, and only on rebellion fronts.
+		if = {
+			limit = {
+				OR = { fh_rebellion_principal = yes fh_is_tungning_founder = yes }
+				scope:war = { diplomatic_play ?= { fh_rebellion_front = yes } }
+			}
+			multiply = 0.25
+		}
 		multiply = -1
 	}
 }

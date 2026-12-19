@@ -1,9 +1,4 @@
 ﻿l_english:
- war_goal_fh_china_annex_type_name: "$war_goal_annex_country_type_name$"
- war_goal_fh_china_annex_type_desc: "Annex the enemy’s remaining territory at peace. During the war, prolonged occupation can bring individual states under our rule."
- war_goal_fh_china_annex: "$war_goal_annex_country$"
- war_goal_fh_china_annex_desc: "$war_goal_annex_country_desc$"
- war_goal_fh_china_annex_sway_desc: "$war_goal_annex_country_sway_desc$"
  war_goal_fh_china_take_state_type_name: "$war_goal_conquer_state_type_name$"
  war_goal_fh_china_take_state_type_desc: "Hold this state until the occupation timer runs out to claim it. The enemy can take it back."
  war_goal_fh_china_take_state: "$war_goal_conquer_state$"
@@ -13,10 +8,10 @@
  war_goal_fh_china_take_state_desc_partial: "$war_goal_conquer_state_desc_partial$"
 
  dp_fh_chinese_civil_war: "The Chinese Civil War"
- dp_fh_chinese_civil_war_desc: "Both sides can seize and retake states as the armies advance. Defeat risks annexation."
+ dp_fh_chinese_civil_war_desc: "Both sides can seize and retake states as the armies advance."
  dp_fh_chinese_civil_war_tooltip: "$dp_fh_chinese_civil_war_desc$"
  fh_civil_war_no_pact_tt: "No pact binds us to the Heavenly Kingdom"
- fh_civil_war_front_tt: "Open a separate diplomatic play. Both sides can seize and retake states. #n Either side can annex the other at peace.#! Military Goods Costs rise by #n 10%#! for one year."
+ fh_civil_war_front_tt: "Open a separate diplomatic play. Both sides can seize and retake states. Military Goods Costs rise by #n 10%#! for one year."
  fh_civil_war_fight_qing: "Fight Qing"
  fh_civil_war_fight_qing_desc: "Raise our own banner against the Qing. We need no agreement with Hong to make war in our own name."
  fh_civil_war_fight_taiping: "Fight Taiping"
