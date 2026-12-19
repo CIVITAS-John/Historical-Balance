@@ -1,5 +1,39 @@
 ﻿namespace = fh_imperial_capitals
 
+fh_imperial_capitals.4 = {
+	type = country_event
+	placement = root
+	title = fh_move_imperial_capital
+	desc = fh_imperial_capitals.4.d
+	event_image = { texture = "gfx/event_pictures/fictional_history/reunification.dds" }
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	duration = 1
+	cancellation_trigger = {
+		OR = {
+			fh_can_choose_imperial_capital = no
+			has_variable = fh_reunification_transfer_region
+			has_variable = fh_reunification_seat_audience_pending
+		}
+	}
+
+	option = {
+		name = fh_reunification_seats.2.defer
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = fh_imperial_capitals.4.beijing
+		trigger = { fh_imperial_capital_destination = { REGION = STATE_BEIJING } }
+		set_capital = STATE_BEIJING
+		ai_chance = { base = 0 }
+	}
+	option = {
+		name = fh_imperial_capitals.4.nanjing
+		trigger = { fh_imperial_capital_destination = { REGION = STATE_NANJING } }
+		set_capital = STATE_NANJING
+		ai_chance = { base = 0 }
+	}
+}
+
 fh_imperial_capitals.1 = {
 	type = country_event
 	placement = root

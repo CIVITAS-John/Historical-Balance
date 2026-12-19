@@ -1,0 +1,13 @@
+﻿fh_move_imperial_capital = {
+	is_shown = { fh_can_choose_imperial_capital = yes }
+	possible = {
+		NOR = {
+			has_variable = fh_reunification_transfer_region
+			has_variable = fh_reunification_seat_audience_pending
+		}
+	}
+	when_taken = {
+		trigger_event = { id = fh_imperial_capitals.4 popup = yes }
+	}
+	ai_chance = { value = 0 }
+}
