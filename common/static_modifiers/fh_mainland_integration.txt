@@ -1,6 +1,10 @@
-﻿fh_mainland_integration_speed = {
+﻿# Inert until the old 35-day penalties expire in existing saves.
+fh_mainland_integration_speed = {}
+fh_county_magistrates_speed = {}
+
+fh_taiwan_commissioners_speed = {
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds"
-	state_incorporation_speed_mult = -1
+	state_incorporation_speed_mult = 0.02
 }
 
 fh_county_magistrates_bureaucracy = {

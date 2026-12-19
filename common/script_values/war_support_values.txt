@@ -424,6 +424,13 @@ war_support_change = {
 	add = {
 		add = scope:temp_enemy_occupation
 		multiply = define:NWar|WAR_SUPPORT_CHANGE_ENEMY_OCCUPATION_FACTOR
+		if = {
+			limit = {
+				fh_rebellion_principal = yes
+				scope:war = { diplomatic_play ?= { fh_rebellion_front = yes } }
+			}
+			multiply = 0.25
+		}
 		desc = "WAR_SUPPORT_CHANGE_FROM_ENEMY_OCCUPATION"
 	}
 

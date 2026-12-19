@@ -11,6 +11,7 @@
 	}
 	modifier = {
 		state_fh_magistrates_bool = yes
+		state_incorporation_speed_mult = -0.50
 		state_radicals_from_political_movements_mult = -0.25
 	}
 	ai_weight = {

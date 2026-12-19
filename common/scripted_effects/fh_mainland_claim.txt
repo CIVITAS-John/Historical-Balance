@@ -79,7 +79,7 @@ fh_mainland_refresh = {
 			}
 			set_variable = fh_taiping_fork_pending
 			fh_taiping_open_journal = yes
-			fh_mainland_suspend_integration_decrees = yes
+			fh_mainland_clear_integration_country = yes
 			fh_mainland_show_fork = yes
 		}
 		# The launch hook and active-save catch-up both refresh the claim.

@@ -35,50 +35,30 @@ At **50%**, registration is automatic. If the **Port and Village Registers** are
 
 ## Mainland integration
 
-Use ordinary **Incorporate State** projects at their normal Bureaucracy cost. Projects run slower on directly held ordinary land throughout the [mainland core](07-reunification-of-china.md#opening-and-progress), however acquired. This also applies to partial holdings that cannot register as a foothold. Taiwan, southern holdings, treaty ports, and subject land use ordinary rules.
-
-- **Staff local Government Administration.** Offices speed up the project only when people actually work in them. Two half-staffed levels count as one. Inherited Qing offices help just as much as new offices.
-- **Lower actual Turmoil.** Unrest slows incorporation even if other modifiers offset its usual penalties. Enemy occupation or at least 75% Turmoil usually cuts incorporation to one-tenth of normal speed. An occupied foothold cannot register.
-- **Check the current rate.** Update it monthly and show why it changed. The foothold journal reads the same incorporation progress as the state panel.
-
-Integration follows founding Tungning through a change of tag and continues after both journals end. A pending Taiping choice blocks special decrees and journal completion but leaves the slowdown in place. Permanent abandonment restores ordinary incorporation speed.
+Use ordinary **Incorporate State** projects at normal speed and Bureaucracy cost. The founding Tungning government can issue special decrees in unincorporated [mainland core](07-reunification-of-china.md#opening-and-progress) states, including partial holdings but excluding treaty ports. These policies follow tag changes. A pending Taiping choice suspends them; abandonment ends them.
 
 ### State decrees
 
-Set these policies in the usual state decree interface. Each uses **100 base Authority**, adjusted by Power Rank, while assigned. Each state can run one of these three policies at a time; remove the old one to switch. A project can progress without any decree. Preview the change to incorporation speed using the state’s current staffing and Turmoil.
+Set these policies in the usual state decree interface. Each uses **100 base Authority**, adjusted by Power Rank, while assigned. Each state can run one of these three policies at a time; remove the old one to switch. A project can progress without any decree.
 
 | Decree | What it does in this state | What you give up |
 | --- | --- | --- |
-| **Keep the County Magistrates** | **+50%** of local Government Administration’s staffed base Bureaucracy and **25% fewer** new radicals from political movements. | **Halves incorporation speed** before other modifiers. |
-| **Send Taiwan Commissioners** | **+2 percentage points** of incorporation speed per staffed level before Turmoil, up to **+50** at 25 levels. | Political movements create **25% more** new radicals. |
+| **Keep the County Magistrates** | **+50%** of local Government Administration’s staffed base Bureaucracy and **25% fewer** new radicals from political movements. | **−50% incorporation speed**. |
+| **Send Taiwan Commissioners** | **+2% incorporation speed** per Government Administration building level, uncapped. | Political movements create **25% more** new radicals. |
 | **Open Public Relief Offices** | **+5% Food Security**. While unoccupied at 25% or higher Turmoil, reduce each Pop’s radical share by up to 0.5 percentage points monthly. | **−100% Tax Collection**, even when radical removal is inactive. No direct speed bonus. |
 
-For example, with **eight staffed levels and 20% Turmoil**, the state incorporates at **54% of normal speed** before other modifiers. Magistrates cut it to **27%** and provide **200 extra Bureaucracy** with horizontal drawer cabinets. Commissioners raise it to **66%**. Relief changes neither the speed nor the number of radicals at 20% Turmoil. With no decree, a project that would normally take two years reaches the foothold milestone in about **22 months** and finishes in about **44 months**, if conditions stay the same.
-
-The weekly decree check removes the policy once the state finishes incorporating, changes owners, or otherwise loses eligibility. A decree can stay assigned during occupation; the occupied speed penalty takes over at the next refresh, and relief stops removing radicals. Treaties and spontaneous coastal migration keep their own rules.
+Commissioners count every built level each month, regardless of staffing or Turmoil. Twelve levels give +24%; thirty give +60%. Magistrates use staffed levels only for their Bureaucracy bonus. Occupation stops Relief from removing radicals.
 
 ## Implementation and static checks
 
-**Incorporation rate.** Staffed levels equal building level times occupancy. The base rate is `0.40 + 0.04 × min(staffed levels, 10)`. Commissioners add `min(0.02 × staffed levels, 0.50)` to the base. Apply the Turmoil factor and halve the result for magistrates. Their monthly Bureaucracy bonus uses all staffed levels without a cap, at half the workforce-scaled output in vanilla `07_government.txt`. Relief uses `−0.005` for monthly radical removal. Use a **−125 percentage point** speed modifier during occupation or at least 75% Turmoil; ordinary vanilla bonuses generally leave the engine’s 10% floor in effect.
-
-| Actual Turmoil | Rate factor | Speed with eight staffed levels, no decree |
-| --- | ---: | ---: |
-| Below 10% | 1.00 | 72% of normal |
-| 10% to under 25% | 0.75 | 54% of normal |
-| 25% to under 50% | 0.45 | 32% of normal |
-| 50% to under 75% | 0.20 | 14% of normal |
-| 75% and above, or occupied | Use the severe speed penalty | Typically 10% of normal |
-
-**Scripts.**
-
-1. Add shared state eligibility (`fh_mainland_integration_state`), rate values, and the three definitions in `common/decrees/`. Reuse the recorded founding-country scope and [staffed levels value](../../common/script_values/fh_return_to_mainland.txt). Gate the decrees on the founder, campaign, and state; use `has_decree` to exclude the other two policies. Use a single namespaced `state_incorporation_speed_mult` modifier with base `−1`, scaled by `1 − rate` (or `1.25` for the severe penalty). Replace it on an appended monthly country pulse with a 35-day expiry. Initialize or clear it at state creation and owner change, remove it on incorporation, and recheck live eligibility before applying decree effects.
+1. Refresh Commissioners and Magistrates’ Bureaucracy monthly with a 35-day expiry. Clear decrees when the state changes owner or finishes incorporation. Apply the Magistrates’ speed penalty directly on the decree.
 2. For `fh_je_mainland_foothold`, use [automatic registration](../../common/journal_entries/fh_return_to_mainland.txt) in place of the old readiness checks and manual audience. Keep the existing claim and ownership checks for opening. Use live ownership, occupation, and native `incorporation_progress` comparisons for completion. Share the direct ownership rule with reunification, but keep the registration flag and incorporation threshold out of its opening check. For display only, break ties in the order listed under [Mainland foothold](01-mainland-claim.md#mainland-foothold). Use native journal goal display (`current_value` and `goal_add_value` calculated to reach the fixed target). If exact numeric access is unavailable, round down in 10-point steps using the same trigger and leave exact progress in the state panel.
 3. Preserve `fh_return_to_mainland_completed` and the existing levy retirement effect. Clear legacy pending registrations and readiness streaks without repeating an outcome or guessing which state an older save registered. Show the levy bonus the player is actually losing: the [current amendment](../../common/amendments/fh_law_amendments.txt#L62) grants +50% Conscription Rate; the recap shows the same value.
-4. During mobilization, weight AI construction toward barracks and military supplies. Use **Press the Mainland Claims** only with at least 10 regular battalions, no default, a manageable opposing coalition, and either a target at war elsewhere or a target state with at least 25% Turmoil. For decrees, prioritize the coast and both national seats. Favor relief in severe unrest and remove it below 25%; favor commissioners in calm states with at least eight staffed levels and magistrates in staffed states with 25% to under 50% Turmoil.
+4. During mobilization, weight AI construction toward barracks and military supplies. Use **Press the Mainland Claims** only with at least 10 regular battalions, no default, a manageable opposing coalition, and either a target at war elsewhere or a target state with at least 25% Turmoil. For decrees, prioritize the coast and both national seats. Favor relief in severe unrest and remove it below 25%; favor commissioners in calm states with at least eight built levels and magistrates in staffed states with 25% to under 50% Turmoil.
 
 **Static verification.**
 
-- Check zero, fractional, capped, and inherited staffed levels, each Turmoil threshold, and each decree. Check switches, the pending Taiping choice, permanent abandonment, tag changes, and a victorious revolution. Verify that effects never stack or pass to a separate successor.
+- Check zero, inherited, partially staffed and 25+ building levels for each decree. Check switches, the pending Taiping choice, permanent abandonment, tag changes, and a victorious revolution. Verify that effects never stack or pass to a separate successor.
 - Trace full and partial ownership, Macao as a treaty port or ordinary foreign land, treaty-port-only and subject holdings, occupation, recapture, state splits and merges, and incorporation completion. Check simultaneous acquisitions, automatic registration of just one region, loss and recovery, and old saves and reloads. The completed entry cannot repeat, and the levies stay off.
 - Register Beijing or Nanjing with all three southeastern regions missing: reunification stays closed. Acquire all three coasts before starting incorporation: reunification opens and the foothold journal stays active.
 - Trace reassertion, final renunciation, and a pending Qing offer. Check an early Qing war end, war lasting beyond expiry, backdown, defeat, a peace transfer that forces reassertion, and delivered versus unfulfilled Taiping aid. The no-war penalty only applies when Tungning did not follow through; the constitutional debate opens once.
