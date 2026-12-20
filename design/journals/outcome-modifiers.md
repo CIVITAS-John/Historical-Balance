@@ -73,12 +73,14 @@ Cessions transfer only eligible Lanfang parcels under the [Southern Passage land
 
 ## [Constitutional debate](05-constitutional-settlement.md#ratification)
 
-| Final event choice, for any eligible mandate | Modifier on Tungning | Duration | Immediate effects |
-| --- | --- | --- | --- |
-| Negotiate consent | **The Seals of the Estates:** +10% prestige | 2 years | −2% radicals among supporters of the winning mandate and its rivals. |
-| Declare unilaterally | **The Executive Seal:** +10% authority | 4 years | −5% radicals among supporters of the winning mandate; +2% among its rivals. |
+Negotiation grants **The Seals of the Estates** (+10% prestige for 2 years). Declaration grants **The Executive Seal** (+10% authority for 4 years). Neither adds legitimacy toward the follow-up. Apply the population reaction once, regardless of which groups endorsed the mandate.
 
-For these reactions, use the School of Practical Learning for the Republic, the Ming Estates for Ming, and the Army and Fleet for Zheng, regardless of who endorsed the action. The modifier gives no legitimacy toward the follow-up’s threshold.
+| Mandate | Immediate effects in directly owned states |
+| --- | --- |
+| Republic, either choice | −5% radicals nationwide. |
+| Ming, Zheng nominee | −5% radicals among Han in mainland China. |
+| Ming, imperial household nominee | −10% radicals among Han in mainland China; +5% radicals among all cultures outside mainland China. |
+| Zheng, either choice | +10% loyalists among Min and Hakka nationwide. |
 
 ## [The Taiwan Convention](05-constitutional-settlement.md#the-taiwan-convention--republic)
 

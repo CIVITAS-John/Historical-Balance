@@ -47,12 +47,14 @@ fh_constitution_zhu_character = {
 }
 
 fh_constitution_zhu_crown_candidate = {
+	NOT = { has_variable = fh_constitution_zheng_pick }
 	fh_constitution_zhu_character = yes
 	is_adult = yes
 	is_ruler_of_own_country = no
 }
 
 fh_constitution_zhu_successor_candidate = {
+	NOT = { has_variable = fh_constitution_zheng_pick }
 	fh_constitution_zhu_character = yes
 	is_ruler_of_own_country = no
 	NOT = { scope:fh_constitution_zhu_monarch ?= this }

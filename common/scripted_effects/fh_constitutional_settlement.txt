@@ -178,12 +178,11 @@ fh_constitution_confirm = {
 			if = {
 				limit = { $TONE$ = 2 }
 				add_modifier = { name = fh_constitution_charter_by_decree years = 4 }
-				fh_constitution_mandate_reaction = { WINNER = $ROUTE$ FAVOR = fh_constitution_remove_medium_radicals RIVALS = small_radicals }
 			}
 			else = {
 				add_modifier = { name = fh_constitution_charter_by_consent years = 2 }
-				fh_constitution_mandate_reaction = { WINNER = $ROUTE$ FAVOR = fh_mainland_remove_small_radicals RIVALS = fh_mainland_remove_small_radicals }
 			}
+			fh_constitution_mandate_reaction = { ROUTE = $ROUTE$ TONE = $TONE$ }
 			fh_constitution_add_followup = { ROUTE = $ROUTE$ }
 			hidden_effect = { fh_constitution_check_followup = yes }
 		}
@@ -203,17 +202,32 @@ fh_constitution_add_followup = {
 }
 
 fh_constitution_mandate_reaction = {
-	fh_constitution_react = { WINNER = $WINNER$ IG = ig_intelligentsia ROUTE = 1 FAVOR = $FAVOR$ RIVALS = $RIVALS$ }
-	fh_constitution_react = { WINNER = $WINNER$ IG = ig_landowners ROUTE = 2 FAVOR = $FAVOR$ RIVALS = $RIVALS$ }
-	fh_constitution_react = { WINNER = $WINNER$ IG = ig_armed_forces ROUTE = 3 FAVOR = $FAVOR$ RIVALS = $RIVALS$ }
-}
-
-fh_constitution_react = {
 	if = {
-		limit = { $WINNER$ = $ROUTE$ }
-		fh_constitution_radicals = { IG = $IG$ VALUE = $FAVOR$ }
+		limit = { $ROUTE$ = 1 }
+		add_radicals = { value = -0.05 }
 	}
-	else = { fh_constitution_radicals = { IG = $IG$ VALUE = $RIVALS$ } }
+	else_if = {
+		limit = { $ROUTE$ = 2 }
+		every_scope_state = {
+			if = {
+				limit = { fh_mainland_core_state = yes }
+				if = {
+					limit = { $TONE$ = 1 }
+					add_radicals_in_state = { culture = cu:han value = -0.05 }
+				}
+				else = { add_radicals_in_state = { culture = cu:han value = -0.10 } }
+			}
+			else_if = {
+				limit = { $TONE$ = 2 }
+				add_radicals_in_state = { value = 0.05 }
+			}
+		}
+	}
+	else_if = {
+		limit = { $ROUTE$ = 3 }
+		add_loyalists = { culture = cu:min value = 0.10 }
+		add_loyalists = { culture = cu:hakka value = 0.10 }
+	}
 }
 
 fh_constitution_radicals = {

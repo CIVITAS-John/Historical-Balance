@@ -54,21 +54,23 @@ fh_constitution.2 = {
 	placement = root
 	title = fh_constitution.2.t
 	event_image = { texture = "gfx/event_pictures/fictional_history/constitutional_charter.dds" }
-	desc = {
-		first_valid = {
-			triggered_desc = {
-				trigger = { ruler ?= { fh_constitution_zheng_character = yes } }
-				desc = fh_constitution.2.zheng
-			}
-			desc = fh_constitution.2.d
-		}
-	}
+	desc = fh_constitution.2.d
 	flavor = fh_constitution.2.f
 	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 	duration = 30
 
 	trigger = { fh_constitution_choose_tone = { ROUTE = 2 READY = fh_constitution_ming_ready } }
-	cancellation_trigger = { NOT = { fh_constitution_choose_tone = { ROUTE = 2 READY = fh_constitution_ming_ready } } }
+	immediate = {
+		fh_constitution_prepare_young_prince = yes
+		fh_constitution_prepare_zhu_crown = yes
+	}
+	cancellation_trigger = {
+		NOT = {
+			fh_constitution_choose_tone = { ROUTE = 2 READY = fh_constitution_ming_ready }
+			scope:fh_constitution_zheng_nominee ?= { owner = root is_character_alive = yes }
+			scope:fh_constitution_ming_nominee ?= { owner = root is_character_alive = yes }
+		}
+	}
 
 	option = {
 		name = fh_constitution.2.compact
