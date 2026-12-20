@@ -20,6 +20,13 @@ fh_reunification_events.1 = {
 				}
 				trigger_event = { id = fh_reunification_events.5 popup = yes }
 			}
+			if = {
+				limit = {
+					has_variable = fh_reunification_proclaimed
+					OR = { c:TWG ?= this c:MIG ?= this }
+				}
+				fh_reunification_adopt_china_tag = yes
+			}
 			fh_update_provincial_charters = yes
 			fh_update_reunification_settlements = yes
 			fh_schedule_reunification_review = yes

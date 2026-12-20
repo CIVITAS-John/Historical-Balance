@@ -63,7 +63,9 @@ Select **Claim the Mandate of China** as an independent Tungning at peace with t
 | **Chartered Mandate:** Fewer than 20 regions are held directly. | **+20 Prestige and +10 base Legitimacy** for **5 years**. | Reduce radicals among Ming Estates supporters once (5%). |
 | **Direct Mandate:** Tungning holds at least 20 regions directly, even if others have charters. | **+25 Prestige and +10 base Legitimacy** for **7 years**. | Reduce radicals among School of Practical Learning supporters once (5%) and increase radicals among Ming Estates supporters once (2%). |
 
-See [rewards](outcome-modifiers.md#reunification). Proclamation grants no territory and preserves the constitutional settlement. Under either mandate, a Ming monarchy takes the name **Great Ming** and the imperial banner, even if Nanjing is its only seat. The accompanying event reduces radicals by 5% among accepted cultures in mainland core states under Ming or loyal chartered rule. Each government uses its own national average acceptance for each culture (status 4 or higher). Frontier disputes and any future conflict with Taiping remain separate.
+See [rewards](outcome-modifiers.md#reunification). Proclamation grants no territory and preserves the constitutional settlement. Under either mandate, the Zheng crown becomes **Great Zheng**. The republic becomes the **Republic of China** and adopts `CHI`. If another government still holds `CHI`, the name changes immediately and the weekly review adopts the tag when it becomes available.
+
+A Ming monarchy takes the name **Great Ming** and the imperial banner, even if Nanjing is its only seat. The accompanying event reduces radicals by 5% among accepted cultures in mainland core states under Ming or loyal chartered rule. Each government uses its own national average acceptance for each culture (status 4 or higher). Frontier disputes and any future conflict with Taiping remain separate.
 
 ## Static checks
 

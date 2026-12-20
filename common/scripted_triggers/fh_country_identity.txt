@@ -38,7 +38,18 @@ fh_constitution_zheng_government = {
 	}
 }
 
+fh_has_great_zheng_court = {
+	has_variable = fh_reunification_proclaimed
+	fh_constitution_zheng_government = yes
+}
+
+fh_has_republic_of_china = {
+	has_variable = fh_reunification_proclaimed
+	fh_constitution_republic_government = yes
+}
+
 fh_has_great_ming_court = {
+	fh_has_great_zheng_court = no
 	country_has_monarchy_law = yes
 	OR = {
 		has_variable = fh_reunification_proclaimed

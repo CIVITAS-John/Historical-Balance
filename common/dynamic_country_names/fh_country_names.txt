@@ -1,5 +1,19 @@
 ﻿TWG = {
 	dynamic_country_name = {
+		name = dyn_c_fh_great_zheng
+		adjective = dyn_c_fh_great_zheng_adj
+		is_main_tag_only = yes
+		priority = 30
+		trigger = { scope:actor ?= { fh_has_great_zheng_court = yes } }
+	}
+	dynamic_country_name = {
+		name = dyn_c_fh_republic_of_china
+		adjective = CHI_ADJ
+		is_main_tag_only = yes
+		priority = 30
+		trigger = { scope:actor ?= { fh_has_republic_of_china = yes } }
+	}
+	dynamic_country_name = {
 		name = dyn_c_fh_southern_ming_charter
 		adjective = MIG_ADJ
 		is_main_tag_only = yes
@@ -22,6 +36,20 @@
 
 MIG = {
 	dynamic_country_name = {
+		name = dyn_c_fh_great_zheng
+		adjective = dyn_c_fh_great_zheng_adj
+		is_main_tag_only = yes
+		priority = 30
+		trigger = { scope:actor ?= { fh_has_great_zheng_court = yes } }
+	}
+	dynamic_country_name = {
+		name = dyn_c_fh_republic_of_china
+		adjective = CHI_ADJ
+		is_main_tag_only = yes
+		priority = 30
+		trigger = { scope:actor ?= { fh_has_republic_of_china = yes } }
+	}
+	dynamic_country_name = {
 		name = dyn_c_fh_great_ming
 		is_main_tag_only = yes
 		trigger = { scope:actor ?= { fh_has_great_ming_court = yes } }
@@ -40,5 +68,15 @@ MIG = {
 		name = dyn_c_fh_ming_council_republic
 		is_main_tag_only = yes
 		trigger = { coa_def_communist_flag_trigger = yes }
+	}
+}
+
+CHI = {
+	dynamic_country_name = {
+		name = dyn_c_fh_republic_of_china
+		adjective = CHI_ADJ
+		is_main_tag_only = yes
+		priority = 30
+		trigger = { scope:actor ?= { fh_has_republic_of_china = yes } }
 	}
 }

@@ -21,9 +21,25 @@ fh_proclaim_reunification = {
 			fh_grant_direct_mandate = yes
 		}
 		if = {
-			limit = { c:MIG ?= this country_has_monarchy_law = yes }
+			limit = {
+				c:MIG ?= this
+				country_has_monarchy_law = yes
+				fh_constitution_zheng_government = no
+			}
 			trigger_event = { id = fh_reunification_events.6 popup = yes }
 		}
+		fh_reunification_adopt_china_tag = yes
+	}
+}
+
+# A surviving Qing government can still hold CHI at the two-thirds threshold.
+fh_reunification_adopt_china_tag = {
+	if = {
+		limit = {
+			fh_constitution_republic_government = yes
+			NOT = { c:CHI ?= { is_country_alive = yes } }
+		}
+		change_tag = CHI
 	}
 }
 
