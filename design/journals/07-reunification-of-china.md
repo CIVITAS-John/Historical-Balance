@@ -1,6 +1,6 @@
 # The Reunification of China
 
-**The Mandate of China** is the final proclamation in this journal. A majority of the core can recognize Tungning even while other governments hold out.
+**The Mandate of China** is the final proclamation in this journal. Two thirds of the core can recognize Tungning even while other governments hold out.
 
 ## Opening and progress
 
@@ -8,7 +8,7 @@ The journal is visible to the founding country from the start. Reassert the main
 
 An independent Tungning can offer provincial terms once it directly owns any one complete core region. The [warlord breakup](06-mainland-reconquest.md#the-provinces-of-the-ming) extends claims to all 26 Ming formation regions.
 
-**Count 15 of 29 regions.** A region counts once when Tungning and its loyal chartered subjects hold all its ordinary land between them. Any other ordinary holding leaves the region incomplete. Ignore treaty ports; a port alone never counts. Occupying foreign land gives no credit. Incorporation is optional.
+**Count 20 of 29 regions.** A region counts once when Tungning and its loyal chartered subjects hold all its ordinary land between them. Any other ordinary holding leaves the region incomplete. Ignore treaty ports; a port alone never counts. Occupying foreign land gives no credit. Incorporation is optional.
 
 | Core district | State regions |
 | --- | --- |
@@ -56,19 +56,19 @@ Under Southern Ming the Maritime Houses favor direct rule and the Estates favor 
 
 ## Proclaim the settlement
 
-Select **Claim the Mandate of China** as an independent Tungning at peace with the mainland claim intact. Hold at least 15 complete regions and directly own and control Beijing or Nanjing. Settle any outstanding Taiping pact first. Confirming the proclamation checks the map again and ends the journal. The existing capital and overseas policies do not affect the result.
+Select **Claim the Mandate of China** as an independent Tungning at peace with the mainland claim intact. Hold at least 20 complete regions and directly own and control Beijing or Nanjing. Settle any outstanding Taiping pact first. Confirming the proclamation checks the map again and ends the journal. The existing capital and overseas policies do not affect the result.
 
 | Settlement | National reward | Immediate reaction |
 | --- | --- | --- |
-| **Chartered Mandate:** Fewer than 15 regions are held directly. | **+20 Prestige and +10 base Legitimacy** for **5 years**. | Reduce radicals among Ming Estates supporters once (5%). |
-| **Direct Mandate:** Tungning holds at least 15 regions directly, even if others have charters. | **+25 Prestige and +10 base Legitimacy** for **7 years**. | Reduce radicals among School of Practical Learning supporters once (5%) and increase radicals among Ming Estates supporters once (2%). |
+| **Chartered Mandate:** Fewer than 20 regions are held directly. | **+20 Prestige and +10 base Legitimacy** for **5 years**. | Reduce radicals among Ming Estates supporters once (5%). |
+| **Direct Mandate:** Tungning holds at least 20 regions directly, even if others have charters. | **+25 Prestige and +10 base Legitimacy** for **7 years**. | Reduce radicals among School of Practical Learning supporters once (5%) and increase radicals among Ming Estates supporters once (2%). |
 
-See [rewards](outcome-modifiers.md#reunification). Proclamation grants no territory and preserves Tungning’s country identity and constitutional settlement. Frontier disputes and any future conflict with Taiping remain separate.
+See [rewards](outcome-modifiers.md#reunification). Proclamation grants no territory and preserves the constitutional settlement. Under either mandate, a Ming monarchy takes the name **Great Ming** and the imperial banner, even if Nanjing is its only seat. The accompanying event reduces radicals by 5% among accepted cultures in mainland core states under Ming or loyal chartered rule. Each government uses its own national average acceptance for each culture (status 4 or higher). Frontier disputes and any future conflict with Taiping remain separate.
 
 ## Static checks
 
 - Check visibility before reassertion, opening without a coast, monthly catch-up, pending Taiping choice, renunciation and one-time completion.
-- Check 14 and 15 regions, split ownership, charter loyalty, treaty ports and foreign land. Verify 15 direct regions win the Direct Mandate even with other charters.
+- Check 19 and 20 regions, split ownership, charter loyalty, treaty ports and foreign land. Verify 20 direct regions win the Direct Mandate even with other charters.
 - Check both historic capitals, occupation, proclamation from Taiwan, unresolved pacts and transfers already in progress.
 - Trace direct holdings, paying subjects, Vassals, split states and pending journals. Check both sides of the citizenship threshold, protection of incorporated land and the remaining term on mainland reacquisition.
 - Keep the result tied to the founding country through native tag changes. Vanilla China formation and unification plays do not grant this settlement.

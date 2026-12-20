@@ -233,3 +233,24 @@ fh_reunification_events.5 = {
 		default_option = yes
 	}
 }
+
+fh_reunification_events.6 = {
+	type = country_event
+	placement = root
+	title = fh_reunification_events.6.t
+	desc = fh_reunification_events.6.d
+	flavor = fh_reunification_events.6.f
+	event_image = { texture = "gfx/event_pictures/fictional_history/reunification.dds" }
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+	duration = 3
+
+	option = {
+		name = fh_reunification_events.6.a
+		default_option = yes
+		fh_great_ming_reconciliation = yes
+		every_subject_or_below = {
+			limit = { fh_provincial_charter_counts = yes }
+			fh_great_ming_reconciliation = yes
+		}
+	}
+}

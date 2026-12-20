@@ -43,7 +43,7 @@ fh_reunification_can_proclaim = {
 	}
 	custom_tooltip = {
 		text = fh_reunification_core_tt
-		fh_reunification_regions >= 15
+		fh_reunification_regions >= 20
 	}
 	custom_tooltip = {
 		text = fh_reunification_taiping_tt

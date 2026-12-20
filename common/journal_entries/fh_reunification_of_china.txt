@@ -22,7 +22,7 @@
 	progress_desc = fh_reunification_progress
 	current_value = fh_reunification_regions
 	goal_add_value = {
-		value = 15
+		value = 20
 		subtract = fh_reunification_regions
 	}
 

@@ -83,11 +83,11 @@ fh_reunification_region_complete = {
 	NOT = { any_scope_state = { fh_reunification_covered_state = no } }
 }
 
-# Only charters needed to reach the majority affect the reward.
+# Only charters needed to reach two thirds of the 29 regions affect the reward.
 fh_reunification_uses_charters = {
 	NOT = {
 		any_state_region = {
-			count >= 15
+			count >= 20
 			fh_constitution_owned_core_region = yes
 		}
 	}

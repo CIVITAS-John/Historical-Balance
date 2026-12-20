@@ -20,6 +20,31 @@ fh_proclaim_reunification = {
 		else = {
 			fh_grant_direct_mandate = yes
 		}
+		if = {
+			limit = { c:MIG ?= this country_has_monarchy_law = yes }
+			trigger_event = { id = fh_reunification_events.6 popup = yes }
+		}
+	}
+}
+
+# Use the imperial capitals' acceptance test in each participating country.
+fh_great_ming_reconciliation = {
+	every_scope_culture = {
+		limit = {
+			prev = {
+				country_average_culture_pop_acceptance = { culture = prev value >= acceptance_status_4 }
+			}
+		}
+		save_temporary_scope_as = fh_accepted_culture
+		prev = {
+			every_scope_state = {
+				limit = {
+					fh_mainland_core_state = yes
+					any_scope_pop = { culture = scope:fh_accepted_culture }
+				}
+				add_radicals_in_state = { culture = scope:fh_accepted_culture value = -0.05 }
+			}
+		}
 	}
 }
 

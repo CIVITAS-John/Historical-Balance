@@ -26,17 +26,17 @@ Reassertion, renunciation, becoming a Qing tributary, a Taiping pact, or victori
 
 ## Ming flags (`MIG`)
 
-Use this table once a country [forms Ming](../common/country_formation/fh_ming_formation.txt#L1) through Nation Formation. Proclaiming reunification through the journal leaves the country’s existing tag and flag rules in place. The Zhu charter can fly the Southern Ming colors while still on `TWG`; forming `MIG` hands the choice to the national rules below, regardless of the founding court.
+Use this table once a country [forms Ming](../common/country_formation/fh_ming_formation.txt#L1) through Nation Formation. The Ming restoration also uses these rules as soon as Tungning becomes Ming. The Zhu charter can fly the Southern Ming colors while still on `TWG`; forming `MIG` hands the choice to the national rules below, regardless of the founding court.
 
 | Priority | When | Display name and flag |
 | --- | --- | --- |
 | 2100 | Council Republic. | **People’s Republic of Ming** — `MIG_council`, a gold star above a gold hammer and hoe on dark red. Its priority preserves this design over the generic communist flag. |
-| 10 | A monarchy owns all of the Beijing state region. | **Great Ming** — `MIG_imperial`, gold dragon on a red field with gold trim. It wins even if Nanjing is also held. |
-| 10 | A monarchy owns all of the Nanjing state region but does not own all of Beijing. | **Restored Ming** — `MIG_southern`, red sun and blue crescent on white with dark red trim. It shares the banner used by the Zhu charter on `TWG`, which displays **Southern Ming**. |
+| 10 | A Ming monarchy has proclaimed reunification, or a different founder of Ming owns all of Beijing under a monarchy. | **Great Ming** — `MIG_imperial`, gold dragon on a red field with gold trim. It wins even if Nanjing is also held. |
+| 10 | Before proclamation, a monarchy owns all of Nanjing but does not own all of Beijing. | **Restored Ming** — `MIG_southern`, red sun and blue crescent on white with dark red trim. It shares the banner used by the Zhu charter on `TWG`, which displays **Southern Ming**. |
 | 10 | Presidential or Parliamentary Republic. | **Republic of Ming** — `MIG_republic`, a blue and red bicolor with a white sun and crescent. Beijing and Nanjing do not affect the republican flag. |
-| 1 | No Ming-specific rule above applies, including a monarchy without full ownership of either seat. | **Ming** — `MIG`, yellow sun and white crescent on red; higher priority native rules still apply, including the generic anarchist flag. |
+| 1 | No Ming-specific rule above applies, including Tungning’s Ming court holding Beijing before proclamation. | **Ming** — `MIG`, yellow sun and white crescent on red; higher priority native rules still apply, including the generic anarchist flag. |
 
-These are the mod’s existing designs. Keep the [Ming flag definitions](../common/flag_definitions/fh_ming_flags.txt#L1), [artwork](../common/coat_of_arms/coat_of_arms/fh_ming_coa.txt#L1), [identity checks](../common/scripted_triggers/fh_country_identity.txt#L19), and [names](../common/dynamic_country_names/fh_country_names.txt#L34) together. The two court variants depend on present ownership, not the capital’s location, military occupation, or subject holdings. Losing Beijing under a monarchy drops the dragon; the restored banner takes over if Nanjing is still wholly owned, otherwise the plain Ming banner applies. Keep the existing matching subject cantons and let the Nation Formation preview evaluate the prospective founder’s laws and territory as it does today.
+These are the mod’s existing designs. Keep the [Ming flag definitions](../common/flag_definitions/fh_ming_flags.txt#L1), [artwork](../common/coat_of_arms/coat_of_arms/fh_ming_coa.txt#L1), [identity checks](../common/scripted_triggers/fh_country_identity.txt#L19), and [names](../common/dynamic_country_names/fh_country_names.txt#L34) together. For Tungning’s Ming monarchy, the dragon follows proclamation and survives the loss of either seat. Other founders retain the Beijing ownership rule. Keep the existing matching subject cantons and let the Nation Formation preview evaluate the prospective founder’s laws and territory as it does today.
 
 ## Implementation
 

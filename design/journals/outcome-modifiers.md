@@ -108,8 +108,10 @@ At 50% incorporation in one secure coastal region, this entry records the first 
 
 | Final result | Modifier on Tungning | Duration | Immediate effects |
 | --- | --- | --- | --- |
-| Reach 15 regions with the help of charters | **Chartered Mandate:** +20 prestige and +10 base legitimacy | 5 years | −5% radicals among Ming Estates supporters. |
-| Hold at least 15 regions directly | **Direct Mandate:** +25 prestige and +10 base legitimacy | 7 years | −5% radicals among School of Practical Learning supporters; +2% among Ming Estates supporters. |
+| Reach 20 regions with the help of charters | **Chartered Mandate:** +20 prestige and +10 base legitimacy | 5 years | −5% radicals among Ming Estates supporters. |
+| Hold at least 20 regions directly | **Direct Mandate:** +25 prestige and +10 base legitimacy | 7 years | −5% radicals among School of Practical Learning supporters; +2% among Ming Estates supporters. |
+
+Under either mandate, **Great Ming** also removes 5% radicals among accepted cultures in the mainland core states of Ming and its loyal chartered subjects.
 
 ## [The Enemy of Our Enemy](08-taiping-rebellion.md#collect-the-promises)
 

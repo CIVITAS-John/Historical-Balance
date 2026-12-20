@@ -12,7 +12,7 @@ The [aftermath tables](outcome-modifiers.md) hold the immediate effects and time
 | [The Future of Manila](04-philippines.md) | The Philippines holds Manila independently for 90 consecutive days | Secure a Pacific alliance or rule Manila within ten years |
 | [Who Shall Rule the Eastern Sea?](05-constitutional-settlement.md) | On final renunciation or reassertion | A republic, a constitutional Ming court with a Zheng cabinet, or a Zheng monarchy |
 | [The Return to the Mainland](06-mainland-reconquest.md) | Reassertion or direct ownership of one whole mainland coastal region or Nanjing | Reach 50% incorporation in one secure foothold and retire the Registers’ extra levies |
-| [The Reunification of China](07-reunification-of-china.md) | Tungning reasserts its mainland claim | Claim the Mandate of China with 15 of 29 regions and direct control of Beijing or Nanjing |
+| [The Reunification of China](07-reunification-of-china.md) | Tungning reasserts its mainland claim | Claim the Mandate of China with 20 of 29 regions and direct control of Beijing or Nanjing |
 | [The Enemy of Our Enemy](08-taiping-rebellion.md) | The actual Taiping Rebellion begins | Commit or abandon an unsettled claim; negotiate a coastal pact or a larger southern bargain |
 
 ## How the journals fit together
@@ -21,7 +21,7 @@ The [aftermath tables](outcome-modifiers.md) hold the immediate effects and time
 - Reassertion opens the constitutional debate immediately. Opening a separate civil war front can start mobilization independently.
 - The claim has no calendar deadline. If a foothold is already owned when Taiping rises, it resolves the claim first. Otherwise a claim still unresolved, including a pending Qing offer, reaches a mandatory fork. An earlier reassertion makes the wartime pact optional.
 - The Return to the Mainland measures whether Tungning can administer its first foothold. Reach 50% incorporation in one directly held, unoccupied coastal core or Nanjing. Staffed offices speed up the project, turmoil slows it, and local decrees let the court keep magistrates, send commissioners, or fund relief.
-- Reunification opens on reassertion. Loyal chartered subjects count toward the majority. Relocation, incorporation and overseas policies are optional.
+- Reunification opens on reassertion. Loyal chartered subjects count toward the two-thirds requirement. Relocation, incorporation and overseas policies are optional.
 - All four bargaining regions give Tungning a choice of Taiping deals: ordinary recognition with trade, or a heavier wartime commitment for the southern interior outside Taiping’s launch territory.
 - Inland gains and religious support can build a Ming mandate, but losing Taiwan makes it decline. Holding the southern passage or the Philippines builds the Zheng mandate. Under a Ming restoration the Zhu wear the crown and a Zheng heads the cabinet through the stronger of the landed and maritime blocs.
 - Becoming a Qing tributary does not by itself remove Tungning’s southern subjects or pause the other journals. Native subject restrictions still apply.

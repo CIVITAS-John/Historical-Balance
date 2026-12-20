@@ -40,11 +40,19 @@ fh_constitution_zheng_government = {
 
 fh_has_great_ming_court = {
 	country_has_monarchy_law = yes
-	owns_entire_state_region = STATE_BEIJING
+	OR = {
+		has_variable = fh_reunification_proclaimed
+		# Other founders of MIG have no Tungning journal.
+		AND = {
+			fh_is_tungning_founder = no
+			owns_entire_state_region = STATE_BEIJING
+		}
+	}
 }
 
 fh_has_southern_ming_court = {
 	country_has_monarchy_law = yes
+	NOT = { has_variable = fh_reunification_proclaimed }
 	owns_entire_state_region = STATE_NANJING
 	NOT = { owns_entire_state_region = STATE_BEIJING }
 }
