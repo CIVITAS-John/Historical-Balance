@@ -62,7 +62,11 @@ fh_southern_passage_system.101 = {
 			desc = fh_southern_passage_system.101.d
 		}
 	}
-	option = { name = fh_southern_passage_system.101.a default_option = yes }
+	option = {
+		name = fh_southern_passage_system.101.a
+		default_option = yes
+		show_as_tooltip = { fh_southern_passage_secured_goal_rewards = yes }
+	}
 }
 
 fh_southern_passage_system.102 = {
@@ -72,7 +76,11 @@ fh_southern_passage_system.102 = {
 	title = fh_southern_passage_system.102.t
 	event_image = { texture = "gfx/event_pictures/fictional_history/borneo_counting_house.dds" }
 	desc = fh_southern_passage_system.102.d
-	option = { name = fh_southern_passage_system.102.a default_option = yes }
+	option = {
+		name = fh_southern_passage_system.102.a
+		default_option = yes
+		show_as_tooltip = { fh_southern_passage_lost_grants_rewards = yes }
+	}
 }
 
 fh_southern_passage_system.103 = {
@@ -82,7 +90,11 @@ fh_southern_passage_system.103 = {
 	title = fh_southern_passage_system.103.t
 	event_image = { texture = "gfx/event_pictures/fictional_history/southern_passage.dds" }
 	desc = fh_southern_passage_system.103.d
-	option = { name = fh_southern_passage_system.103.a default_option = yes }
+	option = {
+		name = fh_southern_passage_system.103.a
+		default_option = yes
+		show_as_tooltip = { fh_southern_passage_lost_rival_rewards = yes }
+	}
 }
 
 fh_southern_passage_system.104 = {
@@ -100,7 +112,11 @@ fh_southern_passage_system.104 = {
 			desc = fh_southern_passage_system.104.d
 		}
 	}
-	option = { name = fh_southern_passage_system.104.a default_option = yes }
+	option = {
+		name = fh_southern_passage_system.104.a
+		default_option = yes
+		show_as_tooltip = { fh_southern_passage_secured_demo_rewards = yes }
+	}
 }
 
 fh_southern_passage_system.105 = {
@@ -118,7 +134,11 @@ fh_southern_passage_system.105 = {
 			desc = fh_southern_passage_system.105.d
 		}
 	}
-	option = { name = fh_southern_passage_system.105.a default_option = yes }
+	option = {
+		name = fh_southern_passage_system.105.a
+		default_option = yes
+		show_as_tooltip = { fh_southern_passage_concede_rewards = yes }
+	}
 }
 
 fh_southern_passage_system.106 = {
@@ -128,7 +148,11 @@ fh_southern_passage_system.106 = {
 	title = fh_southern_passage_system.106.t
 	event_image = { texture = "gfx/event_pictures/fictional_history/southern_passage.dds" }
 	desc = fh_southern_passage_system.106.d
-	option = { name = fh_southern_passage_system.106.a default_option = yes }
+	option = {
+		name = fh_southern_passage_system.106.a
+		default_option = yes
+		show_as_tooltip = { fh_southern_passage_accommodated_rewards = yes }
+	}
 }
 
 fh_southern_passage_system.107 = {
@@ -146,7 +170,11 @@ fh_southern_passage_system.107 = {
 			desc = fh_southern_passage_system.107.d
 		}
 	}
-	option = { name = fh_southern_passage_system.107.a default_option = yes }
+	option = {
+		name = fh_southern_passage_system.107.a
+		default_option = yes
+		show_as_tooltip = { fh_southern_passage_terms_rewards = yes }
+	}
 }
 
 fh_southern_passage_system.108 = {
@@ -164,7 +192,11 @@ fh_southern_passage_system.108 = {
 			desc = fh_southern_passage_system.108.d
 		}
 	}
-	option = { name = fh_southern_passage_system.108.a default_option = yes }
+	option = {
+		name = fh_southern_passage_system.108.a
+		default_option = yes
+		show_as_tooltip = { fh_southern_passage_partial_concede_rewards = yes }
+	}
 }
 
 fh_southern_passage_system.109 = {
@@ -174,7 +206,11 @@ fh_southern_passage_system.109 = {
 	title = fh_southern_passage_system.109.t
 	event_image = { texture = "gfx/event_pictures/fictional_history/borneo_counting_house.dds" }
 	desc = fh_southern_passage_system.109.d
-	option = { name = fh_southern_passage_system.109.a default_option = yes }
+	option = {
+		name = fh_southern_passage_system.109.a
+		default_option = yes
+		show_as_tooltip = { fh_southern_passage_humiliated_rewards = yes }
+	}
 }
 
 fh_southern_passage_system.110 = {
@@ -184,7 +220,11 @@ fh_southern_passage_system.110 = {
 	title = fh_southern_passage_system.110.t
 	event_image = { texture = "gfx/event_pictures/fictional_history/southern_passage.dds" }
 	desc = fh_southern_passage_system.110.d
-	option = { name = fh_southern_passage_system.110.a default_option = yes }
+	option = {
+		name = fh_southern_passage_system.110.a
+		default_option = yes
+		show_as_tooltip = { fh_southern_passage_demand_defeated_rewards = yes }
+	}
 }
 
 fh_southern_passage_system.111 = {
@@ -194,7 +234,11 @@ fh_southern_passage_system.111 = {
 	title = fh_southern_passage_system.111.t
 	event_image = { texture = "gfx/event_pictures/fictional_history/borneo_counting_house.dds" }
 	desc = fh_southern_passage_system.111.d
-	option = { name = fh_southern_passage_system.111.a default_option = yes }
+	option = {
+		name = fh_southern_passage_system.111.a
+		default_option = yes
+		show_as_tooltip = { fh_southern_passage_concede_rewards = yes }
+	}
 }
 
 # The Dutch demand a parcel. Ceding is the default; the timeout below cedes.
@@ -218,6 +262,7 @@ fh_southern_passage_system.130 = {
 		name = fh_southern_passage_system.130.a
 		default_option = yes
 		custom_tooltip = fh_southern_passage_system.130.a_tt
+		show_as_tooltip = { fh_southern_passage_partial_concede_rewards = yes }
 		ai_chance = {
 			base = 1
 		}
@@ -233,12 +278,19 @@ fh_southern_passage_system.130 = {
 		if = {
 			limit = { fh_southern_passage_court_protected = yes }
 			custom_tooltip = fh_southern_passage_system.130.b_protected_tt
+			show_as_tooltip = { fh_southern_passage_humiliated_rewards = yes }
 		}
 		else_if = {
 			limit = { fh_southern_passage_can_press_demand = yes }
 			custom_tooltip = fh_southern_passage_system.130.b_play_tt
+			show_as_tooltip = { fh_southern_passage_demand_defeated_rewards = yes }
+			custom_tooltip = fh_southern_passage_system.130.loss_tt
+			show_as_tooltip = { fh_southern_passage_concede_rewards = yes }
 		}
-		else = { custom_tooltip = fh_southern_passage_system.130.b_blocked_tt }
+		else = {
+			custom_tooltip = fh_southern_passage_system.130.b_blocked_tt
+			show_as_tooltip = { fh_southern_passage_humiliated_rewards = yes }
+		}
 		ai_chance = {
 			base = 0
 			modifier = {

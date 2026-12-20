@@ -64,6 +64,7 @@
 		color = "gold_positive"
 		conclusion_desc = fh_southern_passage_enforced_desc
 		trigger = { var:fh_southern_passage_result ?= 1 }
+		effect = { show_as_tooltip = { fh_southern_passage_secured_goal_rewards = yes } }
 	}
 	outcome = {
 		header = fh_southern_passage_lost_header
@@ -71,6 +72,7 @@
 		color = "blue_negative"
 		conclusion_desc = fh_southern_passage_lost_desc
 		trigger = { var:fh_southern_passage_result ?= 2 }
+		effect = { show_as_tooltip = { fh_southern_passage_lost_grants_rewards = yes } }
 	}
 	outcome = {
 		header = fh_southern_passage_no_rival_header
@@ -78,6 +80,7 @@
 		color = "gold_positive"
 		conclusion_desc = fh_southern_passage_no_rival_desc
 		trigger = { var:fh_southern_passage_result ?= 3 }
+		effect = { show_as_tooltip = { fh_southern_passage_lost_rival_rewards = yes } }
 	}
 	outcome = {
 		header = fh_southern_passage_demonstrated_header
@@ -85,6 +88,7 @@
 		color = "gold_positive"
 		conclusion_desc = fh_southern_passage_demonstrated_desc
 		trigger = { var:fh_southern_passage_result ?= 4 }
+		effect = { show_as_tooltip = { fh_southern_passage_secured_demo_rewards = yes } }
 	}
 	outcome = {
 		header = fh_southern_passage_accommodated_header
@@ -92,6 +96,7 @@
 		color = "gold_positive"
 		conclusion_desc = fh_southern_passage_accommodated_desc
 		trigger = { var:fh_southern_passage_result ?= 6 }
+		effect = { show_as_tooltip = { fh_southern_passage_accommodated_rewards = yes } }
 	}
 	outcome = {
 		header = fh_southern_passage_terms_header
@@ -99,6 +104,7 @@
 		color = "blue_negative"
 		conclusion_desc = fh_southern_passage_terms_desc
 		trigger = { var:fh_southern_passage_result ?= 7 }
+		effect = { show_as_tooltip = { fh_southern_passage_terms_rewards = yes } }
 	}
 	outcome = {
 		header = fh_southern_passage_partial_header
@@ -106,6 +112,7 @@
 		color = "blue_negative"
 		conclusion_desc = fh_southern_passage_partial_desc
 		trigger = { var:fh_southern_passage_result ?= 8 }
+		effect = { show_as_tooltip = { fh_southern_passage_partial_concede_rewards = yes } }
 	}
 	outcome = {
 		header = fh_southern_passage_demand_defeated_header
@@ -113,6 +120,7 @@
 		color = "gold_positive"
 		conclusion_desc = fh_southern_passage_demand_defeated_desc
 		trigger = { var:fh_southern_passage_result ?= 10 }
+		effect = { show_as_tooltip = { fh_southern_passage_demand_defeated_rewards = yes } }
 	}
 	outcome = {
 		header = fh_southern_passage_humiliated_header
@@ -120,6 +128,7 @@
 		color = "blue_negative"
 		conclusion_desc = fh_southern_passage_humiliated_desc
 		trigger = { var:fh_southern_passage_result ?= 9 }
+		effect = { show_as_tooltip = { fh_southern_passage_humiliated_rewards = yes } }
 	}
 	outcome = {
 		header = fh_southern_passage_taken_header
@@ -127,6 +136,7 @@
 		color = "blue_negative"
 		conclusion_desc = fh_southern_passage_taken_desc
 		trigger = { var:fh_southern_passage_result ?= 11 }
+		effect = { show_as_tooltip = { fh_southern_passage_concede_rewards = yes } }
 	}
 	outcome = {
 		header = fh_southern_passage_conceded_header
@@ -134,5 +144,6 @@
 		color = "blue_negative"
 		conclusion_desc = fh_southern_passage_conceded_desc
 		trigger = { var:fh_southern_passage_result ?= 5 }
+		effect = { show_as_tooltip = { fh_southern_passage_concede_rewards = yes } }
 	}
 }

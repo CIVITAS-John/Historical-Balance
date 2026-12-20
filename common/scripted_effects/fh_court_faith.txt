@@ -460,19 +460,7 @@ fh_court_faith_prepare_settlement_sponsor = {
 }
 
 fh_court_faith_settlement_aftermath = {
-	ig:ig_devout ?= { add_modifier = { name = fh_court_faith_settlement_approval years = 3 } }
-	scope:fh_court_faith_settlement_sponsor ?= {
-		if = {
-			limit = { NOT = { is_interest_group_type = ig_devout } }
-			add_modifier = { name = fh_court_faith_settlement_approval years = 3 }
-		}
-	}
-	if = {
-		limit = { country_has_state_religion = rel:catholic }
-		fh_court_faith_change_partner_relations = { DELTA = 10 }
-	}
-	else = { fh_court_faith_change_partner_relations = { DELTA = -10 } }
-
+	fh_court_faith_settlement_rewards = yes
 	if = {
 		limit = { var:fh_court_faith_law_choice = 1 }
 		add_radicals = { value = -0.02 }
@@ -539,7 +527,7 @@ fh_court_faith_religious_reaction = {
 
 fh_court_faith_apply_faith_reward = {
 	if = {
-		limit = { country_has_state_religion = rel:catholic }
+		limit = { scope:fh_court_faith_adopted_religion = rel:catholic }
 		add_modifier = { name = fh_court_faith_manila_connection years = $YEARS$ }
 		every_scope_state = {
 			limit = { state_region = s:STATE_FORMOSA }
@@ -547,11 +535,11 @@ fh_court_faith_apply_faith_reward = {
 		}
 	}
 	else_if = {
-		limit = { country_has_state_religion = rel:protestant }
+		limit = { scope:fh_court_faith_adopted_religion = rel:protestant }
 		add_modifier = { name = fh_court_faith_translators_press years = $YEARS$ }
 	}
 	else_if = {
-		limit = { country_has_state_religion = rel:confucian }
+		limit = { scope:fh_court_faith_adopted_religion = rel:confucian }
 		add_modifier = { name = fh_court_faith_restored_academies years = $YEARS$ }
 	}
 	else = {
@@ -565,17 +553,25 @@ fh_court_faith_apply_faith_reward = {
 
 fh_court_faith_reward_preview = {
 	custom_tooltip = fh_court_faith_convert_court_tt
+	show_as_tooltip = {
+		var:fh_court_faith_proposed_religion = { save_temporary_scope_as = fh_court_faith_adopted_religion }
+		fh_court_faith_prepare_settlement_sponsor = yes
+		fh_court_faith_settlement_rewards = yes
+		fh_court_faith_apply_faith_reward = { YEARS = $YEARS$ }
+	}
+}
+
+fh_court_faith_settlement_rewards = {
+	ig:ig_devout ?= { add_modifier = { name = fh_court_faith_settlement_approval years = 3 } }
+	scope:fh_court_faith_settlement_sponsor ?= {
+		if = {
+			limit = { NOT = { is_interest_group_type = ig_devout } }
+			add_modifier = { name = fh_court_faith_settlement_approval years = 3 }
+		}
+	}
 	if = {
-		limit = { scope:fh_court_faith_candidate = rel:catholic }
-		custom_tooltip = fh_court_faith_catholic_reward_tt
+		limit = { scope:fh_court_faith_adopted_religion = rel:catholic }
+		fh_court_faith_change_partner_relations = { DELTA = 10 }
 	}
-	else_if = {
-		limit = { scope:fh_court_faith_candidate = rel:protestant }
-		custom_tooltip = fh_court_faith_protestant_reward_tt
-	}
-	else_if = {
-		limit = { scope:fh_court_faith_candidate = rel:confucian }
-		custom_tooltip = fh_court_faith_confucian_reward_tt
-	}
-	else = { custom_tooltip = fh_court_faith_mahayana_reward_tt }
+	else = { fh_court_faith_change_partner_relations = { DELTA = -10 } }
 }

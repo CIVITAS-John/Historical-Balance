@@ -352,8 +352,7 @@ fh_taiping_apply_aftermath = {
 		if = {
 			limit = { has_variable = fh_mainland_claim_abandoned }
 			set_variable = { name = fh_taiping_result value = 1 }
-			add_modifier = { name = fh_mainland_squadrons_stand_down years = 2 }
-			fh_taiping_maritime_radicals = { CHANGE = -0.02 }
+			fh_taiping_abandon_aftermath = yes
 		}
 		else_if = {
 			limit = {
@@ -361,8 +360,7 @@ fh_taiping_apply_aftermath = {
 				OR = { has_variable = fh_taiping_repudiated has_variable = fh_taiping_earned_cession_refused }
 			}
 			set_variable = { name = fh_taiping_result value = 2 }
-			add_modifier = { name = fh_taiping_promises_broken years = 3 }
-			fh_taiping_officer_radicals = { CHANGE = 0.05 }
+			fh_taiping_broken_aftermath = yes
 		}
 		else_if = {
 			limit = {
@@ -374,14 +372,11 @@ fh_taiping_apply_aftermath = {
 			if = {
 				limit = { has_variable = fh_taiping_expanded has_variable = fh_taiping_cession_delivered }
 				set_variable = { name = fh_taiping_result value = 3 }
-				add_modifier = { name = fh_taiping_expanded_bargain_honored years = 5 }
-				fh_taiping_officer_radicals = { CHANGE = -0.10 }
-				fh_taiping_maritime_radicals = { CHANGE = 0.02 }
+				fh_taiping_expanded_aftermath = yes
 			}
 			else = {
 				set_variable = { name = fh_taiping_result value = 4 }
-				add_modifier = { name = fh_taiping_bargain_honored years = 3 }
-				fh_taiping_maritime_radicals = { CHANGE = -0.05 }
+				fh_taiping_fulfilled_aftermath = yes
 			}
 		}
 		else_if = {
@@ -394,19 +389,16 @@ fh_taiping_apply_aftermath = {
 				}
 			}
 			set_variable = { name = fh_taiping_result value = 5 }
-			add_modifier = { name = fh_taiping_bargain_in_part years = 2 }
-			fh_taiping_officer_radicals = { CHANGE = 0.02 }
+			fh_taiping_partial_aftermath = yes
 		}
 		else_if = {
 			limit = { has_variable = fh_taiping_aid_delivered }
 			set_variable = { name = fh_taiping_result value = 6 }
-			add_modifier = { name = fh_taiping_cost_of_intervention years = 2 }
-			fh_taiping_maritime_radicals = { CHANGE = 0.05 }
+			fh_taiping_no_return_aftermath = yes
 		}
 		else = {
 			set_variable = { name = fh_taiping_result value = 7 }
-			add_modifier = { name = fh_taiping_opening_lost years = 1 }
-			fh_taiping_officer_radicals = { CHANGE = 0.02 }
+			fh_taiping_no_bargain_aftermath = yes
 		}
 		if = {
 			limit = {
@@ -434,4 +426,40 @@ fh_taiping_note_qing_capitulation = {
 		limit = { has_variable = fh_taiping_qing_enforcement_window }
 		set_variable = fh_taiping_qing_capitulated
 	}
+}
+
+fh_taiping_abandon_aftermath = {
+	add_modifier = { name = fh_mainland_squadrons_stand_down years = 2 }
+	fh_taiping_maritime_radicals = { CHANGE = -0.02 }
+}
+
+fh_taiping_broken_aftermath = {
+	add_modifier = { name = fh_taiping_promises_broken years = 3 }
+	fh_taiping_officer_radicals = { CHANGE = 0.05 }
+}
+
+fh_taiping_expanded_aftermath = {
+	add_modifier = { name = fh_taiping_expanded_bargain_honored years = 5 }
+	fh_taiping_officer_radicals = { CHANGE = -0.10 }
+	fh_taiping_maritime_radicals = { CHANGE = 0.02 }
+}
+
+fh_taiping_fulfilled_aftermath = {
+	add_modifier = { name = fh_taiping_bargain_honored years = 3 }
+	fh_taiping_maritime_radicals = { CHANGE = -0.05 }
+}
+
+fh_taiping_partial_aftermath = {
+	add_modifier = { name = fh_taiping_bargain_in_part years = 2 }
+	fh_taiping_officer_radicals = { CHANGE = 0.02 }
+}
+
+fh_taiping_no_return_aftermath = {
+	add_modifier = { name = fh_taiping_cost_of_intervention years = 2 }
+	fh_taiping_maritime_radicals = { CHANGE = 0.05 }
+}
+
+fh_taiping_no_bargain_aftermath = {
+	add_modifier = { name = fh_taiping_opening_lost years = 1 }
+	fh_taiping_officer_radicals = { CHANGE = 0.02 }
 }

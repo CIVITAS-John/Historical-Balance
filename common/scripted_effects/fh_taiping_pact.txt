@@ -161,9 +161,7 @@ fh_taiping_ratify = {
 	if = {
 		limit = { has_variable = fh_taiping_recognition_offer }
 		set_variable = fh_taiping_recognized_by_us
-		add_modifier = { name = fh_taiping_recognition_legitimacy years = 1 }
-		ig:ig_devout ?= { add_modifier = { name = fh_taiping_recognition_dissent years = 1 } }
-		ig:ig_landowners ?= { add_modifier = { name = fh_taiping_recognition_dissent years = 1 } }
+		fh_taiping_recognition_cost = yes
 	}
 	fh_taiping_sign_terms = yes
 }
@@ -451,5 +449,19 @@ fh_taiping_toggle_demand = {
 	else_if = {
 		limit = { fh_taiping_coast_available = { REGION = STATE_$COAST$ } }
 		set_variable = fh_taiping_demand_$COAST$
+	}
+}
+
+fh_taiping_recognition_cost = {
+	add_modifier = { name = fh_taiping_recognition_legitimacy years = 1 }
+	ig:ig_devout ?= { add_modifier = { name = fh_taiping_recognition_dissent years = 1 } }
+	ig:ig_landowners ?= { add_modifier = { name = fh_taiping_recognition_dissent years = 1 } }
+}
+
+fh_taiping_preview_recognition = {
+	if = {
+		limit = { has_variable = fh_taiping_recognition_offer }
+		custom_tooltip = fh_taiping_at_signing_tt
+		show_as_tooltip = { fh_taiping_recognition_cost = yes }
 	}
 }

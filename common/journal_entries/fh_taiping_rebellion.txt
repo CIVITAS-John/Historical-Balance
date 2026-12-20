@@ -92,6 +92,7 @@
 		color = "gold_positive"
 		conclusion_desc = fh_taiping_result_abandon_desc
 		trigger = { var:fh_taiping_result ?= 1 }
+		effect = { show_as_tooltip = { fh_taiping_abandon_aftermath = yes } }
 	}
 
 	outcome = {
@@ -100,6 +101,7 @@
 		color = "blue_negative"
 		conclusion_desc = fh_taiping_result_broken_desc
 		trigger = { var:fh_taiping_result ?= 2 }
+		effect = { show_as_tooltip = { fh_taiping_broken_aftermath = yes } }
 	}
 
 	outcome = {
@@ -108,6 +110,7 @@
 		color = "gold_positive"
 		conclusion_desc = fh_taiping_result_expanded_desc
 		trigger = { var:fh_taiping_result ?= 3 }
+		effect = { show_as_tooltip = { fh_taiping_expanded_aftermath = yes } }
 	}
 
 	outcome = {
@@ -116,6 +119,7 @@
 		color = "gold_positive"
 		conclusion_desc = fh_taiping_result_fulfilled_desc
 		trigger = { var:fh_taiping_result ?= 4 }
+		effect = { show_as_tooltip = { fh_taiping_fulfilled_aftermath = yes } }
 	}
 
 	outcome = {
@@ -124,6 +128,7 @@
 		color = "gold_positive"
 		conclusion_desc = fh_taiping_result_partial_desc
 		trigger = { var:fh_taiping_result ?= 5 }
+		effect = { show_as_tooltip = { fh_taiping_partial_aftermath = yes } }
 	}
 
 	outcome = {
@@ -132,6 +137,7 @@
 		color = "blue_negative"
 		conclusion_desc = fh_taiping_result_no_return_desc
 		trigger = { var:fh_taiping_result ?= 6 }
+		effect = { show_as_tooltip = { fh_taiping_no_return_aftermath = yes } }
 	}
 
 	outcome = {
@@ -140,5 +146,6 @@
 		color = "blue_negative"
 		conclusion_desc = fh_taiping_result_no_bargain_desc
 		trigger = { var:fh_taiping_result ?= 7 }
+		effect = { show_as_tooltip = { fh_taiping_no_bargain_aftermath = yes } }
 	}
 }

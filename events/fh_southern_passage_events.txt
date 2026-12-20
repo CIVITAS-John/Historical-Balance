@@ -39,13 +39,11 @@ fh_southern_passage_action.11 = {
 			}
 		}
 		custom_tooltip = fh_southern_passage_action.11.a_tt
-		hidden_effect = {
-			fh_southern_passage_answer_event = {
-				EVENT = 11
-				ELIGIBLE = fh_southern_passage_has_parcel
-				RESPONSE = fh_southern_passage_pay_escorts
-				DELTA = -5
-			}
+		fh_southern_passage_answer_event = {
+			EVENT = 11
+			ELIGIBLE = fh_southern_passage_has_parcel
+			RESPONSE = fh_southern_passage_pay_escorts
+			DELTA = -5
 		}
 	}
 
@@ -63,13 +61,11 @@ fh_southern_passage_action.11 = {
 			}
 		}
 		custom_tooltip = fh_southern_passage_action.11.b_tt
-		hidden_effect = {
-			fh_southern_passage_answer_event = {
-				EVENT = 11
-				ELIGIBLE = fh_southern_passage_has_parcel
-				RESPONSE = fh_southern_passage_allow_private_escorts
-				DELTA = 5
-			}
+		fh_southern_passage_answer_event = {
+			EVENT = 11
+			ELIGIBLE = fh_southern_passage_has_parcel
+			RESPONSE = fh_southern_passage_allow_private_escorts
+			DELTA = 5
 		}
 	}
 
@@ -138,13 +134,11 @@ fh_southern_passage_action.12 = {
 			}
 		}
 		custom_tooltip = fh_southern_passage_action.12.a_tt
-		hidden_effect = {
-			fh_southern_passage_answer_event = {
-				EVENT = 12
-				ELIGIBLE = fh_southern_passage_rival_other_war
-				RESPONSE = fh_southern_passage_launch_sortie
-				DELTA = -5
-			}
+		fh_southern_passage_answer_event = {
+			EVENT = 12
+			ELIGIBLE = fh_southern_passage_rival_other_war
+			RESPONSE = fh_southern_passage_launch_sortie
+			DELTA = -5
 		}
 	}
 
@@ -168,13 +162,11 @@ fh_southern_passage_action.12 = {
 			}
 		}
 		custom_tooltip = fh_southern_passage_action.12.b_tt
-		hidden_effect = {
-			fh_southern_passage_answer_event = {
-				EVENT = 12
-				ELIGIBLE = fh_southern_passage_rival_other_war
-				RESPONSE = fh_southern_passage_maintain_shipping
-				DELTA = 5
-			}
+		fh_southern_passage_answer_event = {
+			EVENT = 12
+			ELIGIBLE = fh_southern_passage_rival_other_war
+			RESPONSE = fh_southern_passage_maintain_shipping
+			DELTA = 5
 		}
 	}
 

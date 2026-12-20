@@ -18,13 +18,11 @@ fh_mainland_court.1 = {
 		trigger = { fh_mainland_memorial_has_sponsor = yes }
 		ai_chance = { base = 100 }
 		custom_tooltip = fh_mainland_court.1.confirm_tt
-		hidden_effect = {
-			fh_mainland_confirm_court_action = {
-				ACTION = 1
-				ELIGIBLE = fh_mainland_memorial_has_sponsor
-				APPLY = fh_mainland_apply_memorials
-				DELTA = 12
-			}
+		fh_mainland_confirm_court_action = {
+			ACTION = 1
+			ELIGIBLE = fh_mainland_memorial_has_sponsor
+			APPLY = fh_mainland_apply_memorials
+			DELTA = 12
 		}
 	}
 	option = {
@@ -53,13 +51,11 @@ fh_mainland_court.2 = {
 		trigger = { fh_mainland_merchants_have_sponsor = yes }
 		ai_chance = { base = 100 }
 		custom_tooltip = fh_mainland_court.2.confirm_tt
-		hidden_effect = {
-			fh_mainland_confirm_court_action = {
-				ACTION = 2
-				ELIGIBLE = fh_mainland_merchants_have_sponsor
-				APPLY = fh_mainland_apply_merchants
-				DELTA = -12
-			}
+		fh_mainland_confirm_court_action = {
+			ACTION = 2
+			ELIGIBLE = fh_mainland_merchants_have_sponsor
+			APPLY = fh_mainland_apply_merchants
+			DELTA = -12
 		}
 	}
 	option = {
@@ -100,10 +96,8 @@ fh_mainland_court.11 = {
 				add = 2
 			}
 		}
-		custom_tooltip = fh_mainland_civil_petition_plus_tt
-		hidden_effect = {
-			fh_mainland_answer_petition = { PETITION = 11 ELIGIBLE = fh_mainland_canton_petition_eligible DELTA = 5 }
-		}
+		custom_tooltip = fh_mainland_petition_plus_tt
+		fh_mainland_answer_petition = { PETITION = 11 ELIGIBLE = fh_mainland_canton_petition_eligible DELTA = 5 }
 	}
 
 	option = {
@@ -116,10 +110,8 @@ fh_mainland_court.11 = {
 				add = 2
 			}
 		}
-		custom_tooltip = fh_mainland_civil_petition_minus_tt
-		hidden_effect = {
-			fh_mainland_answer_petition = { PETITION = 11 ELIGIBLE = fh_mainland_canton_petition_eligible DELTA = -5 }
-		}
+		custom_tooltip = fh_mainland_petition_minus_tt
+		fh_mainland_answer_petition = { PETITION = 11 ELIGIBLE = fh_mainland_canton_petition_eligible DELTA = -5 }
 	}
 }
 
@@ -153,10 +145,8 @@ fh_mainland_court.12 = {
 				add = 2
 			}
 		}
-		custom_tooltip = fh_mainland_civil_petition_plus_tt
-		hidden_effect = {
-			fh_mainland_answer_petition = { PETITION = 12 ELIGIBLE = fh_mainland_fujian_petition_eligible DELTA = 5 }
-		}
+		custom_tooltip = fh_mainland_petition_plus_tt
+		fh_mainland_answer_petition = { PETITION = 12 ELIGIBLE = fh_mainland_fujian_petition_eligible DELTA = 5 }
 	}
 
 	option = {
@@ -169,10 +159,8 @@ fh_mainland_court.12 = {
 				add = 2
 			}
 		}
-		custom_tooltip = fh_mainland_civil_petition_minus_tt
-		hidden_effect = {
-			fh_mainland_answer_petition = { PETITION = 12 ELIGIBLE = fh_mainland_fujian_petition_eligible DELTA = -5 }
-		}
+		custom_tooltip = fh_mainland_petition_minus_tt
+		fh_mainland_answer_petition = { PETITION = 12 ELIGIBLE = fh_mainland_fujian_petition_eligible DELTA = -5 }
 	}
 }
 
@@ -206,10 +194,8 @@ fh_mainland_court.13 = {
 				add = 2
 			}
 		}
-		custom_tooltip = fh_mainland_civil_petition_plus_tt
-		hidden_effect = {
-			fh_mainland_answer_petition = { PETITION = 13 ELIGIBLE = fh_mainland_taiwan_petition_eligible DELTA = 5 }
-		}
+		custom_tooltip = fh_mainland_petition_plus_tt
+		fh_mainland_answer_petition = { PETITION = 13 ELIGIBLE = fh_mainland_taiwan_petition_eligible DELTA = 5 }
 	}
 
 	option = {
@@ -222,10 +208,8 @@ fh_mainland_court.13 = {
 				add = 2
 			}
 		}
-		custom_tooltip = fh_mainland_civil_petition_minus_tt
-		hidden_effect = {
-			fh_mainland_answer_petition = { PETITION = 13 ELIGIBLE = fh_mainland_taiwan_petition_eligible DELTA = -5 }
-		}
+		custom_tooltip = fh_mainland_petition_minus_tt
+		fh_mainland_answer_petition = { PETITION = 13 ELIGIBLE = fh_mainland_taiwan_petition_eligible DELTA = -5 }
 	}
 }
 
@@ -290,13 +274,10 @@ fh_mainland_court.14 = {
 			limit = { fh_mainland_officers_southern = yes }
 			custom_tooltip = fh_mainland_petition_minus_tt
 		}
-		custom_tooltip = fh_mainland_court.14.back_tt
-		hidden_effect = {
-			fh_mainland_answer_officers = {
-				BACKED = yes
-				MAINLAND_DELTA = 5
-				SOUTHERN_DELTA = -5
-			}
+		fh_mainland_answer_officers = {
+			BACKED = yes
+			MAINLAND_DELTA = 5
+			SOUTHERN_DELTA = -5
 		}
 	}
 
@@ -329,13 +310,10 @@ fh_mainland_court.14 = {
 			limit = { fh_mainland_officers_southern = yes }
 			custom_tooltip = fh_mainland_petition_plus_tt
 		}
-		custom_tooltip = fh_mainland_court.14.refuse_tt
-		hidden_effect = {
-			fh_mainland_answer_officers = {
-				BACKED = no
-				MAINLAND_DELTA = -5
-				SOUTHERN_DELTA = 5
-			}
+		fh_mainland_answer_officers = {
+			BACKED = no
+			MAINLAND_DELTA = -5
+			SOUTHERN_DELTA = 5
 		}
 	}
 }
@@ -370,10 +348,8 @@ fh_mainland_court.15 = {
 				add = 2
 			}
 		}
-		custom_tooltip = fh_mainland_civil_petition_plus_tt
-		hidden_effect = {
-			fh_mainland_answer_petition = { PETITION = 15 ELIGIBLE = fh_mainland_refugee_petition_eligible DELTA = 5 }
-		}
+		custom_tooltip = fh_mainland_petition_plus_tt
+		fh_mainland_answer_petition = { PETITION = 15 ELIGIBLE = fh_mainland_refugee_petition_eligible DELTA = 5 }
 	}
 
 	option = {
@@ -386,10 +362,8 @@ fh_mainland_court.15 = {
 				add = 2
 			}
 		}
-		custom_tooltip = fh_mainland_civil_petition_minus_tt
-		hidden_effect = {
-			fh_mainland_answer_petition = { PETITION = 15 ELIGIBLE = fh_mainland_refugee_petition_eligible DELTA = -5 }
-		}
+		custom_tooltip = fh_mainland_petition_minus_tt
+		fh_mainland_answer_petition = { PETITION = 15 ELIGIBLE = fh_mainland_refugee_petition_eligible DELTA = -5 }
 	}
 }
 
@@ -423,10 +397,8 @@ fh_mainland_court.16 = {
 				add = 2
 			}
 		}
-		custom_tooltip = fh_mainland_civil_petition_plus_tt
-		hidden_effect = {
-			fh_mainland_answer_petition = { PETITION = 16 ELIGIBLE = fh_mainland_royal_petition_eligible DELTA = 5 }
-		}
+		custom_tooltip = fh_mainland_petition_plus_tt
+		fh_mainland_answer_petition = { PETITION = 16 ELIGIBLE = fh_mainland_royal_petition_eligible DELTA = 5 }
 	}
 
 	option = {
@@ -439,9 +411,7 @@ fh_mainland_court.16 = {
 				add = 2
 			}
 		}
-		custom_tooltip = fh_mainland_civil_petition_minus_tt
-		hidden_effect = {
-			fh_mainland_answer_petition = { PETITION = 16 ELIGIBLE = fh_mainland_royal_petition_eligible DELTA = -5 }
-		}
+		custom_tooltip = fh_mainland_petition_minus_tt
+		fh_mainland_answer_petition = { PETITION = 16 ELIGIBLE = fh_mainland_royal_petition_eligible DELTA = -5 }
 	}
 }

@@ -35,6 +35,7 @@ fh_mainland_mobilization.2 = {
 	icon = "gfx/interface/icons/event_icons/event_military.dds"
 	option = {
 		name = fh_mainland_mobilization.2.a
+		show_as_tooltip = { fh_mainland_failed_mobilization_penalty = yes }
 		default_option = yes
 	}
 }
@@ -49,6 +50,7 @@ fh_mainland_mobilization.3 = {
 	icon = "gfx/interface/icons/event_icons/event_military.dds"
 	option = {
 		name = fh_mainland_mobilization.3.a
+		show_as_tooltip = { fh_mainland_war_defeat_penalty = yes }
 		default_option = yes
 	}
 }

@@ -90,9 +90,9 @@ fh_strait_accord.3 = {
 		name = fh_strait_accord.3.a
 		if = {
 			limit = { var:fh_strait_offer_result = 1 }
-			custom_tooltip = fh_strait_accord_ratified_aftermath_tt
+			show_as_tooltip = { fh_mainland_renunciation_aftermath = { RESULT = 1 } }
 		}
-		else = { custom_tooltip = fh_strait_accord_unanswered_aftermath_tt }
+		else = { show_as_tooltip = { fh_mainland_renunciation_aftermath = { RESULT = 2 } } }
 	}
 }
 

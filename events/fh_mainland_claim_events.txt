@@ -23,7 +23,7 @@ fh_mainland_claim.1 = {
 				add = -90
 			}
 		}
-		custom_tooltip = fh_mainland_claim_measured_tt
+		show_as_tooltip = { fh_mainland_reassertion_aftermath = { PUBLIC = no } }
 		custom_tooltip = fh_mainland_mobilization_preview_tt
 		hidden_effect = {
 			fh_mainland_refresh = yes
@@ -43,7 +43,7 @@ fh_mainland_claim.1 = {
 				add = 100
 			}
 		}
-		custom_tooltip = fh_mainland_claim_public_tt
+		show_as_tooltip = { fh_mainland_reassertion_aftermath = { PUBLIC = yes } }
 		custom_tooltip = fh_mainland_mobilization_preview_tt
 		hidden_effect = {
 			fh_mainland_refresh = yes
@@ -77,7 +77,7 @@ fh_mainland_claim.2 = {
 				add = -60
 			}
 		}
-		custom_tooltip = fh_mainland_claim_measured_tt
+		show_as_tooltip = { fh_mainland_reassertion_aftermath = { PUBLIC = no } }
 		custom_tooltip = fh_mainland_mobilization_preview_tt
 		hidden_effect = { fh_mainland_answer_fork_reassert = { PUBLIC = no } }
 	}
@@ -91,7 +91,7 @@ fh_mainland_claim.2 = {
 				add = 100
 			}
 		}
-		custom_tooltip = fh_mainland_claim_public_tt
+		show_as_tooltip = { fh_mainland_reassertion_aftermath = { PUBLIC = yes } }
 		custom_tooltip = fh_mainland_mobilization_preview_tt
 		hidden_effect = { fh_mainland_answer_fork_reassert = { PUBLIC = yes } }
 	}
@@ -114,7 +114,8 @@ fh_mainland_claim.2 = {
 			}
 		}
 		custom_tooltip = fh_mainland_claim_abandon_tt
-		custom_tooltip = fh_mainland_renunciation_approval_tt
+		show_as_tooltip = { fh_mainland_renunciation_aftermath = { RESULT = 3 } }
+		show_as_tooltip = { fh_taiping_abandon_aftermath = yes }
 		hidden_effect = {
 			if = {
 				limit = { fh_mainland_fork_open = yes }

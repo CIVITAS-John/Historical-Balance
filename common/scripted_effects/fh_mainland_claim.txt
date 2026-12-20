@@ -251,24 +251,7 @@ fh_mainland_reassert = {
 		fh_constitution_try_open = yes
 		fh_refresh_reunification_opening = yes
 		fh_review_imperial_capitals = yes
-		fh_mainland_claim_radicals = { VALUE = fh_mainland_remove_large_radicals }
-		if = {
-			limit = { always = $PUBLIC$ }
-			add_modifier = { name = fh_mainland_mandate_reaffirmed years = 7 is_decaying = yes }
-			fh_mainland_accommodation_radicals = { VALUE = medium_radicals }
-			if = {
-				limit = { c:CHI ?= { is_country_alive = yes } }
-				change_relations = { country = c:CHI value = -60 }
-			}
-		}
-		else = {
-			add_modifier = { name = fh_mainland_mandate_reaffirmed years = 5 is_decaying = yes }
-			fh_mainland_accommodation_radicals = { VALUE = small_radicals }
-			if = {
-				limit = { c:CHI ?= { is_country_alive = yes } }
-				change_relations = { country = c:CHI value = -30 }
-			}
-		}
+		fh_mainland_reassertion_aftermath = { PUBLIC = $PUBLIC$ }
 		if = {
 			limit = { is_player = yes }
 			set_variable = { name = fh_mainland_declaration_pending days = 2 }
@@ -293,25 +276,9 @@ fh_mainland_renounce = {
 		fh_mainland_remove_claim = { REGION = STATE_GUANGDONG }
 		fh_mainland_remove_claim = { REGION = STATE_SHAOZHOU }
 		fh_mainland_remove_claim = { REGION = STATE_ZHEJIANG }
-		ig:ig_industrialists ?= { add_modifier = { name = fh_mainland_renunciation_approval years = 3 } }
+		fh_mainland_renunciation_aftermath = { RESULT = $RESULT$ }
 		if = {
-			limit = { fh_mainland_officers_mainland = yes }
-			ig:ig_armed_forces ?= { add_modifier = { name = fh_mainland_renunciation_disapproval years = 3 } }
-		}
-		else_if = {
-			limit = { fh_mainland_officers_southern = yes }
-			ig:ig_armed_forces ?= { add_modifier = { name = fh_mainland_renunciation_approval years = 3 } }
-		}
-		if = {
-			limit = { var:fh_mainland_claim_renounced = 1 }
-			add_modifier = { name = fh_mainland_strait_settlement years = 5 }
-			fh_mainland_accommodation_radicals = { VALUE = fh_mainland_remove_large_radicals }
-			fh_mainland_claim_radicals = { VALUE = small_radicals }
-		}
-		else_if = {
-			limit = { has_variable = fh_mainland_claim_abandoned }
-			add_modifier = { name = fh_mainland_island_first years = 2 }
-			fh_mainland_claim_radicals = { VALUE = small_radicals }
+			limit = { $RESULT$ = 3 }
 			fh_taiping_open_journal = yes
 			fh_taiping_close = yes
 			# An active Return to the Mainland reports both decisions in its outcome.
@@ -319,10 +286,6 @@ fh_mainland_renounce = {
 				limit = { NOT = { has_journal_entry = fh_je_mainland_foothold } }
 				fh_queue_journal_report = { EVENT = 30 }
 			}
-		}
-		else = {
-			add_modifier = { name = fh_mainland_unanswered_accord years = 2 }
-			fh_mainland_accommodation_radicals = { VALUE = large_radicals }
 		}
 		fh_constitution_try_open = yes
 	}
@@ -372,5 +335,53 @@ fh_mainland_answer_fork_reassert = {
 			fh_taiping_request_audience = yes
 		}
 		else = { fh_taiping_close = yes }
+	}
+}
+
+fh_mainland_reassertion_aftermath = {
+	fh_mainland_claim_radicals = { VALUE = fh_mainland_remove_large_radicals }
+	if = {
+		limit = { always = $PUBLIC$ }
+		add_modifier = { name = fh_mainland_mandate_reaffirmed years = 7 is_decaying = yes }
+		fh_mainland_accommodation_radicals = { VALUE = medium_radicals }
+		if = {
+			limit = { c:CHI ?= { is_country_alive = yes } }
+			change_relations = { country = c:CHI value = -60 }
+		}
+	}
+	else = {
+		add_modifier = { name = fh_mainland_mandate_reaffirmed years = 5 is_decaying = yes }
+		fh_mainland_accommodation_radicals = { VALUE = small_radicals }
+		if = {
+			limit = { c:CHI ?= { is_country_alive = yes } }
+			change_relations = { country = c:CHI value = -30 }
+		}
+	}
+}
+
+fh_mainland_renunciation_aftermath = {
+	ig:ig_industrialists ?= { add_modifier = { name = fh_mainland_renunciation_approval years = 3 } }
+	if = {
+		limit = { fh_mainland_officers_mainland = yes }
+		ig:ig_armed_forces ?= { add_modifier = { name = fh_mainland_renunciation_disapproval years = 3 } }
+	}
+	else_if = {
+		limit = { fh_mainland_officers_southern = yes }
+		ig:ig_armed_forces ?= { add_modifier = { name = fh_mainland_renunciation_approval years = 3 } }
+	}
+	if = {
+		limit = { $RESULT$ = 1 }
+		add_modifier = { name = fh_mainland_strait_settlement years = 5 }
+		fh_mainland_accommodation_radicals = { VALUE = fh_mainland_remove_large_radicals }
+		fh_mainland_claim_radicals = { VALUE = small_radicals }
+	}
+	else_if = {
+		limit = { $RESULT$ = 3 }
+		add_modifier = { name = fh_mainland_island_first years = 2 }
+		fh_mainland_claim_radicals = { VALUE = small_radicals }
+	}
+	else = {
+		add_modifier = { name = fh_mainland_unanswered_accord years = 2 }
+		fh_mainland_accommodation_radicals = { VALUE = large_radicals }
 	}
 }

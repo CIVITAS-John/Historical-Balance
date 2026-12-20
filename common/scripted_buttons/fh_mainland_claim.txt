@@ -7,10 +7,7 @@
 			text = fh_mainland_court_action_open_tt
 			fh_mainland_court_action_open = yes
 		}
-		custom_tooltip = {
-			text = fh_mainland_memorial_has_sponsor_tt
-			fh_mainland_memorial_has_sponsor = yes
-		}
+		fh_mainland_memorial_has_sponsor = yes
 	}
 	selected = {
 		OR = {
@@ -41,10 +38,7 @@ fh_hear_strait_merchants = {
 			text = fh_mainland_court_action_open_tt
 			fh_mainland_court_action_open = yes
 		}
-		custom_tooltip = {
-			text = fh_mainland_merchants_have_sponsor_tt
-			fh_mainland_merchants_have_sponsor = yes
-		}
+		fh_mainland_merchants_have_sponsor = yes
 	}
 	selected = {
 		OR = {

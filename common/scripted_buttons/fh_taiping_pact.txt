@@ -114,7 +114,11 @@ fh_taiping_add_recognition = {
 	desc = fh_taiping_add_recognition_desc
 	visible = { fh_taiping_can_prepare = yes NOT = { has_variable = fh_taiping_recognition_offer } }
 	ai_chance = { value = 0 }
-	effect = { fh_taiping_toggle_term = { TERM = fh_taiping_recognition_offer ADD = 19 DROP = 20 } }
+	effect = {
+		custom_tooltip = fh_taiping_at_signing_tt
+		show_as_tooltip = { fh_taiping_recognition_cost = yes }
+		fh_taiping_toggle_term = { TERM = fh_taiping_recognition_offer ADD = 19 DROP = 20 }
+	}
 }
 
 fh_taiping_drop_recognition = {
@@ -123,7 +127,9 @@ fh_taiping_drop_recognition = {
 	visible = { fh_taiping_can_prepare = yes has_variable = fh_taiping_recognition_offer }
 	ai_chance = { value = 0 }
 	selected = { has_variable = fh_taiping_recognition_offer }
-	effect = { fh_taiping_toggle_term = { TERM = fh_taiping_recognition_offer ADD = 19 DROP = 20 } }
+	effect = {
+		fh_taiping_toggle_term = { TERM = fh_taiping_recognition_offer ADD = 19 DROP = 20 }
+	}
 }
 
 fh_taiping_offer_coast = {
@@ -139,6 +145,7 @@ fh_taiping_offer_coast = {
 	ai_chance = { value = 0 }
 	effect = {
 		fh_taiping_preview_schedule = { EXPANDED = no RECORDED = no }
+		fh_taiping_preview_recognition = yes
 		hidden_effect = { fh_taiping_send_offer = { EXPANDED = no RECOGNITION_ONLY = no REPORT = 21 } }
 	}
 }
@@ -156,6 +163,7 @@ fh_taiping_offer_south = {
 	ai_chance = { value = 0 }
 	effect = {
 		fh_taiping_preview_schedule = { EXPANDED = yes RECORDED = no }
+		fh_taiping_preview_recognition = yes
 		hidden_effect = { fh_taiping_send_offer = { EXPANDED = yes RECOGNITION_ONLY = no REPORT = 22 } }
 	}
 }
@@ -171,7 +179,10 @@ fh_taiping_offer_recognition_only = {
 		}
 	}
 	ai_chance = { value = 0 }
-	effect = { hidden_effect = { fh_taiping_send_offer = { EXPANDED = no RECOGNITION_ONLY = yes REPORT = 23 } } }
+	effect = {
+		fh_taiping_preview_recognition = yes
+		hidden_effect = { fh_taiping_send_offer = { EXPANDED = no RECOGNITION_ONLY = yes REPORT = 23 } }
+	}
 }
 
 fh_taiping_break_pact = {

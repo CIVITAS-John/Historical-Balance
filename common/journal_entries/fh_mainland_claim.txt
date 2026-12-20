@@ -48,9 +48,9 @@
 		effect = {
 			if = {
 				limit = { has_variable = fh_mainland_public_challenge }
-				custom_tooltip = fh_mainland_claim_public_tt
+				show_as_tooltip = { fh_mainland_reassertion_aftermath = { PUBLIC = yes } }
 			}
-			else = { custom_tooltip = fh_mainland_claim_measured_tt }
+			else = { show_as_tooltip = { fh_mainland_reassertion_aftermath = { PUBLIC = no } } }
 			custom_tooltip = fh_mainland_mobilization_preview_tt
 		}
 	}
@@ -61,8 +61,7 @@
 		conclusion_desc = fh_mainland_claim_ratified_desc
 		trigger = { var:fh_mainland_claim_renounced ?= 1 }
 		effect = {
-			custom_tooltip = fh_strait_accord_ratified_aftermath_tt
-			custom_tooltip = fh_mainland_renunciation_approval_tt
+			show_as_tooltip = { fh_mainland_renunciation_aftermath = { RESULT = 1 } }
 		}
 	}
 	outcome = {
@@ -72,8 +71,7 @@
 		conclusion_desc = fh_mainland_claim_renounced_desc
 		trigger = { var:fh_mainland_claim_renounced ?= 2 }
 		effect = {
-			custom_tooltip = fh_strait_accord_unanswered_aftermath_tt
-			custom_tooltip = fh_mainland_renunciation_approval_tt
+			show_as_tooltip = { fh_mainland_renunciation_aftermath = { RESULT = 2 } }
 		}
 	}
 	outcome = {
@@ -84,7 +82,8 @@
 		trigger = { has_variable = fh_mainland_claim_abandoned }
 		effect = {
 			custom_tooltip = fh_mainland_claim_abandon_tt
-			custom_tooltip = fh_mainland_renunciation_approval_tt
+			show_as_tooltip = { fh_mainland_renunciation_aftermath = { RESULT = 3 } }
+			show_as_tooltip = { fh_taiping_abandon_aftermath = yes }
 		}
 	}
 }

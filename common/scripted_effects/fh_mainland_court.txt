@@ -11,7 +11,7 @@
 }
 
 fh_mainland_confirm_court_action = {
-	fh_mainland_refresh = yes
+	hidden_effect = { fh_mainland_refresh = yes }
 	if = {
 		limit = { fh_mainland_court_action_pending = { ACTION = $ACTION$ } }
 		remove_variable = fh_mainland_court_action_pending
@@ -20,7 +20,7 @@ fh_mainland_confirm_court_action = {
 			set_variable = { name = fh_mainland_court_action_cooldown months = 6 }
 			set_variable = { name = fh_mainland_court_action_active value = $ACTION$ months = 6 }
 			$APPLY$ = yes
-			fh_mainland_change_balance = { DELTA = $DELTA$ }
+			hidden_effect = { fh_mainland_change_balance = { DELTA = $DELTA$ } }
 		}
 	}
 }
@@ -159,7 +159,7 @@ fh_mainland_open_petition = {
 }
 
 fh_mainland_answer_petition = {
-	fh_mainland_refresh = yes
+	hidden_effect = { fh_mainland_refresh = yes }
 	if = {
 		limit = { fh_mainland_court_petition_pending = { PETITION = $PETITION$ } }
 		remove_variable = fh_mainland_court_petition_pending
@@ -173,13 +173,13 @@ fh_mainland_answer_petition = {
 			else = {
 				ig:ig_landowners ?= { add_modifier = { name = fh_mainland_petition_opposition months = 12 } }
 			}
-			fh_mainland_change_balance = { DELTA = $DELTA$ }
+			hidden_effect = { fh_mainland_change_balance = { DELTA = $DELTA$ } }
 		}
 	}
 }
 
 fh_mainland_answer_officers = {
-	fh_mainland_refresh = yes
+	hidden_effect = { fh_mainland_refresh = yes }
 	if = {
 		limit = { fh_mainland_court_petition_pending = { PETITION = 14 } }
 		remove_variable = fh_mainland_court_petition_pending
@@ -198,9 +198,9 @@ fh_mainland_answer_officers = {
 			}
 			if = {
 				limit = { fh_mainland_officers_mainland = yes }
-				fh_mainland_change_balance = { DELTA = $MAINLAND_DELTA$ }
+				hidden_effect = { fh_mainland_change_balance = { DELTA = $MAINLAND_DELTA$ } }
 			}
-			else = { fh_mainland_change_balance = { DELTA = $SOUTHERN_DELTA$ } }
+			else = { hidden_effect = { fh_mainland_change_balance = { DELTA = $SOUTHERN_DELTA$ } } }
 		}
 	}
 }

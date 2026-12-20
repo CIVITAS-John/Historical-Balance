@@ -59,6 +59,10 @@ fh_taiping_pact.2 = {
 		trigger = { fh_taiping_offer_can_ratify = yes }
 		scope:fh_taiping_sender ?= {
 			if = {
+				limit = { has_variable = fh_taiping_recognition_offer }
+				show_as_tooltip = { fh_taiping_recognition_cost = yes }
+			}
+			if = {
 				limit = { has_variable = fh_taiping_expanded }
 				fh_taiping_preview_schedule = { EXPANDED = yes RECORDED = yes }
 			}
@@ -129,6 +133,7 @@ fh_taiping_pact.5 = {
 
 	option = {
 		name = fh_taiping_break_pact
+		show_as_tooltip = { fh_taiping_broken_aftermath = yes }
 		hidden_effect = { fh_taiping_repudiate = yes }
 	}
 	option = { name = fh_taiping_pact.5.b default_option = yes }

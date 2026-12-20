@@ -19,7 +19,7 @@
 	selected = { has_modifier = fh_southern_passage_tariff_relief }
 	effect = {
 		custom_tooltip = fh_southern_passage_tariff_challenge_tt
-		hidden_effect = { fh_southern_passage_do_tariff_challenge = yes }
+		fh_southern_passage_do_tariff_challenge = yes
 	}
 	ai_chance = {
 		value = 0
@@ -65,7 +65,7 @@ fh_southern_passage_military_challenge = {
 	selected = { has_variable = fh_southern_passage_demonstration }
 	effect = {
 		custom_tooltip = fh_southern_passage_military_challenge_tt
-		hidden_effect = { fh_southern_passage_do_military_challenge = yes }
+		fh_southern_passage_do_military_challenge = yes
 	}
 	ai_chance = {
 		value = 0
