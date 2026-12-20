@@ -59,15 +59,17 @@ fh_constitution.2 = {
 	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 	duration = 30
 
-	trigger = { fh_constitution_choose_tone = { ROUTE = 2 READY = fh_constitution_ming_ready } }
-	immediate = {
-		fh_constitution_prepare_young_prince = yes
-		fh_constitution_prepare_zhu_crown = yes
+	trigger = {
+		fh_constitution_choose_tone = { ROUTE = 2 READY = fh_constitution_ming_ready }
+		exists = scope:fh_constitution_patron
+		exists = scope:fh_constitution_zheng_nominee
+		exists = scope:fh_constitution_ming_nominee
 	}
 	cancellation_trigger = {
 		NOT = {
 			fh_constitution_choose_tone = { ROUTE = 2 READY = fh_constitution_ming_ready }
-			scope:fh_constitution_zheng_nominee ?= { owner = root is_character_alive = yes }
+			scope:fh_constitution_patron ?= { owner = root fh_constitution_zheng_character = yes is_adult = yes }
+			scope:fh_constitution_zheng_nominee ?= { owner = root fh_constitution_zhu_character = yes is_adult = no }
 			scope:fh_constitution_ming_nominee ?= { owner = root is_character_alive = yes }
 		}
 	}

@@ -148,6 +148,13 @@ fh_constitution_open_ratification = {
 		if = {
 			limit = { $READY$ = yes }
 			set_variable = { name = fh_constitution_ratification value = $ROUTE$ months = 2 }
+			if = {
+				limit = { $ROUTE$ = 2 }
+				hidden_effect = {
+					fh_constitution_prepare_young_prince = yes
+					fh_constitution_prepare_zhu_crown = yes
+				}
+			}
 			trigger_event = { id = fh_constitution.$ROUTE$ popup = yes }
 		}
 	}
