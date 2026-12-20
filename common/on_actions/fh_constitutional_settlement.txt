@@ -30,7 +30,7 @@ fh_constitution_lifecycle = {
 			limit = { fh_constitution_followup_missing = yes }
 			remove_variable = fh_constitution_streak
 			remove_variable = fh_constitution_streak_timer
-			fh_constitution_show_followup = yes
+			fh_constitution_add_followup = { ROUTE = var:fh_constitution_route }
 			fh_constitution_check_followup = yes
 		}
 		if = {

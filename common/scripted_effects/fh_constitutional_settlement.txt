@@ -146,54 +146,61 @@ fh_constitution_open_ratification = {
 fh_constitution_confirm = {
 	if = {
 		limit = { fh_constitution_choose_tone = { ROUTE = $ROUTE$ READY = $READY$ } }
-		fh_constitution_read_mandates = yes
+		hidden_effect = { fh_constitution_read_mandates = yes }
 		if = {
 			limit = { $READY$ = yes }
-			set_variable = { name = fh_constitution_route value = $ROUTE$ }
-			set_variable = { name = fh_constitution_tone value = $TONE$ }
-			remove_variable = fh_constitution_ratification
+			# Option previews cannot read variables written by the same option.
+			hidden_effect = {
+				set_variable = { name = fh_constitution_route value = $ROUTE$ }
+				set_variable = { name = fh_constitution_tone value = $TONE$ }
+				remove_variable = fh_constitution_ratification
+			}
 			remove_modifier = fh_constitution_debate_penalty
 			# Record the route before law/ruler callbacks can review the debate.
 			if = {
-				limit = { var:fh_constitution_route = 1 }
+				limit = { $ROUTE$ = 1 }
 				fh_constitution_found_republic = yes
 			}
+			else_if = {
+				limit = { $ROUTE$ = 2 }
+				fh_constitution_restore_ming = yes
+			}
 			if = {
-				limit = { var:fh_constitution_tone = 2 }
+				limit = { $TONE$ = 2 }
 				add_modifier = { name = fh_constitution_charter_by_decree years = 4 }
-				fh_constitution_mandate_reaction = { FAVOR = fh_constitution_remove_medium_radicals RIVALS = small_radicals }
+				fh_constitution_mandate_reaction = { WINNER = $ROUTE$ FAVOR = fh_constitution_remove_medium_radicals RIVALS = small_radicals }
 			}
 			else = {
 				add_modifier = { name = fh_constitution_charter_by_consent years = 2 }
-				fh_constitution_mandate_reaction = { FAVOR = fh_mainland_remove_small_radicals RIVALS = fh_mainland_remove_small_radicals }
+				fh_constitution_mandate_reaction = { WINNER = $ROUTE$ FAVOR = fh_mainland_remove_small_radicals RIVALS = fh_mainland_remove_small_radicals }
 			}
-			fh_constitution_show_followup = yes
-			fh_constitution_check_followup = yes
+			fh_constitution_add_followup = { ROUTE = $ROUTE$ }
+			hidden_effect = { fh_constitution_check_followup = yes }
 		}
 	}
 }
 
-fh_constitution_show_followup = {
+fh_constitution_add_followup = {
 	if = {
-		limit = { var:fh_constitution_route = 1 }
+		limit = { $ROUTE$ = 1 }
 		add_journal_entry = { type = fh_je_taiwan_convention }
 	}
 	else_if = {
-		limit = { var:fh_constitution_route = 2 }
+		limit = { $ROUTE$ = 2 }
 		add_journal_entry = { type = fh_je_southern_court_reborn }
 	}
 	else = { add_journal_entry = { type = fh_je_mandate_of_our_own } }
 }
 
 fh_constitution_mandate_reaction = {
-	fh_constitution_react = { IG = ig_intelligentsia ROUTE = 1 FAVOR = $FAVOR$ RIVALS = $RIVALS$ }
-	fh_constitution_react = { IG = ig_landowners ROUTE = 2 FAVOR = $FAVOR$ RIVALS = $RIVALS$ }
-	fh_constitution_react = { IG = ig_armed_forces ROUTE = 3 FAVOR = $FAVOR$ RIVALS = $RIVALS$ }
+	fh_constitution_react = { WINNER = $WINNER$ IG = ig_intelligentsia ROUTE = 1 FAVOR = $FAVOR$ RIVALS = $RIVALS$ }
+	fh_constitution_react = { WINNER = $WINNER$ IG = ig_landowners ROUTE = 2 FAVOR = $FAVOR$ RIVALS = $RIVALS$ }
+	fh_constitution_react = { WINNER = $WINNER$ IG = ig_armed_forces ROUTE = 3 FAVOR = $FAVOR$ RIVALS = $RIVALS$ }
 }
 
 fh_constitution_react = {
 	if = {
-		limit = { var:fh_constitution_route = $ROUTE$ }
+		limit = { $WINNER$ = $ROUTE$ }
 		fh_constitution_radicals = { IG = $IG$ VALUE = $FAVOR$ }
 	}
 	else = { fh_constitution_radicals = { IG = $IG$ VALUE = $RIVALS$ } }
@@ -237,6 +244,15 @@ fh_constitution_ai_ratify = {
 fh_constitution_check_followup = {
 	if = {
 		limit = { fh_constitution_followup_active = yes }
+		# Older saves can already have a ratified mandate but no coronation.
+		if = {
+			limit = {
+				var:fh_constitution_route ?= 2
+				NOT = { has_variable = fh_southern_ming_restored }
+				fh_constitution_ming_eligible = yes
+			}
+			fh_constitution_restore_ming = yes
+		}
 		if = {
 			limit = { fh_constitution_followup_conditions = yes }
 			if = {
@@ -294,8 +310,6 @@ fh_constitution_finish_followup = {
 		}
 		else_if = {
 			limit = { var:fh_constitution_route = 2 }
-			# The charter is final before its citizenship consequences can change legitimacy.
-			fh_restore_southern_ming_citizenship = yes
 			add_modifier = { name = fh_constitution_southern_court_reborn years = 5 }
 			fh_constitution_radicals = { IG = ig_intelligentsia VALUE = small_radicals }
 			fh_constitution_radicals = { IG = ig_landowners VALUE = fh_constitution_remove_medium_radicals }
