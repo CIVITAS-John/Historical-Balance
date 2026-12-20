@@ -316,6 +316,16 @@ fh_constitution_seat_founding_minister = {
 	}
 }
 
+fh_constitution_reshuffle_cost = {
+	hidden_effect = {
+		if = {
+			limit = { has_modifier = fh_constitution_cabinet_reshuffle }
+			remove_modifier = fh_constitution_cabinet_reshuffle
+		}
+	}
+	add_modifier = { name = fh_constitution_cabinet_reshuffle months = 6 }
+}
+
 fh_constitution_replace_first_minister = {
 	if = {
 		limit = {
@@ -329,11 +339,7 @@ fh_constitution_replace_first_minister = {
 		scope:fh_constitution_minister_fallback ?= { fh_constitution_appoint_minister = yes }
 		if = {
 			limit = { fh_constitution_ming_minister_serving = yes }
-			if = {
-				limit = { has_modifier = fh_constitution_cabinet_reshuffle }
-				remove_modifier = fh_constitution_cabinet_reshuffle
-			}
-			add_modifier = { name = fh_constitution_cabinet_reshuffle months = 6 }
+			hidden_effect = { fh_constitution_reshuffle_cost = yes }
 		}
 	}
 }

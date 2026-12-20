@@ -45,35 +45,26 @@ fh_constitution_endorsement_open = {
 }
 
 fh_constitution_civic_sponsor = {
-	custom_tooltip = {
-		text = fh_constitution_civic_sponsor_tt
-		OR = {
-			ig:ig_intelligentsia ?= { is_in_government = yes }
-			ig:ig_trade_unions ?= { is_in_government = yes }
-		}
+	OR = {
+		ig:ig_intelligentsia ?= { is_in_government = yes }
+		ig:ig_trade_unions ?= { is_in_government = yes }
 	}
 }
 
 fh_constitution_zhu_sponsor = {
-	custom_tooltip = {
-		text = fh_constitution_zhu_sponsor_tt
-		OR = {
-			ig:ig_landowners ?= { is_in_government = yes }
-			AND = {
-				fh_constitution_ritual_academies = yes
-				ig:ig_devout ?= { is_in_government = yes }
-			}
+	OR = {
+		ig:ig_landowners ?= { is_in_government = yes }
+		AND = {
+			fh_constitution_ritual_academies = yes
+			ig:ig_devout ?= { is_in_government = yes }
 		}
 	}
 }
 
 fh_constitution_zheng_sponsor = {
-	custom_tooltip = {
-		text = fh_constitution_zheng_sponsor_tt
-		OR = {
-			ig:ig_armed_forces ?= { is_in_government = yes }
-			ig:ig_landowners ?= { is_in_government = yes }
-		}
+	OR = {
+		ig:ig_armed_forces ?= { is_in_government = yes }
+		ig:ig_landowners ?= { is_in_government = yes }
 	}
 }
 

@@ -10,24 +10,17 @@
 		var:fh_constitution_last_endorsement ?= 1
 	}
 	effect = {
-		if = {
-			limit = { fh_constitution_civic_sponsor = yes }
-			custom_tooltip = fh_constitution_sponsored_tt
-		}
-		else = { custom_tooltip = fh_constitution_unsponsored_tt }
-		hidden_effect = {
-			fh_constitution_endorse = {
-				ROUTE = 1
-				REPORT = 1
-				SPONSOR = fh_constitution_civic_sponsor
-				ELIGIBLE = always
-				MANDATE = fh_constitution_republic
-				RIVAL_1 = fh_constitution_ming
-				RIVAL_2 = fh_constitution_zheng
-				FIRST = ig_intelligentsia
-				SECOND = ig_trade_unions
-				OPPONENT = ig_landowners
-			}
+		fh_constitution_endorse = {
+			ROUTE = 1
+			REPORT = 1
+			SPONSOR = fh_constitution_civic_sponsor
+			ELIGIBLE = always
+			MANDATE = fh_constitution_republic
+			RIVAL_1 = fh_constitution_ming
+			RIVAL_2 = fh_constitution_zheng
+			FIRST = ig_intelligentsia
+			SECOND = ig_trade_unions
+			OPPONENT = ig_landowners
 		}
 	}
 	ai_chance = {
@@ -78,24 +71,17 @@ fh_constitution_invite_zhu = {
 		var:fh_constitution_last_endorsement ?= 2
 	}
 	effect = {
-		if = {
-			limit = { fh_constitution_zhu_sponsor = yes }
-			custom_tooltip = fh_constitution_sponsored_tt
-		}
-		else = { custom_tooltip = fh_constitution_unsponsored_tt }
-		hidden_effect = {
-			fh_constitution_endorse = {
-				ROUTE = 2
-				REPORT = 2
-				SPONSOR = fh_constitution_zhu_sponsor
-				ELIGIBLE = fh_constitution_ming_unlocked
-				MANDATE = fh_constitution_ming
-				RIVAL_1 = fh_constitution_republic
-				RIVAL_2 = fh_constitution_zheng
-				FIRST = ig_landowners
-				SECOND = ig_devout
-				OPPONENT = ig_industrialists
-			}
+		fh_constitution_endorse = {
+			ROUTE = 2
+			REPORT = 2
+			SPONSOR = fh_constitution_zhu_sponsor
+			ELIGIBLE = fh_constitution_ming_unlocked
+			MANDATE = fh_constitution_ming
+			RIVAL_1 = fh_constitution_republic
+			RIVAL_2 = fh_constitution_zheng
+			FIRST = ig_landowners
+			SECOND = ig_devout
+			OPPONENT = ig_industrialists
 		}
 	}
 	ai_chance = {
@@ -143,24 +129,17 @@ fh_constitution_zheng_petition = {
 		var:fh_constitution_last_endorsement ?= 3
 	}
 	effect = {
-		if = {
-			limit = { fh_constitution_zheng_sponsor = yes }
-			custom_tooltip = fh_constitution_sponsored_tt
-		}
-		else = { custom_tooltip = fh_constitution_unsponsored_tt }
-		hidden_effect = {
-			fh_constitution_endorse = {
-				ROUTE = 3
-				REPORT = 3
-				SPONSOR = fh_constitution_zheng_sponsor
-				ELIGIBLE = always
-				MANDATE = fh_constitution_zheng
-				RIVAL_1 = fh_constitution_republic
-				RIVAL_2 = fh_constitution_ming
-				FIRST = ig_armed_forces
-				SECOND = ig_landowners
-				OPPONENT = ig_intelligentsia
-			}
+		fh_constitution_endorse = {
+			ROUTE = 3
+			REPORT = 3
+			SPONSOR = fh_constitution_zheng_sponsor
+			ELIGIBLE = always
+			MANDATE = fh_constitution_zheng
+			RIVAL_1 = fh_constitution_republic
+			RIVAL_2 = fh_constitution_ming
+			FIRST = ig_armed_forces
+			SECOND = ig_landowners
+			OPPONENT = ig_intelligentsia
 		}
 	}
 	ai_chance = {

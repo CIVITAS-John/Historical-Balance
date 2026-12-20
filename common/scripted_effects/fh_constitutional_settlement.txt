@@ -48,15 +48,18 @@ fh_constitution_endorse = {
 			fh_constitution_endorsement_open = yes
 			$ELIGIBLE$ = yes
 		}
-		set_variable = { name = fh_constitution_endorsement_cooldown months = 3 }
-		set_variable = { name = fh_constitution_last_endorsement value = $ROUTE$ }
-		fh_constitution_read_mandates = yes
-		change_variable = { name = $MANDATE$ add = 20 }
-		change_variable = { name = $RIVAL_1$ subtract = 8 }
-		change_variable = { name = $RIVAL_2$ subtract = 8 }
+		hidden_effect = {
+			set_variable = { name = fh_constitution_endorsement_cooldown months = 3 }
+			set_variable = { name = fh_constitution_last_endorsement value = $ROUTE$ }
+			fh_constitution_read_mandates = yes
+			change_variable = { name = $MANDATE$ add = 20 }
+			change_variable = { name = $RIVAL_1$ subtract = 8 }
+			change_variable = { name = $RIVAL_2$ subtract = 8 }
+		}
 		if = {
 			limit = { $SPONSOR$ = yes }
-			change_variable = { name = $MANDATE$ add = 5 }
+			custom_tooltip = $MANDATE$_sponsored_tt
+			hidden_effect = { change_variable = { name = $MANDATE$ add = 5 } }
 			if = {
 				limit = { ig:$FIRST$ ?= { is_in_government = yes } }
 				ig:$FIRST$ ?= { add_modifier = { name = fh_constitution_endorsement_approval months = 6 } }
@@ -65,10 +68,13 @@ fh_constitution_endorse = {
 				ig:$SECOND$ ?= { add_modifier = { name = fh_constitution_endorsement_approval months = 6 } }
 			}
 		}
-		else = { add_modifier = { name = fh_constitution_unsponsored_campaign months = 3 } }
-		fh_constitution_write_mandates = yes
+		else = {
+			custom_tooltip = $MANDATE$_unsponsored_tt
+			add_modifier = { name = fh_constitution_unsponsored_campaign months = 3 }
+		}
+		hidden_effect = { fh_constitution_write_mandates = yes }
 		ig:$OPPONENT$ ?= { add_modifier = { name = fh_constitution_endorsement_disapproval months = 6 } }
-		fh_constitution_review = yes
+		hidden_effect = { fh_constitution_review = yes }
 		fh_show_journal_action_report = { EVENT = $REPORT$ }
 	}
 }
@@ -118,16 +124,20 @@ fh_constitution_open_petition = {
 fh_constitution_answer_petition = {
 	if = {
 		limit = { fh_constitution_petition_valid = { PETITION = $PETITION$ ELIGIBLE = $ELIGIBLE$ } }
-		remove_variable = fh_constitution_petition
-		fh_constitution_read_mandates = yes
-		change_variable = { name = $MANDATE$ add = $DELTA$ }
-		fh_constitution_write_mandates = yes
-		ig:$IG$ ?= { add_modifier = { name = $APPROVAL$ months = 6 } }
+		hidden_effect = {
+			remove_variable = fh_constitution_petition
+			fh_constitution_read_mandates = yes
+			change_variable = { name = $MANDATE$ add = $DELTA$ }
+			fh_constitution_write_mandates = yes
+		}
 		if = {
 			limit = { $DELTA$ > 0 }
+			custom_tooltip = $MANDATE$_back_tt
 			add_modifier = { name = fh_constitution_petition_concessions months = 6 }
 		}
-		fh_constitution_review = yes
+		else = { custom_tooltip = $MANDATE$_reject_tt }
+		ig:$IG$ ?= { add_modifier = { name = $APPROVAL$ months = 6 } }
+		hidden_effect = { fh_constitution_review = yes }
 	}
 }
 
@@ -159,7 +169,7 @@ fh_constitution_confirm = {
 			# Record the route before law/ruler callbacks can review the debate.
 			if = {
 				limit = { $ROUTE$ = 1 }
-				fh_constitution_found_republic = yes
+				fh_constitution_found_republic = { TONE = $TONE$ }
 			}
 			else_if = {
 				limit = { $ROUTE$ = 2 }
@@ -281,6 +291,29 @@ fh_constitution_check_followup = {
 	}
 }
 
+# The journal previews the same rewards delivered by the six-month check.
+fh_constitution_taiwan_convention_aftermath = {
+	add_modifier = { name = fh_constitution_convention_confidence years = 5 }
+	fh_constitution_radicals = { IG = ig_intelligentsia VALUE = fh_constitution_remove_medium_radicals }
+	fh_constitution_radicals = { IG = ig_landowners VALUE = small_radicals }
+}
+
+fh_constitution_houses_aftermath = {
+	fh_constitution_radicals = { IG = ig_industrialists VALUE = fh_constitution_remove_medium_radicals }
+}
+
+fh_constitution_southern_court_reborn_aftermath = {
+	add_modifier = { name = fh_constitution_southern_court_reborn years = 5 }
+	fh_constitution_radicals = { IG = ig_intelligentsia VALUE = small_radicals }
+	fh_constitution_radicals = { IG = ig_landowners VALUE = fh_constitution_remove_medium_radicals }
+}
+
+fh_constitution_mandate_of_our_own_aftermath = {
+	add_modifier = { name = fh_constitution_mandate_of_our_own years = 5 }
+	fh_constitution_radicals = { IG = ig_armed_forces VALUE = fh_constitution_remove_medium_radicals }
+	fh_constitution_radicals = { IG = ig_intelligentsia VALUE = small_radicals }
+}
+
 fh_constitution_finish_followup = {
 	if = {
 		limit = { var:fh_constitution_route = 2 }
@@ -304,25 +337,19 @@ fh_constitution_finish_followup = {
 		remove_variable = fh_constitution_streak
 		if = {
 			limit = { var:fh_constitution_route = 1 }
-			add_modifier = { name = fh_constitution_convention_confidence years = 5 }
-			fh_constitution_radicals = { IG = ig_intelligentsia VALUE = fh_constitution_remove_medium_radicals }
-			fh_constitution_radicals = { IG = ig_landowners VALUE = small_radicals }
+			fh_constitution_taiwan_convention_aftermath = yes
 		}
 		else_if = {
 			limit = { var:fh_constitution_route = 2 }
-			add_modifier = { name = fh_constitution_southern_court_reborn years = 5 }
-			fh_constitution_radicals = { IG = ig_intelligentsia VALUE = small_radicals }
-			fh_constitution_radicals = { IG = ig_landowners VALUE = fh_constitution_remove_medium_radicals }
+			fh_constitution_southern_court_reborn_aftermath = yes
 			if = {
 				limit = { var:fh_constitution_founding_bloc ?= ig:ig_industrialists }
-				fh_constitution_radicals = { IG = ig_industrialists VALUE = fh_constitution_remove_medium_radicals }
+				fh_constitution_houses_aftermath = yes
 			}
 			trigger_event = { id = fh_constitution.4 popup = yes }
 		}
 		else = {
-			add_modifier = { name = fh_constitution_mandate_of_our_own years = 5 }
-			fh_constitution_radicals = { IG = ig_armed_forces VALUE = fh_constitution_remove_medium_radicals }
-			fh_constitution_radicals = { IG = ig_intelligentsia VALUE = small_radicals }
+			fh_constitution_mandate_of_our_own_aftermath = yes
 		}
 	}
 	else_if = {

@@ -107,7 +107,7 @@ fh_je_taiwan_convention = {
 				has_variable = fh_constitution_followup_complete
 			}
 		}
-		effect = { custom_tooltip = fh_constitution_taiwan_convention_aftermath_tt }
+		effect = { show_as_tooltip = { fh_constitution_taiwan_convention_aftermath = yes } }
 	}
 }
 
@@ -140,7 +140,11 @@ fh_je_southern_court_reborn = {
 				has_variable = fh_constitution_followup_complete
 			}
 		}
-		effect = { custom_tooltip = fh_constitution_southern_court_reborn_aftermath_tt }
+		effect = {
+			show_as_tooltip = { fh_constitution_southern_court_reborn_aftermath = yes }
+			custom_tooltip = fh_constitution_houses_lead_tt
+			show_as_tooltip = { fh_constitution_houses_aftermath = yes }
+		}
 	}
 }
 
@@ -182,6 +186,6 @@ fh_je_mandate_of_our_own = {
 				has_variable = fh_constitution_followup_complete
 			}
 		}
-		effect = { custom_tooltip = fh_constitution_mandate_of_our_own_aftermath_tt }
+		effect = { show_as_tooltip = { fh_constitution_mandate_of_our_own_aftermath = yes } }
 	}
 }

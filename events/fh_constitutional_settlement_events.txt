@@ -24,9 +24,7 @@ fh_constitution.1 = {
 				add = -100
 			}
 		}
-		custom_tooltip = fh_constitution_compact_tt
-		custom_tooltip = fh_constitution.1.compact_tt
-		hidden_effect = { fh_constitution_confirm = { ROUTE = 1 READY = fh_constitution_republic_ready TONE = 1 } }
+		fh_constitution_confirm = { ROUTE = 1 READY = fh_constitution_republic_ready TONE = 1 }
 	}
 	option = {
 		name = fh_constitution.1.proclamation
@@ -40,9 +38,7 @@ fh_constitution.1 = {
 				add = 100
 			}
 		}
-		custom_tooltip = fh_constitution_proclamation_tt
-		custom_tooltip = fh_constitution.1.proclamation_tt
-		hidden_effect = { fh_constitution_confirm = { ROUTE = 1 READY = fh_constitution_republic_ready TONE = 2 } }
+		fh_constitution_confirm = { ROUTE = 1 READY = fh_constitution_republic_ready TONE = 2 }
 	}
 	option = {
 		name = fh_constitution.1.defer
@@ -144,8 +140,7 @@ fh_constitution.3 = {
 				add = -100
 			}
 		}
-		custom_tooltip = fh_constitution_compact_tt
-		hidden_effect = { fh_constitution_confirm = { ROUTE = 3 READY = fh_constitution_zheng_ready TONE = 1 } }
+		fh_constitution_confirm = { ROUTE = 3 READY = fh_constitution_zheng_ready TONE = 1 }
 	}
 	option = {
 		name = fh_constitution.3.proclamation
@@ -159,8 +154,7 @@ fh_constitution.3 = {
 				add = 100
 			}
 		}
-		custom_tooltip = fh_constitution_proclamation_tt
-		hidden_effect = { fh_constitution_confirm = { ROUTE = 3 READY = fh_constitution_zheng_ready TONE = 2 } }
+		fh_constitution_confirm = { ROUTE = 3 READY = fh_constitution_zheng_ready TONE = 2 }
 	}
 	option = {
 		name = fh_constitution.3.defer
@@ -264,7 +258,6 @@ fh_constitution.11 = {
 
 	option = {
 		name = fh_constitution.11.back
-		custom_tooltip = fh_constitution_petition_back_tt
 		ai_chance = {
 			base = 50
 			modifier = {
@@ -272,20 +265,17 @@ fh_constitution.11 = {
 				add = 30
 			}
 		}
-		hidden_effect = {
-			fh_constitution_answer_petition = {
-				PETITION = 11
-				ELIGIBLE = fh_constitution_civic_electorate
-				MANDATE = fh_constitution_republic
-				DELTA = 10
-				IG = ig_intelligentsia
-				APPROVAL = fh_constitution_petition_approval
-			}
+		fh_constitution_answer_petition = {
+			PETITION = 11
+			ELIGIBLE = fh_constitution_civic_electorate
+			MANDATE = fh_constitution_republic
+			DELTA = 10
+			IG = ig_intelligentsia
+			APPROVAL = fh_constitution_petition_approval
 		}
 	}
 	option = {
 		name = fh_constitution.11.reject
-		custom_tooltip = fh_constitution_petition_reject_tt
 		ai_chance = {
 			base = 50
 			modifier = {
@@ -293,15 +283,13 @@ fh_constitution.11 = {
 				add = -30
 			}
 		}
-		hidden_effect = {
-			fh_constitution_answer_petition = {
-				PETITION = 11
-				ELIGIBLE = fh_constitution_civic_electorate
-				MANDATE = fh_constitution_republic
-				DELTA = -10
-				IG = ig_intelligentsia
-				APPROVAL = fh_constitution_petition_disapproval
-			}
+		fh_constitution_answer_petition = {
+			PETITION = 11
+			ELIGIBLE = fh_constitution_civic_electorate
+			MANDATE = fh_constitution_republic
+			DELTA = -10
+			IG = ig_intelligentsia
+			APPROVAL = fh_constitution_petition_disapproval
 		}
 	}
 }
@@ -319,7 +307,6 @@ fh_constitution.12 = {
 
 	option = {
 		name = fh_constitution.12.back
-		custom_tooltip = fh_constitution_petition_back_tt
 		ai_chance = {
 			base = 50
 			modifier = {
@@ -327,20 +314,17 @@ fh_constitution.12 = {
 				add = 30
 			}
 		}
-		hidden_effect = {
-			fh_constitution_answer_petition = {
-				PETITION = 12
-				ELIGIBLE = fh_constitution_ming_eligible
-				MANDATE = fh_constitution_ming
-				DELTA = 10
-				IG = ig_landowners
-				APPROVAL = fh_constitution_petition_approval
-			}
+		fh_constitution_answer_petition = {
+			PETITION = 12
+			ELIGIBLE = fh_constitution_ming_eligible
+			MANDATE = fh_constitution_ming
+			DELTA = 10
+			IG = ig_landowners
+			APPROVAL = fh_constitution_petition_approval
 		}
 	}
 	option = {
 		name = fh_constitution.12.reject
-		custom_tooltip = fh_constitution_petition_reject_tt
 		ai_chance = {
 			base = 50
 			modifier = {
@@ -348,15 +332,13 @@ fh_constitution.12 = {
 				add = -30
 			}
 		}
-		hidden_effect = {
-			fh_constitution_answer_petition = {
-				PETITION = 12
-				ELIGIBLE = fh_constitution_ming_eligible
-				MANDATE = fh_constitution_ming
-				DELTA = -10
-				IG = ig_landowners
-				APPROVAL = fh_constitution_petition_disapproval
-			}
+		fh_constitution_answer_petition = {
+			PETITION = 12
+			ELIGIBLE = fh_constitution_ming_eligible
+			MANDATE = fh_constitution_ming
+			DELTA = -10
+			IG = ig_landowners
+			APPROVAL = fh_constitution_petition_disapproval
 		}
 	}
 }
@@ -374,7 +356,6 @@ fh_constitution.13 = {
 
 	option = {
 		name = fh_constitution.13.back
-		custom_tooltip = fh_constitution_petition_back_tt
 		ai_chance = {
 			base = 50
 			modifier = {
@@ -382,20 +363,17 @@ fh_constitution.13 = {
 				add = 30
 			}
 		}
-		hidden_effect = {
-			fh_constitution_answer_petition = {
-				PETITION = 13
-				ELIGIBLE = fh_constitution_zheng_officers
-				MANDATE = fh_constitution_zheng
-				DELTA = 10
-				IG = ig_armed_forces
-				APPROVAL = fh_constitution_petition_approval
-			}
+		fh_constitution_answer_petition = {
+			PETITION = 13
+			ELIGIBLE = fh_constitution_zheng_officers
+			MANDATE = fh_constitution_zheng
+			DELTA = 10
+			IG = ig_armed_forces
+			APPROVAL = fh_constitution_petition_approval
 		}
 	}
 	option = {
 		name = fh_constitution.13.reject
-		custom_tooltip = fh_constitution_petition_reject_tt
 		ai_chance = {
 			base = 50
 			modifier = {
@@ -403,15 +381,13 @@ fh_constitution.13 = {
 				add = -30
 			}
 		}
-		hidden_effect = {
-			fh_constitution_answer_petition = {
-				PETITION = 13
-				ELIGIBLE = fh_constitution_zheng_officers
-				MANDATE = fh_constitution_zheng
-				DELTA = -10
-				IG = ig_armed_forces
-				APPROVAL = fh_constitution_petition_disapproval
-			}
+		fh_constitution_answer_petition = {
+			PETITION = 13
+			ELIGIBLE = fh_constitution_zheng_officers
+			MANDATE = fh_constitution_zheng
+			DELTA = -10
+			IG = ig_armed_forces
+			APPROVAL = fh_constitution_petition_disapproval
 		}
 	}
 }
@@ -429,7 +405,6 @@ fh_constitution.14 = {
 
 	option = {
 		name = fh_constitution.14.back
-		custom_tooltip = fh_constitution_petition_back_tt
 		ai_chance = {
 			base = 50
 			modifier = {
@@ -437,20 +412,17 @@ fh_constitution.14 = {
 				add = 30
 			}
 		}
-		hidden_effect = {
-			fh_constitution_answer_petition = {
-				PETITION = 14
-				ELIGIBLE = fh_constitution_southern_support
-				MANDATE = fh_constitution_zheng
-				DELTA = 10
-				IG = ig_industrialists
-				APPROVAL = fh_constitution_petition_approval
-			}
+		fh_constitution_answer_petition = {
+			PETITION = 14
+			ELIGIBLE = fh_constitution_southern_support
+			MANDATE = fh_constitution_zheng
+			DELTA = 10
+			IG = ig_industrialists
+			APPROVAL = fh_constitution_petition_approval
 		}
 	}
 	option = {
 		name = fh_constitution.14.reject
-		custom_tooltip = fh_constitution_petition_reject_tt
 		ai_chance = {
 			base = 50
 			modifier = {
@@ -458,15 +430,13 @@ fh_constitution.14 = {
 				add = -30
 			}
 		}
-		hidden_effect = {
-			fh_constitution_answer_petition = {
-				PETITION = 14
-				ELIGIBLE = fh_constitution_southern_support
-				MANDATE = fh_constitution_zheng
-				DELTA = -10
-				IG = ig_industrialists
-				APPROVAL = fh_constitution_petition_disapproval
-			}
+		fh_constitution_answer_petition = {
+			PETITION = 14
+			ELIGIBLE = fh_constitution_southern_support
+			MANDATE = fh_constitution_zheng
+			DELTA = -10
+			IG = ig_industrialists
+			APPROVAL = fh_constitution_petition_disapproval
 		}
 	}
 }

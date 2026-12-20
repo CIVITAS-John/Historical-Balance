@@ -12,14 +12,12 @@
 			text = fh_constitution_ming_minister_vacant_tt
 			NOT = { fh_constitution_ming_minister_serving = yes }
 		}
-		custom_tooltip = {
-			text = fh_constitution_ming_bloc_in_government_tt
-			fh_constitution_ming_coalition = yes
-		}
+		fh_constitution_ming_coalition = yes
 	}
 	when_taken = {
 		custom_tooltip = fh_constitution_ming_minister_appointed_tt
-		hidden_effect = { fh_constitution_replace_first_minister = yes }
+		show_as_tooltip = { fh_constitution_reshuffle_cost = yes }
+		fh_constitution_replace_first_minister = yes
 	}
 	ai_chance = { value = 1 }
 }

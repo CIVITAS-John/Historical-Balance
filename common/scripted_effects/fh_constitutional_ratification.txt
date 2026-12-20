@@ -96,14 +96,14 @@ fh_constitution_found_republic = {
 	}
 	if = {
 		limit = {
-			var:fh_constitution_tone = 1
+			$TONE$ = 1
 			NOT = { has_law_or_variant = law_type:law_parliamentary_republic }
 		}
 		activate_law = law_type:law_parliamentary_republic
 	}
 	else_if = {
 		limit = {
-			var:fh_constitution_tone = 2
+			$TONE$ = 2
 			NOT = { has_law_or_variant = law_type:law_presidential_republic }
 		}
 		activate_law = law_type:law_presidential_republic
