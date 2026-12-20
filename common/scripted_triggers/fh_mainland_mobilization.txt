@@ -35,21 +35,6 @@ fh_mainland_play_has_opposing_qing = {
 	}
 }
 
-fh_mainland_claim_target_state = {
-	is_treaty_port = no
-	state_region = {
-		OR = {
-			this = s:STATE_FUJIAN
-			this = s:STATE_GUANGDONG
-			this = s:STATE_SHAOZHOU
-			this = s:STATE_ZHEJIANG
-		}
-		global_var:fh_tungning_founder = { has_claim = prev }
-	}
-}
-
-# Only local successor governments can be targeted. A state acquired by an
-# unrelated empire or its subject is outside the preset diplomatic play.
 fh_mainland_is_taiping_rival = {
 	OR = {
 		c:TPG ?= this
@@ -57,53 +42,6 @@ fh_mainland_is_taiping_rival = {
 	}
 }
 
-fh_mainland_claim_owner = {
-	NOT = { global_var:fh_tungning_founder ?= this }
-	is_country_alive = yes
-	any_scope_state = { fh_mainland_claim_target_state = yes }
-}
-
-fh_mainland_claim_target_unreviewed = {
-	fh_mainland_claim_target_country = yes
-	global_var:fh_tungning_founder = {
-		NOT = { is_target_in_variable_list = { name = fh_mainland_claim_reviewed target = prev } }
-	}
-}
-
-fh_mainland_claim_target_country = {
-	custom_tooltip = {
-		text = fh_mainland_claim_owner_tt
-		fh_mainland_claim_owner = yes
-	}
-	custom_tooltip = {
-		text = fh_mainland_claim_eligible_government_tt
-		NOT = { is_country_type = decentralized }
-		OR = {
-			fh_mainland_central_government = yes
-			has_variable = warlord_state
-			fh_mainland_is_taiping_rival = yes
-		}
-	}
-	custom_tooltip = {
-		text = fh_mainland_claim_independent_target_tt
-		is_subject = no
-	}
-	custom_tooltip = {
-		text = fh_mainland_claim_no_pact_tt
-		NAND = {
-			fh_mainland_is_taiping_rival = yes
-			global_var:fh_tungning_founder ?= {
-				OR = {
-					fh_mainland_taiping_active = yes
-					fh_taiping_pact_unsettled = yes
-				}
-			}
-		}
-	}
-}
-
-# The outer scope is the prospective target. All four objectives share
-# South China, so the founding country can check interest once.
 fh_mainland_claim_diplomacy_legal = {
 	custom_tooltip = {
 		text = fh_mainland_claim_no_protective_treaty_tt
@@ -147,10 +85,6 @@ fh_mainland_claim_diplomacy_legal = {
 			NOR = {
 				has_war_with = prev
 				is_diplomatic_play_participant_with = prev
-				any_diplomatic_play = {
-					is_diplomatic_play_type = dp_fh_mainland_claims
-					initiator_is = global_var:fh_tungning_founder
-				}
 			}
 		}
 		custom_tooltip = {
@@ -165,80 +99,6 @@ fh_mainland_claim_diplomacy_legal = {
 			relations:prev < relations_threshold:cordial
 		}
 	}
-}
-
-# THIS is a possible backer. Check directed guarantees from that backer.
-fh_mainland_claim_ai_backer = {
-	save_temporary_scope_as = fh_coalition_backer
-	NOT = { global_var:fh_tungning_founder ?= this }
-	OR = {
-		is_subject_of = scope:fh_coalition_target
-		any_scope_treaty = {
-			binds = scope:fh_coalition_target
-			any_scope_article = {
-				OR = {
-					has_type = alliance
-					has_type = defensive_pact
-					AND = {
-						has_type = guarantee_independence
-						source_country = scope:fh_coalition_backer
-					}
-				}
-			}
-		}
-	}
-}
-
-# Judge the target together with subjects and formal defensive partners.
-# Additional third parties can still be swayed into the native play.
-fh_mainland_claim_target_ready = {
-	fh_mainland_claim_target_country = yes
-	fh_mainland_claim_diplomacy_legal = yes
-	trigger_if = {
-		limit = { global_var:fh_tungning_founder = { is_ai = yes } }
-		OR = {
-			is_at_war = yes
-			any_scope_state = {
-				fh_mainland_claim_target_state = yes
-				turmoil >= 0.25
-			}
-		}
-		global_var:fh_tungning_founder = {
-			army_size >= 10
-			in_default = no
-			army_power_projection >= prev.fh_mainland_claim_coalition
-		}
-	}
-}
-
-# Keep access visible even when no government can currently be challenged.
-fh_mainland_claims_decision_visible = {
-	fh_is_tungning_founder = yes
-	has_variable = fh_mainland_claim_reasserted
-	NOT = { has_variable = fh_mainland_claim_abandoned }
-}
-
-fh_mainland_claims_can_review = {
-	custom_tooltip = {
-		text = fh_mainland_claim_no_audience_tt
-		NOT = { has_variable = fh_mainland_claims_audience }
-	}
-	custom_tooltip = {
-		text = fh_mainland_claim_settled_tt
-		NOT = { has_variable = fh_taiping_fork_pending }
-	}
-	custom_tooltip = {
-		text = fh_mainland_claim_outstanding_tt
-		any_country = { fh_mainland_claim_target_country = yes }
-	}
-}
-
-fh_mainland_claims_audience_valid = {
-	fh_mainland_claims_decision_visible = yes
-	NOT = { has_variable = fh_taiping_fork_pending }
-	has_variable = fh_mainland_claims_audience
-	var:fh_mainland_claims_serial = scope:fh_claims_serial
-	scope:fh_claims_target ?= { fh_mainland_claim_target_country = yes }
 }
 
 fh_mainland_can_track_first_war = {
@@ -259,7 +119,8 @@ fh_mainland_matches_or_can_track_war = {
 
 fh_civil_war_front_visible = {
 	has_journal_entry = fh_je_mainland_foothold
-	fh_mainland_claims_decision_visible = yes
+	fh_reunification_route_open = yes
+	has_variable = fh_mainland_claim_reasserted
 	fh_taiping_conflict_active = yes
 }
 

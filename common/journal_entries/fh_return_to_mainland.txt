@@ -4,7 +4,6 @@
 	transferable = no
 	can_revolution_inherit = no
 
-	scripted_button = fh_review_mainland_claims
 	scripted_button = fh_civil_war_fight_qing
 	scripted_button = fh_civil_war_fight_taiping
 

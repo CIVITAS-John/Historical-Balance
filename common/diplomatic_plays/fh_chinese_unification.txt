@@ -58,7 +58,6 @@ REPLACE:dp_unify_china = {
 	selectable_in_lens = {
 		OR = {
 			has_journal_entry = je_reunify_china
-			fh_china_unification_founder = yes
 			global_var:chinese_central_government ?= THIS
 			c:CHI ?= this
 		}

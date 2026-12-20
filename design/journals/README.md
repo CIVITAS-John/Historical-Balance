@@ -18,7 +18,7 @@ The [aftermath tables](outcome-modifiers.md) hold the immediate effects and time
 ## How the journals fit together
 
 - Faith and the southern dispute run alongside the mainland debate. Manila’s opening depends on its own overlord and ownership checks.
-- Reassertion opens the constitutional debate immediately. Pressing claims can start mobilization independently.
+- Reassertion opens the constitutional debate immediately. Opening a separate civil war front can start mobilization independently.
 - The claim has no calendar deadline. If a foothold is already owned when Taiping rises, it resolves the claim first. Otherwise a claim still unresolved, including a pending Qing offer, reaches a mandatory fork. An earlier reassertion makes the wartime pact optional.
 - The Return to the Mainland measures whether Tungning can administer its first foothold. Reach 50% incorporation in one directly held, unoccupied coastal core or Nanjing. Staffed offices speed up the project, turmoil slows it, and local decrees let the court keep magistrates, send commissioners, or fund relief.
 - Reunification opens on reassertion. Loyal chartered subjects count toward the majority. Relocation, incorporation and overseas policies are optional.

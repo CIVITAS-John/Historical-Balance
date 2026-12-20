@@ -67,3 +67,6 @@
  fh_provincial_charter_action_notification_desc: "[INITIATOR_COUNTRY.GetName] offers a provincial charter."
  fh_integrate_province_action_notification_name: "Invitation to Integrate"
  fh_integrate_province_action_notification_desc: "[INITIATOR_COUNTRY.GetName] invites us to join the union under direct rule."
+ fh_reunification_events.5.t: "The Provinces of the Ming"
+ fh_reunification_events.5.d: "Three letters have arrived from the mainland. Each bears a different seal, and each governor asks us to recognize his authority. Our reply will be the same in every province. The governors may keep their offices, but they must answer to us.\n\nWe now claim all outstanding territory in the #bold 26 mainland regions of Ming China#!, excluding Manchuria. Relations with each Chinese warlord, provincial government and rival court have fallen by #n 10#!.\n\nUse #bold Return State#! to demand claimed land. Normal diplomatic costs apply."
+ fh_reunification_events.5.a: "Send a copy to every governor."

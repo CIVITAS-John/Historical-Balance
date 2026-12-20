@@ -2,6 +2,7 @@
 	name = fh_reunification_taiwan_audience
 	desc = fh_reunification_taiwan_audience_desc
 	visible = {
+		fh_reunification_capital_outside_taiwan = yes
 		NOR = {
 			has_variable = fh_mainland_claim_abandoned
 			has_variable = fh_reunification_taiwan_policy
@@ -27,6 +28,7 @@ fh_reunification_south_audience = {
 	name = fh_reunification_south_audience
 	desc = fh_reunification_south_audience_desc
 	visible = {
+		fh_reunification_capital_outside_taiwan = yes
 		NOR = {
 			has_variable = fh_mainland_claim_abandoned
 			has_variable = fh_reunification_south_policy

@@ -6,7 +6,7 @@
 
 The journal is visible to the founding country from the start. Reassert the mainland claim to open it. A pending Taiping choice delays opening; renunciation closes the route. Existing campaigns also check on the monthly refresh. [The Return to the Mainland](06-mainland-reconquest.md) can proceed independently.
 
-An independent Tungning can offer provincial terms once it directly owns any one complete core region. [Press the Mainland Claims](06-mainland-reconquest.md#decision-press-the-mainland-claims) keeps its own rules.
+An independent Tungning can offer provincial terms once it directly owns any one complete core region. The [warlord breakup](06-mainland-reconquest.md#the-provinces-of-the-ming) extends claims to all 26 Ming formation regions.
 
 **Count 15 of 29 regions.** A region counts once when Tungning and its loyal chartered subjects hold all its ordinary land between them. Any other ordinary holding leaves the region incomplete. Ignore treaty ports; a port alone never counts. Occupying foreign land gives no credit. Incorporation is optional.
 
@@ -42,16 +42,16 @@ The **Move the Capital** decision moves the government immediately to Beijing or
 
 ## The home and southern settlements
 
-These choices are optional. Deferred decisions remain available after proclamation. Choose Taiwan’s policy while Tungning holds it and the Southern Compact while it has an eligible direct subject or owned holding there.
+These optional choices only appear while the capital is outside Taiwan. Deferred decisions remain available after proclamation. Choose Taiwan’s policy while Tungning holds it and the Southeast Asian policy while it has an eligible direct subject or owned holding there.
 
 | Question | Local settlement | Central direction |
 | --- | --- | --- |
 | **Taiwan’s charter** | The School of Practical Learning backs a local assembly and Siraya and settler school petitions. While eligible, Taiwan gets **+5 percentage points of Education Access** so literacy can rise over time, and **−5% Tax Collection**. Taiwan stays in Tungning and the navy keeps its bases. | Appoint officials as on the mainland. For **two years**, the Ming Estates gain **+2 approval** and political movements in Taiwan generate **15% more radicals**. Taiwan gains **10% Taxation Capacity** for that term. |
-| **The Southern Compact** | The Maritime Houses back local courts and councils. Direct subjects (Sintang, Selangor, Bulungan, or a subject Philippines, for example) keep their governments and pay **half the usual tribute** where applicable. Eligible directly owned states, such as Lanfang’s West Borneo holdings, get **+10% Trade Advantage** for better trade prices and **−5% Tax Collection** while eligible. | Direct subjects keep their terms and normal tribute. For **two years** after appointing officials in directly owned states, those states get **+10% Taxation Capacity** and political movements there generate **15% more radicals**. |
+| **The Southeast Asian policy** | The Maritime Houses back local courts and councils. Direct subjects (Sintang, Selangor, Bulungan, or a subject Philippines, for example) keep their governments and pay **half the usual tribute** where applicable. Eligible directly owned states, such as Lanfang’s West Borneo holdings, get **+10% Trade Advantage** for better trade prices and **−5% Tax Collection** while eligible. | Direct subjects keep their terms and normal tribute. For **two years** after appointing officials in directly owned states, those states get **+10% Taxation Capacity** and political movements there generate **15% more radicals**. |
 
 Holdings covered by [The Southern Passage](03-dutch-east-indies.md) or [The Future of Manila](04-philippines.md) wait for those journals to end. If none qualify, wait to offer the choice. Timed effects start when you choose the policy for holdings that already qualify, or when a later holding first comes under it. Remove effects from any holding that stops qualifying; recovery does not restart its timer. These policies do not change ownership, subject restrictions, older treaties, or the mainland checklist. In a split state, apply effects to eligible parcels or once to Tungning’s owned state containing them if individual parcels cannot be targeted.
 
-In a republic the AI is more likely to grant Taiwan an assembly. Under Southern Ming, a serving First Minister from the Estates favors appointed officials; one from the Maritime Houses favors the Southern Compact’s local courts. Use the minister’s actual bloc, even if the other has since gained clout. Either policy remains available. A new ministry does not reopen a settled charter.
+In a republic the AI is more likely to grant Taiwan an assembly. Under Southern Ming, a serving First Minister from the Estates favors appointed officials; one from the Maritime Houses favors the Southeast Asian policy’s local courts. Use the minister’s actual bloc, even if the other has since gained clout. Either policy remains available. A new ministry does not reopen a settled charter.
 
 ## Proclaim the settlement
 

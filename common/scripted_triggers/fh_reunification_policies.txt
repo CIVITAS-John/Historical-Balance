@@ -72,7 +72,12 @@ fh_reunification_south_question_available = {
 	}
 }
 
+fh_reunification_capital_outside_taiwan = {
+	capital ?= { NOT = { state_region = s:STATE_FORMOSA } }
+}
+
 fh_reunification_policy_available = {
+	fh_reunification_capital_outside_taiwan = yes
 	fh_reunification_settlements_open = yes
 	NOT = { has_variable = fh_reunification_$POLICY$_policy }
 	fh_reunification_$POLICY$_question_available = yes

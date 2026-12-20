@@ -11,6 +11,15 @@ fh_reunification_events.1 = {
 				fh_is_tungning_founder = yes
 				has_variable = fh_reunification_opened
 			}
+			if = {
+				limit = {
+					has_global_variable = china_shatters
+					NOT = { has_variable = fh_ming_claims_issued }
+					fh_reunification_route_open = yes
+					has_journal_entry = fh_je_reunification_of_china
+				}
+				trigger_event = { id = fh_reunification_events.5 popup = yes }
+			}
 			fh_update_provincial_charters = yes
 			fh_update_reunification_settlements = yes
 			fh_schedule_reunification_review = yes
@@ -163,5 +172,53 @@ fh_reunification_events.4 = {
 		default_option = yes
 		hidden_effect = { remove_variable = fh_reunification_proclamation_pending }
 		ai_chance = { base = 0 }
+	}
+}
+
+fh_reunification_events.5 = {
+	type = country_event
+	placement = root
+	title = fh_reunification_events.5.t
+	desc = fh_reunification_events.5.d
+	event_image = { texture = "gfx/event_pictures/fictional_history/reunification.dds" }
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	duration = 3
+
+	# Apply once on delivery, even if the player leaves the report open.
+	immediate = {
+		set_variable = fh_ming_claims_issued
+		# MIG formation uses the mainland core minus Manchuria.
+		every_state_region = {
+			limit = {
+				fh_mainland_core_region = yes
+				NOR = {
+					this = s:STATE_SHENGJING
+					this = s:STATE_SOUTHERN_MANCHURIA
+					this = s:STATE_NORTHERN_MANCHURIA
+					fh_mainland_region_directly_owned_by = { OWNER = root }
+					root = { has_claim = prev }
+				}
+			}
+			add_claim = root
+		}
+		every_country = {
+			limit = {
+				is_country_alive = yes
+				NOT = { this = root }
+				OR = {
+					fh_mainland_central_government = yes
+					fh_mainland_is_taiping_rival = yes
+					has_variable = warlord_state
+					fh_provincial_government = yes
+					c:MIG ?= this
+				}
+			}
+			change_relations = { country = root value = -10 }
+		}
+	}
+
+	option = {
+		name = fh_reunification_events.5.a
+		default_option = yes
 	}
 }

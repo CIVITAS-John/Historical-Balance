@@ -1,20 +1,4 @@
-﻿fh_review_mainland_claims = {
-	name = fh_press_mainland_claims_decision
-	desc = fh_press_mainland_claims_decision_desc
-	visible = {
-		fh_mainland_claims_decision_visible = yes
-		fh_civil_war_front_visible = no
-	}
-	possible = { fh_mainland_claims_can_review = yes }
-	effect = {
-		custom_tooltip = fh_mainland_claim_open_audience_tt
-		hidden_effect = { fh_mainland_open_claims_audience = yes }
-	}
-	# AI uses the decision with its own readiness checks.
-	ai_chance = { value = 0 }
-}
-
-fh_civil_war_fight_qing = {
+﻿fh_civil_war_fight_qing = {
 	name = fh_civil_war_fight_qing
 	desc = fh_civil_war_fight_qing_desc
 	visible = { fh_civil_war_front_visible = yes }
