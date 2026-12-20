@@ -12,15 +12,13 @@
 	selected = { has_variable = fh_reunification_proclamation_pending }
 	effect = {
 		custom_tooltip = fh_reunification_outcomes_tt
-		hidden_effect = {
-			if = {
-				limit = {
-					fh_reunification_can_proclaim = yes
-					NOT = { has_variable = fh_reunification_proclamation_pending }
-				}
-				set_variable = { name = fh_reunification_proclamation_pending years = 1 }
-				trigger_event = { id = fh_reunification_events.4 popup = yes }
+		if = {
+			limit = {
+				fh_reunification_can_proclaim = yes
+				NOT = { has_variable = fh_reunification_proclamation_pending }
 			}
+			set_variable = { name = fh_reunification_proclamation_pending years = 1 }
+			trigger_event = { id = fh_reunification_events.4 popup = yes }
 		}
 	}
 	ai_chance = { value = 100 }

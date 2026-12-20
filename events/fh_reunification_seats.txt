@@ -23,8 +23,7 @@ fh_reunification_seats.1 = {
 	option = {
 		name = fh_reunification_keep_taiwan
 		trigger = { fh_reunification_can_keep_taiwan = { AUDIENCE = coastal } }
-		custom_tooltip = fh_reunification_keep_taiwan_tt
-		hidden_effect = { fh_reunification_keep_taiwan = { AUDIENCE = coastal } }
+		fh_reunification_keep_taiwan = { AUDIENCE = coastal }
 		ai_chance = {
 			base = 25
 			modifier = { trigger = { fh_constitution_zheng_government = yes } add = 25 }
@@ -49,7 +48,7 @@ fh_reunification_seats.1 = {
 		trigger = { fh_reunification_can_move_seat = { REGION = STATE_FUJIAN AUDIENCE = coastal } }
 		show_as_unavailable = { NOT = { capital.state_region ?= s:STATE_FUJIAN } }
 		custom_tooltip = fh_reunification_move_capital_tt
-		hidden_effect = { fh_reunification_start_transfer = { REGION = STATE_FUJIAN AUDIENCE = coastal } }
+		fh_reunification_start_transfer = { REGION = STATE_FUJIAN AUDIENCE = coastal }
 		ai_chance = {
 			base = 5
 			modifier = {
@@ -68,7 +67,7 @@ fh_reunification_seats.1 = {
 		trigger = { fh_reunification_can_move_seat = { REGION = STATE_GUANGDONG AUDIENCE = coastal } }
 		show_as_unavailable = { NOT = { capital.state_region ?= s:STATE_GUANGDONG } }
 		custom_tooltip = fh_reunification_move_capital_tt
-		hidden_effect = { fh_reunification_start_transfer = { REGION = STATE_GUANGDONG AUDIENCE = coastal } }
+		fh_reunification_start_transfer = { REGION = STATE_GUANGDONG AUDIENCE = coastal }
 		ai_chance = {
 			base = 5
 			modifier = {
@@ -87,7 +86,7 @@ fh_reunification_seats.1 = {
 		trigger = { fh_reunification_can_move_seat = { REGION = STATE_ZHEJIANG AUDIENCE = coastal } }
 		show_as_unavailable = { NOT = { capital.state_region ?= s:STATE_ZHEJIANG } }
 		custom_tooltip = fh_reunification_move_capital_tt
-		hidden_effect = { fh_reunification_start_transfer = { REGION = STATE_ZHEJIANG AUDIENCE = coastal } }
+		fh_reunification_start_transfer = { REGION = STATE_ZHEJIANG AUDIENCE = coastal }
 		ai_chance = {
 			base = 5
 			modifier = {
@@ -132,8 +131,7 @@ fh_reunification_seats.2 = {
 	option = {
 		name = fh_reunification_seats.2.taiwan
 		trigger = { fh_reunification_can_keep_taiwan = { AUDIENCE = national } }
-		custom_tooltip = fh_reunification_keep_taiwan_tt
-		hidden_effect = { fh_reunification_keep_taiwan = { AUDIENCE = national } }
+		fh_reunification_keep_taiwan = { AUDIENCE = national }
 		ai_chance = {
 			base = 25
 			modifier = { trigger = { fh_constitution_zheng_government = yes } add = 25 }
@@ -158,7 +156,7 @@ fh_reunification_seats.2 = {
 		trigger = { fh_reunification_can_move_seat = { REGION = STATE_NANJING AUDIENCE = national } }
 		show_as_unavailable = { NOT = { capital.state_region ?= s:STATE_NANJING } }
 		custom_tooltip = fh_reunification_move_capital_tt
-		hidden_effect = { fh_reunification_start_transfer = { REGION = STATE_NANJING AUDIENCE = national } }
+		fh_reunification_start_transfer = { REGION = STATE_NANJING AUDIENCE = national }
 		ai_chance = {
 			base = 5
 			modifier = {
@@ -177,7 +175,7 @@ fh_reunification_seats.2 = {
 		trigger = { fh_reunification_can_move_seat = { REGION = STATE_BEIJING AUDIENCE = national } }
 		show_as_unavailable = { NOT = { capital.state_region ?= s:STATE_BEIJING } }
 		custom_tooltip = fh_reunification_move_capital_tt
-		hidden_effect = { fh_reunification_start_transfer = { REGION = STATE_BEIJING AUDIENCE = national } }
+		fh_reunification_start_transfer = { REGION = STATE_BEIJING AUDIENCE = national }
 		ai_chance = {
 			base = 5
 			modifier = {
@@ -222,7 +220,7 @@ fh_reunification_seats.4 = {
 		default_option = yes
 		if = {
 			limit = { capital ?= { has_modifier = fh_reunification_arrival_tax } }
-			custom_tooltip = fh_reunification_arrival_reward_tt
+			show_as_tooltip = { capital = { fh_arrival_reward = yes } }
 		}
 	}
 }

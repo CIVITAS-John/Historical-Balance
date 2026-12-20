@@ -31,10 +31,7 @@
 		}
 	}
 	accept_effect = {
-		custom_tooltip = fh_associate_government_offer_tt
-		hidden_effect = {
-			scope:target_country = { fh_send_provincial_offer = { KIND = 1 ELIGIBLE = fh_provincial_offer_association } }
-		}
+		scope:target_country = { fh_send_provincial_offer = { KIND = 1 ELIGIBLE = fh_provincial_offer_association } }
 	}
 	ai = {
 		evaluation_chance = {
@@ -90,9 +87,7 @@ fh_provincial_charter = {
 	}
 	accept_effect = {
 		custom_tooltip = fh_provincial_charter_offer_tt
-		hidden_effect = {
-			scope:target_country = { fh_send_provincial_offer = { KIND = 2 ELIGIBLE = fh_provincial_offer_charter } }
-		}
+		scope:target_country = { fh_send_provincial_offer = { KIND = 2 ELIGIBLE = fh_provincial_offer_charter } }
 	}
 	ai = {
 		evaluation_chance = {
@@ -156,9 +151,7 @@ fh_integrate_province = {
 	}
 	accept_effect = {
 		custom_tooltip = fh_integrate_province_offer_tt
-		hidden_effect = {
-			scope:target_country = { fh_send_provincial_offer = { KIND = 3 ELIGIBLE = fh_provincial_offer_integration } }
-		}
+		scope:target_country = { fh_send_provincial_offer = { KIND = 3 ELIGIBLE = fh_provincial_offer_integration } }
 	}
 	ai = {
 		evaluation_chance = {

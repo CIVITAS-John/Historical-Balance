@@ -38,7 +38,7 @@ fh_reunification_start_transfer = {
 		set_variable = { name = fh_reunification_transfer_origin value = capital }
 		set_variable = { name = fh_reunification_transfer_preparing days = 182 }
 		add_modifier = { name = fh_reunification_transfer_cost days = 182 }
-		trigger_event = { id = fh_reunification_seats.3 days = 182 }
+		hidden_effect = { trigger_event = { id = fh_reunification_seats.3 days = 182 } }
 	}
 }
 
@@ -50,6 +50,10 @@ fh_reunification_clear_transfer = {
 		limit = { has_modifier = fh_reunification_transfer_cost }
 		remove_modifier = fh_reunification_transfer_cost
 	}
+}
+
+fh_arrival_reward = {
+	add_modifier = { name = fh_reunification_arrival_tax days = 730 }
 }
 
 fh_reunification_finish_transfer = {
@@ -78,7 +82,7 @@ fh_reunification_finish_transfer = {
 				set_variable = fh_reunification_seat_rewarded
 				capital = {
 					save_scope_as = fh_reunification_arrival_state
-					add_modifier = { name = fh_reunification_arrival_tax days = 730 }
+					fh_arrival_reward = yes
 				}
 				set_variable = { name = fh_reunification_arrival_seat value = capital }
 			}

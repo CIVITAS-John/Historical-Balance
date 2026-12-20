@@ -40,17 +40,14 @@ fh_review_imperial_capitals = {
 }
 
 fh_capital_reduce_radicals = {
-	custom_tooltip = {
-		text = fh_capital_reduce_radicals_tt
-		every_scope_culture = {
-			limit = {
-				prev = {
-					country_average_culture_pop_acceptance = { culture = prev value >= acceptance_status_4 }
-				}
-			}
+	every_scope_culture = {
+		limit = {
 			prev = {
-				add_radicals = { culture = prev value = -0.05 }
+				country_average_culture_pop_acceptance = { culture = prev value >= acceptance_status_4 }
 			}
+		}
+		prev = {
+			add_radicals = { culture = prev value = -0.05 }
 		}
 	}
 }
@@ -128,8 +125,27 @@ fh_community_radicals = {
 	}
 }
 
+fh_move_capital_to = {
+	set_capital = $REGION$
+	# In a tooltip, capital still points to the old seat.
+	show_as_tooltip = {
+		every_scope_state = {
+			limit = { state_region = s:$REGION$ is_treaty_port = no }
+			fh_capital_pop_reaction = yes
+		}
+	}
+	if = {
+		limit = { capital.state_region ?= s:$REGION$ }
+		fh_new_capital_reaction = yes
+	}
+}
+
+fh_capital_pop_reaction = {
+	fh_community_radicals = { THRESHOLD = acceptance_status_5 PENALIZE = no }
+}
+
 fh_new_capital_reaction = {
-	capital = { fh_community_radicals = { THRESHOLD = acceptance_status_5 PENALIZE = no } }
+	hidden_effect = { capital = { fh_capital_pop_reaction = yes } }
 	fh_open_taiwan_status = yes
 	fh_open_nanyang = yes
 }

@@ -22,14 +22,12 @@ fh_reunification_policies.1 = {
 
 	option = {
 		name = fh_taiwan_second_capital
-		custom_tooltip = fh_taiwan_second_capital_tt
-		hidden_effect = { fh_settle_taiwan_status = { STATUS = 1 } }
+		fh_settle_taiwan_status = { STATUS = 1 MODIFIER = fh_taiwan_second_capital SECOND_CAPITAL = yes }
 		ai_chance = { base = 50 }
 	}
 	option = {
 		name = fh_taiwan_free_port
-		custom_tooltip = fh_taiwan_free_port_tt
-		hidden_effect = { fh_settle_taiwan_status = { STATUS = 2 } }
+		fh_settle_taiwan_status = { STATUS = 2 MODIFIER = fh_taiwan_free_port SECOND_CAPITAL = no }
 		ai_chance = { base = 50 }
 	}
 }
@@ -56,8 +54,7 @@ fh_reunification_policies.2 = {
 
 	option = {
 		name = fh_reunification_choose_south_local
-		custom_tooltip = fh_reunification_choose_south_local_tt
-		hidden_effect = { fh_preserve_maritime_empire = yes }
+		fh_preserve_maritime_empire = yes
 		ai_chance = {
 			base = 50
 			modifier = { trigger = { ig:ig_industrialists ?= { is_in_government = yes } } add = 50 }
@@ -66,8 +63,7 @@ fh_reunification_policies.2 = {
 	}
 	option = {
 		name = fh_reunification_choose_south_central
-		custom_tooltip = fh_reunification_choose_south_central_tt
-		hidden_effect = { fh_restore_tributary_system = yes }
+		fh_restore_tributary_system = yes
 		ai_chance = {
 			base = 50
 			modifier = { trigger = { ig:ig_landowners ?= { is_in_government = yes } } add = 50 }

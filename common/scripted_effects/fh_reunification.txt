@@ -15,15 +15,23 @@ fh_proclaim_reunification = {
 		if = {
 			limit = { fh_reunification_uses_charters = yes }
 			set_variable = fh_reunification_chartered_union
-			add_modifier = { name = fh_reunification_chartered_settlement years = 5 }
-			fh_constitution_radicals = { IG = ig_landowners VALUE = -0.05 }
+			fh_grant_chartered_mandate = yes
 		}
 		else = {
-			add_modifier = { name = fh_reunification_direct_settlement years = 7 }
-			fh_constitution_radicals = { IG = ig_intelligentsia VALUE = -0.05 }
-			fh_constitution_radicals = { IG = ig_landowners VALUE = 0.02 }
+			fh_grant_direct_mandate = yes
 		}
 	}
+}
+
+fh_grant_chartered_mandate = {
+	add_modifier = { name = fh_reunification_chartered_settlement years = 5 }
+	fh_constitution_radicals = { IG = ig_landowners VALUE = -0.05 }
+}
+
+fh_grant_direct_mandate = {
+	add_modifier = { name = fh_reunification_direct_settlement years = 7 }
+	fh_constitution_radicals = { IG = ig_intelligentsia VALUE = -0.05 }
+	fh_constitution_radicals = { IG = ig_landowners VALUE = 0.02 }
 }
 
 # Native country pulses are monthly; a queued event keeps local policy
@@ -33,5 +41,17 @@ fh_schedule_reunification_review = {
 		limit = { NOT = { has_variable = fh_reunification_review_scheduled } }
 		set_variable = { name = fh_reunification_review_scheduled days = 8 }
 		trigger_event = { id = fh_reunification_events.1 days = 7 }
+	}
+}
+
+# The report previews the same targets even after claims have been granted.
+fh_issue_ming_claims = {
+	every_in_list = {
+		list = fh_new_ming_claims
+		add_claim = root
+	}
+	every_in_list = {
+		list = fh_ming_claims_recipients
+		change_relations = { country = root value = -10 }
 	}
 }

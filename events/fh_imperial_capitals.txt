@@ -23,27 +23,13 @@ fh_imperial_capitals.4 = {
 	option = {
 		name = fh_imperial_capitals.4.beijing
 		trigger = { fh_imperial_capital_destination = { REGION = STATE_BEIJING } }
-		set_capital = STATE_BEIJING
-		custom_tooltip = fh_new_capital_reaction_tt
-		hidden_effect = {
-			if = {
-				limit = { capital.state_region ?= s:STATE_BEIJING }
-				fh_new_capital_reaction = yes
-			}
-		}
+		fh_move_capital_to = { REGION = STATE_BEIJING }
 		ai_chance = { base = 0 }
 	}
 	option = {
 		name = fh_imperial_capitals.4.nanjing
 		trigger = { fh_imperial_capital_destination = { REGION = STATE_NANJING } }
-		set_capital = STATE_NANJING
-		custom_tooltip = fh_new_capital_reaction_tt
-		hidden_effect = {
-			if = {
-				limit = { capital.state_region ?= s:STATE_NANJING }
-				fh_new_capital_reaction = yes
-			}
-		}
+		fh_move_capital_to = { REGION = STATE_NANJING }
 		ai_chance = { base = 0 }
 	}
 }

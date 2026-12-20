@@ -7,12 +7,18 @@
 
 fh_open_nanyang = {
 	if = {
+		limit = { NOT = { has_variable = fh_reunification_taiwan_audience_pending } }
+		fh_present_nanyang = yes
+	}
+}
+
+fh_present_nanyang = {
+	if = {
 		limit = {
 			fh_nanyang_available = yes
 			NOR = {
 				has_variable = fh_reunification_south_audience_pending
 				has_variable = fh_reunification_seat_audience_pending
-				has_variable = fh_reunification_taiwan_audience_pending
 			}
 		}
 		set_variable = { name = fh_reunification_south_audience_pending days = 32 }
@@ -29,9 +35,8 @@ fh_preserve_maritime_empire = {
 		fh_community_radicals = { THRESHOLD = acceptance_status_4 PENALIZE = yes }
 	}
 	# Match the vanilla Decrease Payments pact, including its maintenance rule.
-	every_subject_or_below = {
+	every_direct_subject = {
 		limit = {
-			is_direct_subject_of = root
 			NOR = {
 				is_subject_type = subject_type_protectorate
 				is_subject_type = subject_type_personal_union
@@ -62,16 +67,23 @@ fh_preserve_maritime_empire = {
 fh_restore_tributary_system = {
 	set_variable = fh_nanyang_settled
 	remove_variable = fh_reunification_south_audience_pending
-	every_subject_or_below = {
-		limit = { is_direct_subject_of = root is_subject_type = subject_type_vassal }
+	every_direct_subject = {
+		limit = { is_subject_type = subject_type_vassal }
 		change_subject_type = subject_type_tributary
 	}
-	fh_release_tributaries = yes
+	# The courts do not exist yet, so the engine cannot name them in a preview.
+	if = {
+		limit = { any_scope_state = { fh_tributary_release_candidate = yes } }
+		custom_tooltip = {
+			text = fh_release_tributaries_tt
+			fh_release_tributaries = yes
+		}
+	}
 	set_variable = { name = fh_reinvestment_end value = fh_reinvestment_end_month }
 	add_modifier = { name = fh_tributary_reform years = 10 is_decaying = yes }
 	every_scope_state = {
 		limit = { fh_mainland_core_state = yes }
-		fh_refresh_mainland_reinvestment = yes
+		add_modifier = { name = fh_mainland_reinvestment years = 10 is_decaying = yes }
 	}
 }
 
@@ -185,10 +197,11 @@ fh_open_taiwan_status = {
 		}
 		set_variable = fh_reunification_taiwan_audience_pending
 		trigger_event = { id = fh_reunification_policies.1 popup = yes }
-		trigger_event = { id = fh_reunification_policies.4 days = 30 }
+		hidden_effect = { trigger_event = { id = fh_reunification_policies.4 days = 30 } }
 	}
 }
 
+# Apply the choice directly: previews cannot rely on a variable set by this option.
 fh_settle_taiwan_status = {
 	if = {
 		limit = {
@@ -197,12 +210,15 @@ fh_settle_taiwan_status = {
 		}
 		remove_variable = fh_reunification_taiwan_audience_pending
 		set_variable = { name = fh_taiwan_status value = $STATUS$ }
+		every_scope_state = {
+			limit = { fh_reunification_taiwan_holding = yes }
+			add_modifier = { name = $MODIFIER$ }
+		}
 		if = {
-			limit = { var:fh_taiwan_status = 1 }
+			limit = { always = $SECOND_CAPITAL$ }
 			add_modifier = { name = fh_taiwan_second_capital_authority }
 		}
-		fh_reunification_refresh_policies = yes
-		fh_open_nanyang = yes
+		fh_present_nanyang = yes
 	}
 }
 

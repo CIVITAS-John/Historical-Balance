@@ -52,7 +52,7 @@ fh_reunification_events.2 = {
 	option = {
 		name = fh_reunification_events.2.a
 		trigger = { fh_provincial_offer_valid = yes }
-		hidden_effect = { fh_resolve_provincial_offer = yes }
+		fh_resolve_provincial_offer = yes
 		ai_chance = {
 			base = 5
 			modifier = {
@@ -92,7 +92,7 @@ fh_reunification_events.2 = {
 		name = fh_reunification_events.2.b
 		trigger = { fh_provincial_offer_valid = yes }
 		default_option = yes
-		hidden_effect = { fh_decline_provincial_offer = yes }
+		fh_decline_provincial_offer = yes
 		ai_chance = {
 			base = 25
 			modifier = {
@@ -156,15 +156,8 @@ fh_reunification_events.4 = {
 	option = {
 		name = fh_reunification_events.4.a
 		trigger = { fh_reunification_can_proclaim = yes }
-		if = {
-			limit = { fh_reunification_uses_charters = yes }
-			custom_tooltip = fh_reunification_chartered_desc
-		}
-		else = { custom_tooltip = fh_reunification_direct_desc }
-		hidden_effect = {
-			remove_variable = fh_reunification_proclamation_pending
-			fh_proclaim_reunification = yes
-		}
+		remove_variable = fh_reunification_proclamation_pending
+		fh_proclaim_reunification = yes
 		ai_chance = { base = 100 }
 	}
 	option = {
@@ -199,7 +192,7 @@ fh_reunification_events.5 = {
 					root = { has_claim = prev }
 				}
 			}
-			add_claim = root
+			add_to_list = fh_new_ming_claims
 		}
 		every_country = {
 			limit = {
@@ -213,12 +206,14 @@ fh_reunification_events.5 = {
 					c:MIG ?= this
 				}
 			}
-			change_relations = { country = root value = -10 }
+			add_to_list = fh_ming_claims_recipients
 		}
+		fh_issue_ming_claims = yes
 	}
 
 	option = {
 		name = fh_reunification_events.5.a
+		show_as_tooltip = { fh_issue_ming_claims = yes }
 		default_option = yes
 	}
 }

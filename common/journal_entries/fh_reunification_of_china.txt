@@ -118,6 +118,7 @@
 		header = fh_reunification_chartered_header
 		effect_header = je_standard_on_completion_header
 		conclusion_desc = fh_reunification_chartered_desc
+		effect = { show_as_tooltip = { fh_grant_chartered_mandate = yes } }
 		color = "gold_positive"
 		trigger = {
 			has_variable = fh_reunification_proclaimed
@@ -129,6 +130,7 @@
 		header = fh_reunification_direct_header
 		effect_header = je_standard_on_completion_header
 		conclusion_desc = fh_reunification_direct_desc
+		effect = { show_as_tooltip = { fh_grant_direct_mandate = yes } }
 		color = "gold_positive"
 		trigger = {
 			has_variable = fh_reunification_proclaimed

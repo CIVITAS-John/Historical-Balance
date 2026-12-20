@@ -5,12 +5,10 @@
 	}
 	possible = {
 		NOT = { has_variable = fh_reunification_taiwan_audience_pending }
+		NOT = { has_variable = fh_reunification_seat_audience_pending }
 	}
 	when_taken = {
-		custom_tooltip = fh_reunification_taiwan_open_policy_tt
-		hidden_effect = {
-			fh_open_taiwan_status = yes
-		}
+		fh_open_taiwan_status = yes
 	}
 	ai_chance = { value = 0 }
 }
@@ -26,10 +24,7 @@ fh_reunification_south_policy_decision = {
 		NOT = { has_variable = fh_reunification_seat_audience_pending }
 	}
 	when_taken = {
-		custom_tooltip = fh_reunification_south_open_policy_tt
-		hidden_effect = {
-			fh_open_nanyang = yes
-		}
+		fh_open_nanyang = yes
 	}
 	ai_chance = { value = 0 }
 }

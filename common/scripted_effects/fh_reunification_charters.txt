@@ -25,25 +25,25 @@ fh_send_provincial_offer = {
 fh_resolve_provincial_offer = {
 	if = {
 		limit = { fh_provincial_offer_valid = yes }
-		save_scope_as = fh_provincial_reply_country
-		save_scope_value_as = { name = fh_provincial_reply_kind value = var:fh_provincial_offer }
-		remove_variable = fh_provincial_offer
+		# Read the pending offer directly so previews use the recipient’s actual terms.
 		if = {
-			limit = { scope:fh_provincial_reply_kind = 1 }
+			limit = { var:fh_provincial_offer = 1 }
+			remove_variable = fh_provincial_offer
 			set_variable = { name = fh_provincial_association value = global_var:fh_tungning_founder }
 		}
 		else_if = {
-			limit = { scope:fh_provincial_reply_kind = 2 }
+			limit = { var:fh_provincial_offer = 2 }
+			remove_variable = fh_provincial_offer
 			if = {
 				limit = { is_subject = no }
 				global_var:fh_tungning_founder ?= {
 					if = {
-						limit = { can_have_as_subject = { who = scope:fh_provincial_reply_country type = subject_type_tributary } }
-						create_diplomatic_pact = { country = scope:fh_provincial_reply_country type = tributary }
+						limit = { can_have_as_subject = { who = root type = subject_type_tributary } }
+						create_diplomatic_pact = { country = root type = tributary }
 					}
 					else_if = {
-						limit = { can_have_as_subject = { who = scope:fh_provincial_reply_country type = subject_type_protectorate } }
-						create_diplomatic_pact = { country = scope:fh_provincial_reply_country type = protectorate }
+						limit = { can_have_as_subject = { who = root type = subject_type_protectorate } }
+						create_diplomatic_pact = { country = root type = protectorate }
 					}
 				}
 			}
@@ -60,7 +60,8 @@ fh_resolve_provincial_offer = {
 			}
 		}
 		else = {
-			global_var:fh_tungning_founder ?= { annex = scope:fh_provincial_reply_country }
+			remove_variable = fh_provincial_offer
+			global_var:fh_tungning_founder ?= { annex = root }
 		}
 	}
 }
