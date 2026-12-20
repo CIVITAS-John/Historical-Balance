@@ -32,20 +32,22 @@ fh_reunification_south_audience = {
 		fh_reunification_capital_outside_taiwan = yes
 		NOR = {
 			has_variable = fh_mainland_claim_abandoned
-			has_variable = fh_reunification_south_policy
+			has_variable = fh_nanyang_settled
 		}
 	}
 	possible = {
 		custom_tooltip = {
 			text = fh_reunification_south_question_available_tt
-			fh_reunification_policy_available = { POLICY = south }
+			fh_nanyang_available = yes
 		}
 		NOT = { has_variable = fh_reunification_south_audience_pending }
+		NOT = { has_variable = fh_reunification_taiwan_audience_pending }
+		NOT = { has_variable = fh_reunification_seat_audience_pending }
 	}
 	selected = { has_variable = fh_reunification_south_audience_pending }
 	effect = {
 		hidden_effect = {
-			fh_reunification_show_policy_audience = { POLICY = south EVENT = fh_reunification_policies.2 }
+			fh_open_nanyang = yes
 		}
 	}
 	ai_chance = { value = 0 }

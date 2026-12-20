@@ -9,7 +9,10 @@ fh_reunification_country_pulse = {
 			limit = { has_variable = fh_reunification_opened }
 			fh_schedule_reunification_review = yes
 		}
-		else = { fh_open_taiwan_status = yes }
+		else = {
+			fh_open_taiwan_status = yes
+			fh_open_nanyang = yes
+		}
 	}
 }
 

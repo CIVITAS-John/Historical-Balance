@@ -13,8 +13,8 @@ fh_reunification_settlements_state_changed = {
 			has_modifier = fh_reunification_arrival_tax
 			has_modifier = fh_taiwan_second_capital
 			has_modifier = fh_taiwan_free_port
-			has_modifier = fh_reunification_south_local
-			has_modifier = fh_reunification_south_central
+			has_modifier = fh_mainland_reinvestment
+			owner ?= { has_modifier = fh_tributary_reform }
 		}
 	}
 	effect = {
@@ -31,41 +31,9 @@ fh_reunification_settlements_state_changed = {
 			}
 		}
 		if = {
-			limit = {
-				OR = {
-					state_region = s:STATE_FORMOSA
-					region = sr:region_indonesia
-					region = sr:region_indochina
-				}
-			}
+			limit = { state_region = s:STATE_FORMOSA }
 			fh_reunification_refresh_state_policies = yes
 		}
+		fh_refresh_mainland_reinvestment = yes
 	}
-}
-
-on_become_subject = {
-	on_actions = { fh_reunification_settlements_subject_changed }
-}
-
-on_become_independent = {
-	on_actions = { fh_reunification_settlements_subject_changed }
-}
-
-on_monthly_pulse_country = {
-	on_actions = { fh_reunification_check_south_tribute }
-}
-
-fh_reunification_settlements_subject_changed = {
-	trigger = {
-		OR = {
-			has_modifier = fh_reunification_south_tribute
-			overlord ?= { fh_is_tungning_founder = yes has_variable = fh_reunification_south_policy }
-		}
-	}
-	effect = { fh_reunification_refresh_south_tribute = yes }
-}
-
-fh_reunification_check_south_tribute = {
-	trigger = { has_modifier = fh_reunification_south_tribute }
-	effect = { fh_reunification_refresh_south_tribute = yes }
 }

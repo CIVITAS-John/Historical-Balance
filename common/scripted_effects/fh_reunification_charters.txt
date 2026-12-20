@@ -85,10 +85,6 @@ fh_update_provincial_charter = {
 				fh_provincial_government = yes
 				NOT = { has_modifier = fh_provincial_charter_tribute }
 			}
-			if = {
-				limit = { has_modifier = fh_reunification_south_tribute }
-				remove_modifier = fh_reunification_south_tribute
-			}
 			add_modifier = { name = fh_provincial_charter_tribute }
 		}
 		else_if = {

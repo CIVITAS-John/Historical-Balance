@@ -12,53 +12,12 @@ fh_reunification_southern_land = {
 	}
 }
 
-fh_reunification_philippine_land = {
-	OR = {
-		state_region = s:STATE_LUZON
-		state_region = s:STATE_VISAYAS
-		state_region = s:STATE_MINDANAO
-	}
-}
-
-# Only an active Manila journal reserves the Philippine holdings.
-fh_reunification_manila_unsettled = {
-	global_var:fh_tungning_founder ?= { fh_manila_unresolved = yes }
-}
-
 # The First Minister speaks for the bloc he actually leads, even after
 # another bloc overtakes it in clout. A vacant cabinet has no casting voice.
 fh_reunification_ming_cabinet_led_by = {
 	fh_constitution_ming_charter_active = yes
 	fh_constitution_ming_minister_serving = yes
 	var:fh_constitution_first_minister_bloc ?= ig:$BLOC$
-}
-
-fh_reunification_southern_holding = {
-	fh_reunification_southern_land = yes
-	owner ?= { fh_is_tungning_founder = yes }
-	NAND = {
-		fh_southern_passage_borneo_parcel_state = yes
-		owner ?= { fh_southern_passage_open = yes }
-	}
-	NAND = {
-		fh_reunification_philippine_land = yes
-		fh_reunification_manila_unsettled = yes
-	}
-}
-
-fh_reunification_southern_subject = {
-	is_country_alive = yes
-	overlord ?= { fh_is_tungning_founder = yes }
-	any_scope_state = { fh_reunification_southern_land = yes }
-	NAND = {
-		overlord ?= { fh_southern_passage_open = yes }
-		OR = {
-			global_var:fh_tungning_founder.var:fh_southern_passage_opening_stg ?= this
-			global_var:fh_tungning_founder.var:fh_southern_passage_opening_sel ?= this
-			global_var:fh_tungning_founder.var:fh_southern_passage_opening_blg ?= this
-		}
-	}
-	NAND = { c:PHI ?= this fh_reunification_manila_unsettled = yes }
 }
 
 fh_taiwan_status_available = {
@@ -69,26 +28,35 @@ fh_taiwan_status_available = {
 	any_scope_state = { fh_reunification_taiwan_holding = yes }
 }
 
-fh_reunification_south_question_available = {
-	fh_reunification_settlements_open = yes
-	OR = {
-		any_scope_state = { fh_reunification_southern_holding = yes }
-		any_subject_or_below = { fh_reunification_southern_subject = yes }
-	}
-}
-
 fh_reunification_capital_outside_taiwan = {
 	capital ?= { NOT = { state_region = s:STATE_FORMOSA } }
 }
 
-fh_reunification_policy_available = {
+# Wait for outstanding title disputes before a one-time transfer of territory.
+fh_nanyang_available = {
+	fh_reunification_route_open = yes
 	fh_reunification_capital_outside_taiwan = yes
-	NOT = { has_variable = fh_reunification_$POLICY$_policy }
-	fh_reunification_$POLICY$_question_available = yes
+	NOT = { has_variable = fh_nanyang_settled }
+	fh_southern_passage_open = no
+	fh_manila_unresolved = no
+	OR = {
+		any_scope_state = { fh_reunification_southern_land = yes }
+		any_subject_or_below = {
+			is_direct_subject_of = prev
+			any_scope_state = { fh_reunification_southern_land = yes }
+		}
+	}
 }
 
-fh_reunification_south_tribute_valid = {
-	fh_reunification_southern_subject = yes
-	overlord ?= { var:fh_reunification_south_policy ?= 1 }
-	NOT = { has_modifier = fh_provincial_charter_tribute }
+fh_unincorporated_overseas = {
+	is_incorporated = no
+	fh_mainland_core_state = no
+	NOT = { state_region = s:STATE_FORMOSA }
+}
+
+fh_tributary_release_candidate = {
+	fh_unincorporated_overseas = yes
+	is_capital = no
+	is_treaty_port = no
+	state_population > 0
 }

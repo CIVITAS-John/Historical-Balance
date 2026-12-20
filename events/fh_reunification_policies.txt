@@ -45,19 +45,19 @@ fh_reunification_policies.2 = {
 
 	trigger = {
 		has_variable = fh_reunification_south_audience_pending
-		fh_reunification_policy_available = { POLICY = south }
+		fh_nanyang_available = yes
 	}
 	cancellation_trigger = {
 		NAND = {
 			has_variable = fh_reunification_south_audience_pending
-			fh_reunification_policy_available = { POLICY = south }
+			fh_nanyang_available = yes
 		}
 	}
 
 	option = {
 		name = fh_reunification_choose_south_local
 		custom_tooltip = fh_reunification_choose_south_local_tt
-		hidden_effect = { fh_reunification_choose_policy = { POLICY = south CHOICE = 1 } }
+		hidden_effect = { fh_preserve_maritime_empire = yes }
 		ai_chance = {
 			base = 50
 			modifier = { trigger = { ig:ig_industrialists ?= { is_in_government = yes } } add = 50 }
@@ -67,35 +67,11 @@ fh_reunification_policies.2 = {
 	option = {
 		name = fh_reunification_choose_south_central
 		custom_tooltip = fh_reunification_choose_south_central_tt
-		hidden_effect = { fh_reunification_choose_policy = { POLICY = south CHOICE = 2 } }
+		hidden_effect = { fh_restore_tributary_system = yes }
 		ai_chance = {
 			base = 50
 			modifier = { trigger = { ig:ig_landowners ?= { is_in_government = yes } } add = 50 }
 			modifier = { trigger = { fh_reunification_ming_cabinet_led_by = { BLOC = ig_landowners } } add = 25 }
-		}
-	}
-	option = {
-		name = fh_reunification_policies.2.defer
-		default_option = yes
-		ai_chance = { base = 0 }
-		hidden_effect = { remove_variable = fh_reunification_south_audience_pending }
-	}
-}
-
-fh_reunification_policies.3 = {
-	type = country_event
-	hidden = yes
-	trigger = {
-		fh_is_tungning_founder = yes
-		exists = scope:fh_reunification_expiring_policy_region
-	}
-	immediate = {
-		scope:fh_reunification_expiring_policy_region = {
-			remove_variable = fh_reunification_local_term_running
-			every_scope_state = {
-				limit = { has_modifier = fh_reunification_south_central }
-				fh_reunification_refresh_state_policies = yes
-			}
 		}
 	}
 }

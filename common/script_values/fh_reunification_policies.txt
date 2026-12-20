@@ -1,0 +1,29 @@
+﻿fh_current_month_index = {
+	value = year
+	multiply = 12
+	add = month
+}
+
+fh_reinvestment_end_month = {
+	value = fh_current_month_index
+	add = 120
+}
+
+fh_reinvestment_months_left = {
+	value = owner.var:fh_reinvestment_end
+	subtract = fh_current_month_index
+	min = 0
+	max = 120
+}
+
+fh_reinvestment_strength = {
+	value = fh_reinvestment_months_left
+	divide = 120
+}
+
+fh_reinvestment_days_left = {
+	value = fh_reinvestment_months_left
+	multiply = 3650
+	divide = 120
+	round = yes
+}

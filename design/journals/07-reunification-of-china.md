@@ -47,15 +47,12 @@ After the capital leaves Taiwan, **The Island That Sheltered Us** opens while Tu
 - **The Second Capital:** +20% Government Administration throughput and +20% University throughput in Taiwan. Permanently costs 50 national Authority.
 - **The Free Port of Taiwan:** +25% Trade Advantage, +20% Port throughput, +20% Migration Attraction and −20% Taxation Capacity in Taiwan.
 
-The Southeast Asian policy requires a capital outside Taiwan and an eligible holding. It can be deferred until after proclamation.
+**The Future of Southeast Asia** opens once the capital leaves Taiwan, after any pending Taiwan audience. Tungning or a direct subject must hold land in Indonesia or Indochina (including the Philippines). Wait until The Southern Passage and The Future of Manila are resolved if active. The choice is final. All percentage bonuses below decline to zero over the same ten years; payments, transfers and immediate radical changes are separate.
 
-| Question | Local settlement | Central direction |
-| --- | --- | --- |
-| **The Southeast Asian policy** | The Maritime Houses back local courts and councils. Direct subjects (Sintang, Selangor, Bulungan, or a subject Philippines, for example) keep their governments and pay **half the usual tribute** where applicable. Eligible directly owned states, such as Lanfang’s West Borneo holdings, get **+10% Trade Advantage** for better trade prices and **−5% Tax Collection** while eligible. | Direct subjects keep their terms and normal tribute. For **two years** after appointing officials in directly owned states, those states get **+10% Taxation Capacity** and political movements there generate **15% more radicals**. |
+- **Preserve the Maritime Empire:** Keep direct holdings. Replace raised payments with Decrease Payments for every eligible paying direct subject. Gain +25% Trade Advantage and +25% Influence nationwide. In directly owned unincorporated states outside the mainland core and Taiwan, add 10% Radicals below Second-class Citizen and remove 10% at or above that threshold once.
+- **Restore the Tributary System:** Release populated unincorporated states outside the mainland core and Taiwan, except the capital and treaty ports. Group them by strategic region and largest local culture, with the most populous state as each tributary’s capital. Turn all direct Vassals into Tributaries. Gain +25% Construction Efficiency and +25% Taxation Capacity in the mainland core and +50% Incorporation Speed nationwide. Mainland acquisitions join at the remaining strength and duration.
 
-Holdings covered by [The Southern Passage](03-dutch-east-indies.md) or [The Future of Manila](04-philippines.md) wait for those journals to end. If none qualify, wait to offer the choice. Timed effects start when you choose the policy for holdings that already qualify, or when a later holding first comes under it. Remove effects from any holding that stops qualifying; recovery does not restart its timer. These policies do not change ownership, subject restrictions, older treaties, or the mainland checklist. In a split state, apply effects to eligible parcels or once to Tungning’s owned state containing them if individual parcels cannot be targeted.
-
-Under Southern Ming, a serving First Minister from the Estates favors appointed officials; one from the Maritime Houses favors the Southeast Asian policy’s local courts. Use the minister’s actual bloc, even if the other has since gained clout. Either policy remains available. A new ministry does not reopen a settled charter.
+Under Southern Ming the Maritime Houses favor direct rule and the Estates favor tributaries. Use the serving First Minister’s actual bloc, even if the other has since gained clout.
 
 ## Proclaim the settlement
 
@@ -73,5 +70,5 @@ See [rewards](outcome-modifiers.md#reunification). Proclamation grants no territ
 - Check visibility before reassertion, opening without a coast, monthly catch-up, pending Taiping choice, renunciation and one-time completion.
 - Check 14 and 15 regions, split ownership, charter loyalty, treaty ports and foreign land. Verify 15 direct regions win the Direct Mandate even with other charters.
 - Check both historic capitals, occupation, proclamation from Taiwan, unresolved pacts and transfers already in progress.
-- Trace Taiwan and southern holdings lost, recovered, newly eligible after proclamation, and pending another journal. Check effects apply once per eligible state or subject, end on loss, and cannot restart a timed term on recovery.
+- Trace direct holdings, paying subjects, Vassals, split states and pending journals. Check both sides of the citizenship threshold, protection of incorporated land and the remaining term on mainland reacquisition.
 - Keep the result tied to the founding country through native tag changes. Vanilla China formation and unification plays do not grant this settlement.

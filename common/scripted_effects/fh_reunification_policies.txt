@@ -2,39 +2,160 @@
 	fh_reunification_update_seat = yes
 	fh_reunification_refresh_policies = yes
 	fh_open_taiwan_status = yes
+	fh_open_nanyang = yes
+}
+
+fh_open_nanyang = {
 	if = {
 		limit = {
-			fh_reunification_policy_available = { POLICY = south }
-			OR = { is_ai = yes NOT = { has_variable = fh_reunification_south_introduced } }
-			NOT = { has_variable = fh_reunification_south_audience_pending }
-			NOT = { has_variable = fh_reunification_seat_audience_pending }
-			NOT = { has_variable = fh_reunification_taiwan_audience_pending }
+			fh_nanyang_available = yes
+			NOR = {
+				has_variable = fh_reunification_south_audience_pending
+				has_variable = fh_reunification_seat_audience_pending
+				has_variable = fh_reunification_taiwan_audience_pending
+			}
 		}
-		fh_reunification_show_policy_audience = { POLICY = south EVENT = fh_reunification_policies.2 }
+		set_variable = { name = fh_reunification_south_audience_pending days = 32 }
+		trigger_event = { id = fh_reunification_policies.2 popup = yes }
 	}
 }
 
-fh_reunification_show_policy_audience = {
-	if = {
+fh_preserve_maritime_empire = {
+	set_variable = fh_nanyang_settled
+	remove_variable = fh_reunification_south_audience_pending
+	add_modifier = { name = fh_maritime_empire years = 10 is_decaying = yes }
+	every_scope_state = {
+		limit = { fh_unincorporated_overseas = yes }
+		fh_community_radicals = { THRESHOLD = acceptance_status_4 PENALIZE = yes }
+	}
+	# Match the vanilla Decrease Payments pact, including its maintenance rule.
+	every_subject_or_below = {
 		limit = {
-			fh_reunification_policy_available = { POLICY = $POLICY$ }
-			NOT = { has_variable = fh_reunification_$POLICY$_audience_pending }
+			is_direct_subject_of = root
+			NOR = {
+				is_subject_type = subject_type_protectorate
+				is_subject_type = subject_type_personal_union
+				is_diplomatic_play_enemy_of = root
+				has_war_with = root
+			}
 		}
-		set_variable = fh_reunification_$POLICY$_introduced
-		set_variable = { name = fh_reunification_$POLICY$_audience_pending days = 32 }
-		trigger_event = { id = $EVENT$ popup = yes }
+		save_temporary_scope_as = fh_paying_subject
+		root = {
+			if = {
+				limit = { has_diplomatic_pact = { who = scope:fh_paying_subject type = raise_payments } }
+				remove_diplomatic_pact = { country = scope:fh_paying_subject type = raise_payments }
+			}
+			if = {
+				limit = {
+					any_scope_diplomatic_pact = {
+						"diplomatic_pact_other_country(root)" = scope:fh_paying_subject
+						income_transfer > 0
+					}
+					NOT = { has_diplomatic_pact = { who = scope:fh_paying_subject type = decrease_payments } }
+				}
+				create_diplomatic_pact = { country = scope:fh_paying_subject type = decrease_payments }
+			}
+		}
 	}
 }
 
-fh_reunification_choose_policy = {
+fh_restore_tributary_system = {
+	set_variable = fh_nanyang_settled
+	remove_variable = fh_reunification_south_audience_pending
+	every_subject_or_below = {
+		limit = { is_direct_subject_of = root is_subject_type = subject_type_vassal }
+		change_subject_type = subject_type_tributary
+	}
+	fh_release_tributaries = yes
+	set_variable = { name = fh_reinvestment_end value = fh_reinvestment_end_month }
+	add_modifier = { name = fh_tributary_reform years = 10 is_decaying = yes }
+	every_scope_state = {
+		limit = { fh_mainland_core_state = yes }
+		fh_refresh_mainland_reinvestment = yes
+	}
+}
+
+# Snapshot the largest local culture in each eligible state. Form one court
+# per culture and strategic region, without taking other owners' split states.
+fh_release_tributaries = {
+	save_temporary_scope_as = fh_tributary_overlord
+	every_scope_state = {
+		limit = { fh_tributary_release_candidate = yes }
+		save_temporary_scope_as = fh_tributary_state
+		ordered_scope_culture = {
+			order_by = "scope:fh_tributary_state.culture_percent_state(this)"
+			position = 0
+			check_range_bounds = no
+			scope:fh_tributary_state = {
+				set_variable = { name = fh_local_court value = prev }
+			}
+		}
+	}
+	every_scope_state = {
+		limit = { has_variable = fh_local_court }
+		# A previous court may already have taken this state.
+		if = {
+			limit = { owner = root has_variable = fh_local_court }
+			save_temporary_scope_as = fh_court_seed
+			var:fh_local_court = { save_temporary_scope_as = fh_court_culture }
+			root = {
+				ordered_scope_state = {
+					limit = {
+						region = scope:fh_court_seed.region
+						var:fh_local_court ?= scope:fh_court_culture
+					}
+					order_by = state_population
+					position = 0
+					save_temporary_scope_as = fh_court_capital
+				}
+				create_dynamic_country = {
+					origin = root
+					tier = kingdom
+					country_type = unrecognized
+					culture = scope:fh_court_culture
+					religion = scope:fh_court_culture.religion
+					capital = scope:fh_court_capital
+					color = list "rcw_breakaway_colors"
+					cede_state_trigger = {
+						owner = scope:fh_tributary_overlord
+						region = scope:fh_court_seed.region
+						var:fh_local_court ?= scope:fh_court_culture
+					}
+					on_created = {
+						every_scope_state = { remove_variable = fh_local_court }
+						scope:fh_tributary_overlord = { create_diplomatic_pact = { country = prev type = tributary } }
+					}
+				}
+			}
+		}
+	}
+	every_scope_state = {
+		limit = { has_variable = fh_local_court }
+		remove_variable = fh_local_court
+	}
+}
+
+# New acquisitions join the original ten-year term at its remaining strength.
+fh_refresh_mainland_reinvestment = {
 	if = {
 		limit = {
-			has_variable = fh_reunification_$POLICY$_audience_pending
-			fh_reunification_policy_available = { POLICY = $POLICY$ }
+			fh_mainland_core_state = yes
+			owner ?= { has_modifier = fh_tributary_reform }
+			fh_reinvestment_months_left > 0
 		}
-		remove_variable = fh_reunification_$POLICY$_audience_pending
-		set_variable = { name = fh_reunification_$POLICY$_policy value = $CHOICE$ }
-		fh_reunification_refresh_policies = yes
+		if = {
+			limit = { NOT = { has_modifier = fh_mainland_reinvestment } }
+			add_modifier = {
+				name = fh_mainland_reinvestment
+				days = fh_reinvestment_days_left
+				multiplier = fh_reinvestment_strength
+				is_decaying = yes
+			}
+		}
+	}
+	else_if = {
+		limit = { has_modifier = fh_mainland_reinvestment }
+		remove_modifier = fh_mainland_reinvestment
 	}
 }
 
@@ -46,98 +167,11 @@ fh_reunification_refresh_policies = {
 			fh_reunification_refresh_state_policies = yes
 		}
 	}
-	if = {
-		limit = { has_variable = fh_reunification_south_policy }
-		every_scope_state = {
-			limit = {
-				OR = {
-					fh_reunification_southern_land = yes
-					has_modifier = fh_reunification_south_local
-					has_modifier = fh_reunification_south_central
-				}
-			}
-			fh_reunification_refresh_state_policies = yes
-		}
-		every_subject_or_below = {
-			limit = {
-				OR = {
-					has_modifier = fh_reunification_south_tribute
-					fh_reunification_south_tribute_valid = yes
-				}
-			}
-			fh_reunification_refresh_south_tribute = yes
-		}
-	}
-}
-
-fh_reunification_refresh_south_tribute = {
-	if = {
-		limit = { fh_reunification_south_tribute_valid = yes }
-		if = {
-			limit = { NOT = { has_modifier = fh_reunification_south_tribute } }
-			add_modifier = { name = fh_reunification_south_tribute }
-		}
-	}
-	else_if = {
-		limit = { has_modifier = fh_reunification_south_tribute }
-		remove_modifier = fh_reunification_south_tribute
-	}
-}
-
-# Expiry belongs to the region, so an owner change, split or merge cannot
-# start another term. During the original term recaptured land can resume it.
-fh_reunification_start_local_term = {
-	state_region = {
-		if = {
-			limit = { NOT = { has_variable = fh_reunification_local_term_started } }
-			set_variable = fh_reunification_local_term_started
-			set_variable = { name = fh_reunification_local_term_running days = 730 }
-			save_scope_as = fh_reunification_expiring_policy_region
-			global_var:fh_tungning_founder ?= { trigger_event = { id = fh_reunification_policies.3 days = 730 } }
-		}
-	}
 }
 
 fh_reunification_refresh_state_policies = {
 	fh_apply_taiwan_status = { STATUS = 1 MODIFIER = fh_taiwan_second_capital }
 	fh_apply_taiwan_status = { STATUS = 2 MODIFIER = fh_taiwan_free_port }
-	fh_reunification_apply_state_policy = { POLICY = south HOLDING = fh_reunification_southern_holding }
-}
-
-fh_reunification_apply_state_policy = {
-	if = {
-		limit = { $HOLDING$ = yes owner ?= { var:fh_reunification_$POLICY$_policy ?= 1 } }
-		if = {
-			limit = { NOT = { has_modifier = fh_reunification_$POLICY$_local } }
-			add_modifier = { name = fh_reunification_$POLICY$_local }
-		}
-	}
-	else_if = {
-		limit = { has_modifier = fh_reunification_$POLICY$_local }
-		remove_modifier = fh_reunification_$POLICY$_local
-	}
-	if = {
-		limit = { $HOLDING$ = yes owner ?= { var:fh_reunification_$POLICY$_policy ?= 2 } }
-		fh_reunification_start_local_term = yes
-		if = {
-			limit = {
-				state_region = { has_variable = fh_reunification_local_term_running }
-				NOT = { has_modifier = fh_reunification_$POLICY$_central }
-			}
-			add_modifier = { name = fh_reunification_$POLICY$_central }
-		}
-		else_if = {
-			limit = {
-				state_region = { NOT = { has_variable = fh_reunification_local_term_running } }
-				has_modifier = fh_reunification_$POLICY$_central
-			}
-			remove_modifier = fh_reunification_$POLICY$_central
-		}
-	}
-	else_if = {
-		limit = { has_modifier = fh_reunification_$POLICY$_central }
-		remove_modifier = fh_reunification_$POLICY$_central
-	}
 }
 
 fh_open_taiwan_status = {
@@ -168,6 +202,7 @@ fh_settle_taiwan_status = {
 			add_modifier = { name = fh_taiwan_second_capital_authority }
 		}
 		fh_reunification_refresh_policies = yes
+		fh_open_nanyang = yes
 	}
 }
 

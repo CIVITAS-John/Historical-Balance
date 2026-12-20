@@ -17,19 +17,19 @@ fh_taiwan_free_port = {
 	state_tax_capacity_mult = -0.20
 }
 
-fh_reunification_south_local = {
+fh_maritime_empire = {
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds"
-	state_trade_advantage_mult = 0.10
-	state_tax_collection_mult = -0.05
+	state_trade_advantage_mult = 0.25
+	country_influence_mult = 0.25
 }
 
-fh_reunification_south_central = {
+fh_tributary_reform = {
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds"
-	state_tax_capacity_mult = 0.10
-	state_radicals_from_political_movements_mult = 0.15
+	state_incorporation_speed_mult = 0.50
 }
 
-fh_reunification_south_tribute = {
-	icon = "gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds"
-	country_overlord_income_transfer_mult = -0.50
+fh_mainland_reinvestment = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds"
+	state_construction_mult = 0.25
+	state_tax_capacity_mult = 0.25
 }
