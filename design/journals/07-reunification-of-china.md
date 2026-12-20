@@ -38,20 +38,24 @@ The Ming Estates favor charters and keeping county magistrates. The School of Pr
 
 ## Where the government sits
 
-The **Move the Capital** decision moves the government immediately to Beijing or Nanjing if Tungning owns and controls the destination and has not renounced its claims. It requires neither incorporation nor this journal. The government may stay in Taiwan. Transfers underway in older saves can still finish after proclamation.
+The **Move the Capital** decision moves the government immediately to Beijing or Nanjing if Tungning owns and controls the destination and has not renounced its claims. It requires neither incorporation nor this journal. On a successful move, apply −10% Radicals in the destination state to fully accepted citizens only, once per local culture and religion pair. The government may stay in Taiwan. Transfers underway in older saves can still finish after proclamation.
 
 ## The home and southern settlements
 
-These optional choices only appear while the capital is outside Taiwan. Deferred decisions remain available after proclamation. Choose Taiwan’s policy while Tungning holds it and the Southeast Asian policy while it has an eligible direct subject or owned holding there.
+After the capital leaves Taiwan, **The Island That Sheltered Us** opens while Tungning holds Taiwan. Choose one permanent status within 30 days. Each missed deadline adds **5% Radicals** across all Pops in Tungning’s Taiwan and reopens the question six months later if still eligible. The countdown and decision continue after proclamation.
+
+- **The Second Capital:** +20% Government Administration throughput and +20% University throughput in Taiwan. Permanently costs 50 national Authority.
+- **The Free Port of Taiwan:** +25% Trade Advantage, +20% Port throughput, +20% Migration Attraction and −20% Taxation Capacity in Taiwan.
+
+The Southeast Asian policy requires a capital outside Taiwan and an eligible holding. It can be deferred until after proclamation.
 
 | Question | Local settlement | Central direction |
 | --- | --- | --- |
-| **Taiwan’s charter** | The School of Practical Learning backs a local assembly and Siraya and settler school petitions. While eligible, Taiwan gets **+5 percentage points of Education Access** so literacy can rise over time, and **−5% Tax Collection**. Taiwan stays in Tungning and the navy keeps its bases. | Appoint officials as on the mainland. For **two years**, the Ming Estates gain **+2 approval** and political movements in Taiwan generate **15% more radicals**. Taiwan gains **10% Taxation Capacity** for that term. |
 | **The Southeast Asian policy** | The Maritime Houses back local courts and councils. Direct subjects (Sintang, Selangor, Bulungan, or a subject Philippines, for example) keep their governments and pay **half the usual tribute** where applicable. Eligible directly owned states, such as Lanfang’s West Borneo holdings, get **+10% Trade Advantage** for better trade prices and **−5% Tax Collection** while eligible. | Direct subjects keep their terms and normal tribute. For **two years** after appointing officials in directly owned states, those states get **+10% Taxation Capacity** and political movements there generate **15% more radicals**. |
 
 Holdings covered by [The Southern Passage](03-dutch-east-indies.md) or [The Future of Manila](04-philippines.md) wait for those journals to end. If none qualify, wait to offer the choice. Timed effects start when you choose the policy for holdings that already qualify, or when a later holding first comes under it. Remove effects from any holding that stops qualifying; recovery does not restart its timer. These policies do not change ownership, subject restrictions, older treaties, or the mainland checklist. In a split state, apply effects to eligible parcels or once to Tungning’s owned state containing them if individual parcels cannot be targeted.
 
-In a republic the AI is more likely to grant Taiwan an assembly. Under Southern Ming, a serving First Minister from the Estates favors appointed officials; one from the Maritime Houses favors the Southeast Asian policy’s local courts. Use the minister’s actual bloc, even if the other has since gained clout. Either policy remains available. A new ministry does not reopen a settled charter.
+Under Southern Ming, a serving First Minister from the Estates favors appointed officials; one from the Maritime Houses favors the Southeast Asian policy’s local courts. Use the minister’s actual bloc, even if the other has since gained clout. Either policy remains available. A new ministry does not reopen a settled charter.
 
 ## Proclaim the settlement
 

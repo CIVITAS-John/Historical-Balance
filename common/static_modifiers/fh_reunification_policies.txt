@@ -1,18 +1,20 @@
-﻿fh_reunification_taiwan_local = {
+﻿fh_taiwan_second_capital = {
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds"
-	state_education_access_add = 0.05
-	state_tax_collection_mult = -0.05
+	building_government_administration_throughput_add = 0.20
+	building_university_throughput_add = 0.20
 }
 
-fh_reunification_taiwan_central = {
-	icon = "gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds"
-	state_tax_capacity_mult = 0.10
-	state_radicals_from_political_movements_mult = 0.15
+fh_taiwan_second_capital_authority = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds"
+	country_authority_add = -50
 }
 
-fh_reunification_taiwan_examiners = {
-	icon = "gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds"
-	interest_group_approval_add = 2
+fh_taiwan_free_port = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds"
+	state_trade_advantage_mult = 0.25
+	building_port_throughput_add = 0.20
+	state_migration_pull_mult = 0.20
+	state_tax_capacity_mult = -0.20
 }
 
 fh_reunification_south_local = {

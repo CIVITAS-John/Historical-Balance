@@ -72,6 +72,7 @@ fh_reunification_finish_transfer = {
 				fh_reunification_current_seat_valid = yes
 			}
 			fh_reunification_record_current_seat = yes
+			fh_new_capital_reaction = yes
 			if = {
 				limit = { NOT = { has_variable = fh_reunification_seat_rewarded } }
 				set_variable = fh_reunification_seat_rewarded

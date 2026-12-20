@@ -1,6 +1,6 @@
 ﻿fh_reunification_taiwan_policy_decision = {
 	is_shown = {
-		fh_reunification_policy_available = { POLICY = taiwan }
+		fh_taiwan_status_available = yes
 		NOT = { has_journal_entry = fh_je_reunification_of_china }
 	}
 	possible = {
@@ -9,7 +9,7 @@
 	when_taken = {
 		custom_tooltip = fh_reunification_taiwan_open_policy_tt
 		hidden_effect = {
-			fh_reunification_show_policy_audience = { POLICY = taiwan EVENT = fh_reunification_policies.1 }
+			fh_open_taiwan_status = yes
 		}
 	}
 	ai_chance = { value = 0 }

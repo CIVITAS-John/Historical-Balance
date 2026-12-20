@@ -61,11 +61,16 @@ fh_reunification_southern_subject = {
 	NAND = { c:PHI ?= this fh_reunification_manila_unsettled = yes }
 }
 
-fh_reunification_taiwan_question_available = {
+fh_taiwan_status_available = {
+	fh_reunification_capital_outside_taiwan = yes
+	NOT = { has_variable = fh_taiwan_status }
+	fh_reunification_route_open = yes
+	NOT = { has_variable = fh_taiwan_waiting }
 	any_scope_state = { fh_reunification_taiwan_holding = yes }
 }
 
 fh_reunification_south_question_available = {
+	fh_reunification_settlements_open = yes
 	OR = {
 		any_scope_state = { fh_reunification_southern_holding = yes }
 		any_subject_or_below = { fh_reunification_southern_subject = yes }
@@ -78,7 +83,6 @@ fh_reunification_capital_outside_taiwan = {
 
 fh_reunification_policy_available = {
 	fh_reunification_capital_outside_taiwan = yes
-	fh_reunification_settlements_open = yes
 	NOT = { has_variable = fh_reunification_$POLICY$_policy }
 	fh_reunification_$POLICY$_question_available = yes
 }

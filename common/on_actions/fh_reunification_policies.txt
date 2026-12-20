@@ -11,8 +11,8 @@ fh_reunification_settlements_state_changed = {
 		OR = {
 			global_var:fh_tungning_founder ?= { has_variable = fh_reunification_opened }
 			has_modifier = fh_reunification_arrival_tax
-			has_modifier = fh_reunification_taiwan_local
-			has_modifier = fh_reunification_taiwan_central
+			has_modifier = fh_taiwan_second_capital
+			has_modifier = fh_taiwan_free_port
 			has_modifier = fh_reunification_south_local
 			has_modifier = fh_reunification_south_central
 		}

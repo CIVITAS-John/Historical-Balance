@@ -3,22 +3,23 @@
 	desc = fh_reunification_taiwan_audience_desc
 	visible = {
 		fh_reunification_capital_outside_taiwan = yes
+		NOT = { has_variable = fh_taiwan_waiting }
 		NOR = {
 			has_variable = fh_mainland_claim_abandoned
-			has_variable = fh_reunification_taiwan_policy
+			has_variable = fh_taiwan_status
 		}
 	}
 	possible = {
 		custom_tooltip = {
 			text = fh_reunification_taiwan_question_available_tt
-			fh_reunification_policy_available = { POLICY = taiwan }
+			fh_taiwan_status_available = yes
 		}
 		NOT = { has_variable = fh_reunification_taiwan_audience_pending }
 	}
 	selected = { has_variable = fh_reunification_taiwan_audience_pending }
 	effect = {
 		hidden_effect = {
-			fh_reunification_show_policy_audience = { POLICY = taiwan EVENT = fh_reunification_policies.1 }
+			fh_open_taiwan_status = yes
 		}
 	}
 	ai_chance = { value = 0 }

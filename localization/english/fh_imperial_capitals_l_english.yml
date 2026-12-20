@@ -4,6 +4,7 @@
  fh_imperial_capitals.4.d: "The ministers have laid out maps of the old capitals. The couriers waiting outside need only one answer: where shall the provinces send their dispatches?"
  fh_imperial_capitals.4.beijing: "Move the capital to Beijing."
  fh_imperial_capitals.4.nanjing: "Move the capital to Nanjing."
+ fh_new_capital_reaction_tt: "New capital state: #p −10%#! Radicals among Pops with #bold Full Acceptance#! only."
  fh_capital_reduce_radicals_tt: "For each culture with at least #v 60#! average Acceptance nationwide, up to #positive_value 5%#! of its population ceases to be Radical."
  fh_imperial_capitals.1.t: "The Gates of Beijing"
  fh_imperial_capitals.1.d: "The clerk’s fingers tremble as he offers up the keys to Beijing. The heavy iron has worn two dark grooves in the yellow silk. Our officers take the keys, but the clerk stays where he is, stamping his feet against the cold.\n\nHe wants a receipt. He has been answerable for these gates for twenty-three years, and he means to have it down in red ink who is answerable for them now."

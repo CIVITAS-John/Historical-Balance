@@ -64,3 +64,50 @@ fh_capital_endorsement = {
 		fh_constitution_review = yes
 	}
 }
+
+# State radicals can be filtered by culture and religion, not by acceptance.
+# Take one representative per local community so jobs never multiply the effect.
+fh_new_capital_reaction = {
+	capital = {
+		every_scope_pop = {
+			limit = { pop_acceptance >= acceptance_status_5 }
+			save_temporary_scope_as = fh_capital_resident
+			if = {
+				limit = {
+					NOT = {
+						any_in_list = {
+							list = fh_capital_communities
+							culture = scope:fh_capital_resident.culture
+							religion = scope:fh_capital_resident.religion
+						}
+					}
+				}
+				add_to_temporary_list = fh_capital_communities
+			}
+		}
+		every_in_list = {
+			list = fh_capital_communities
+			save_temporary_scope_as = fh_capital_community
+			prev = {
+				# Never include a lower-acceptance Pop if a community is mixed.
+				if = {
+					limit = {
+						NOT = {
+							any_scope_pop = {
+								culture = scope:fh_capital_community.culture
+								religion = scope:fh_capital_community.religion
+								pop_acceptance < acceptance_status_5
+							}
+						}
+					}
+					add_radicals_in_state = {
+						culture = scope:fh_capital_community.culture
+						religion = scope:fh_capital_community.religion
+						value = -0.10
+					}
+				}
+			}
+		}
+	}
+	fh_open_taiwan_status = yes
+}

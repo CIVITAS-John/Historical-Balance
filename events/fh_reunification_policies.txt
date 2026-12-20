@@ -7,44 +7,30 @@ fh_reunification_policies.1 = {
 	event_image = { texture = "gfx/event_pictures/fictional_history/constitutional_charter.dds" }
 	desc = fh_reunification_policies.1.d
 	icon = "gfx/interface/icons/event_icons/event_scales.dds"
-	duration = 1
-
+	# The deadline cancels this event before native expiry can pick a policy.
+	duration = 3
 	trigger = {
 		has_variable = fh_reunification_taiwan_audience_pending
-		fh_reunification_policy_available = { POLICY = taiwan }
+		fh_taiwan_status_available = yes
 	}
 	cancellation_trigger = {
 		NAND = {
 			has_variable = fh_reunification_taiwan_audience_pending
-			fh_reunification_policy_available = { POLICY = taiwan }
+			fh_taiwan_status_available = yes
 		}
 	}
 
 	option = {
-		name = fh_reunification_choose_taiwan_local
-		custom_tooltip = fh_reunification_choose_taiwan_local_tt
-		hidden_effect = { fh_reunification_choose_policy = { POLICY = taiwan CHOICE = 1 } }
-		ai_chance = {
-			base = 50
-			modifier = { trigger = { ig:ig_intelligentsia ?= { is_in_government = yes } } add = 50 }
-			modifier = { trigger = { fh_constitution_republic_government = yes } add = 25 }
-		}
+		name = fh_taiwan_second_capital
+		custom_tooltip = fh_taiwan_second_capital_tt
+		hidden_effect = { fh_settle_taiwan_status = { STATUS = 1 } }
+		ai_chance = { base = 50 }
 	}
 	option = {
-		name = fh_reunification_choose_taiwan_central
-		custom_tooltip = fh_reunification_choose_taiwan_central_tt
-		hidden_effect = { fh_reunification_choose_policy = { POLICY = taiwan CHOICE = 2 } }
-		ai_chance = {
-			base = 50
-			modifier = { trigger = { ig:ig_landowners ?= { is_in_government = yes } } add = 50 }
-			modifier = { trigger = { fh_reunification_ming_cabinet_led_by = { BLOC = ig_landowners } } add = 25 }
-		}
-	}
-	option = {
-		name = fh_reunification_defer_policy
-		default_option = yes
-		ai_chance = { base = 0 }
-		hidden_effect = { remove_variable = fh_reunification_taiwan_audience_pending }
+		name = fh_taiwan_free_port
+		custom_tooltip = fh_taiwan_free_port_tt
+		hidden_effect = { fh_settle_taiwan_status = { STATUS = 2 } }
+		ai_chance = { base = 50 }
 	}
 }
 
@@ -107,14 +93,37 @@ fh_reunification_policies.3 = {
 		scope:fh_reunification_expiring_policy_region = {
 			remove_variable = fh_reunification_local_term_running
 			every_scope_state = {
-				limit = {
-					OR = {
-						has_modifier = fh_reunification_taiwan_central
-						has_modifier = fh_reunification_south_central
-					}
-				}
+				limit = { has_modifier = fh_reunification_south_central }
 				fh_reunification_refresh_state_policies = yes
 			}
 		}
+	}
+}
+
+fh_reunification_policies.4 = {
+	type = country_event
+	hidden = yes
+	trigger = { has_variable = fh_reunification_taiwan_audience_pending }
+	immediate = {
+		remove_variable = fh_reunification_taiwan_audience_pending
+		if = {
+			limit = { fh_taiwan_status_available = yes }
+			every_scope_state = {
+				limit = { fh_reunification_taiwan_holding = yes }
+				add_radicals_in_state = { value = 0.05 }
+			}
+			set_variable = fh_taiwan_waiting
+			trigger_event = { id = fh_reunification_policies.5 months = 6 }
+		}
+	}
+}
+
+fh_reunification_policies.5 = {
+	type = country_event
+	hidden = yes
+	trigger = { has_variable = fh_taiwan_waiting }
+	immediate = {
+		remove_variable = fh_taiwan_waiting
+		fh_open_taiwan_status = yes
 	}
 }
