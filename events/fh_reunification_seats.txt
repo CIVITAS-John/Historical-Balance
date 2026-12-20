@@ -6,6 +6,7 @@ fh_reunification_seats.1 = {
 	title = fh_reunification_seats.1.t
 	event_image = { texture = "gfx/event_pictures/fictional_history/tungning_audience.dds" }
 	desc = fh_reunification_seats.1.d
+	flavor = fh_reunification_seats.1.f
 	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 	duration = 1
 
@@ -114,6 +115,7 @@ fh_reunification_seats.2 = {
 	title = fh_reunification_seats.2.t
 	event_image = { texture = "gfx/event_pictures/fictional_history/reunification.dds" }
 	desc = fh_reunification_seats.2.d
+	flavor = fh_reunification_seats.2.f
 	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 	duration = 1
 
@@ -214,6 +216,7 @@ fh_reunification_seats.4 = {
 	title = fh_reunification_seats.4.t
 	event_image = { texture = "gfx/event_pictures/fictional_history/reunification.dds" }
 	desc = fh_reunification_seats.4.d
+	flavor = fh_reunification_seats.4.f
 	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 	option = {
 		name = fh_reunification_seat_arrived
@@ -231,6 +234,7 @@ fh_reunification_seats.5 = {
 	title = fh_reunification_seats.5.t
 	event_image = { texture = "gfx/event_pictures/fictional_history/court_petitions.dds" }
 	desc = fh_reunification_seats.5.d
+	flavor = fh_reunification_seats.5.f
 	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 	option = { name = fh_reunification_seat_cancelled default_option = yes }
 }

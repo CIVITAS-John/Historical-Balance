@@ -23,6 +23,34 @@
 	text = { localization_key = fh_reunification_seat_ministries }
 }
 
+fh_reunification_proclamation_terms = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { fh_reunification_can_proclaim = no }
+		localization_key = fh_proclamation_unavailable
+	}
+	text = {
+		trigger = { fh_reunification_uses_charters = yes }
+		localization_key = fh_proclamation_chartered
+	}
+	text = { localization_key = fh_proclamation_direct }
+}
+
+fh_provincial_accept_terms = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { var:fh_provincial_offer ?= 1 }
+		localization_key = fh_accept_association
+	}
+	text = {
+		trigger = { var:fh_provincial_offer ?= 2 }
+		localization_key = fh_accept_charter
+	}
+	text = { localization_key = fh_accept_integration }
+}
+
 fh_reunification_policy_authority = {
 	type = country
 	random_valid = no

@@ -44,6 +44,19 @@ fh_reunification_events.2 = {
 			desc = fh_reunification_events.2.integration
 		}
 	}
+	flavor = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { var:fh_provincial_offer ?= 1 }
+				desc = fh_reunification_events.2.association.f
+			}
+			triggered_desc = {
+				trigger = { var:fh_provincial_offer ?= 2 }
+				desc = fh_reunification_events.2.charter.f
+			}
+			desc = fh_reunification_events.2.integration.f
+		}
+	}
 	placement = root
 	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 	duration = 3
@@ -118,6 +131,7 @@ fh_reunification_events.3 = {
 	title = fh_reunification_events.3.t
 	event_image = { texture = "gfx/event_pictures/fictional_history/court_petitions.dds" }
 	desc = fh_reunification_events.3.d
+	flavor = fh_reunification_events.3.f
 	placement = root
 	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 	option = { name = fh_reunification_events.3.a }
@@ -129,25 +143,26 @@ fh_reunification_events.4 = {
 	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 	title = fh_reunification_events.4.t
 	event_image = { texture = "gfx/event_pictures/fictional_history/reunification.dds" }
-	desc = {
+	desc = fh_reunification_events.4.d
+	flavor = {
 		first_valid = {
 			triggered_desc = {
 				trigger = { fh_constitution_ming_charter_active = yes fh_constitution_ming_minister_serving = yes }
-				desc = fh_reunification_events.4.ming_cabinet
+				desc = fh_reunification_events.4.ming_cabinet.f
 			}
 			triggered_desc = {
 				trigger = { fh_constitution_ming_charter_active = yes }
-				desc = fh_reunification_events.4.ming_vacancy
+				desc = fh_reunification_events.4.ming_vacancy.f
 			}
 			triggered_desc = {
 				trigger = { fh_constitution_republic_government = yes }
-				desc = fh_reunification_events.4.republic
+				desc = fh_reunification_events.4.republic.f
 			}
 			triggered_desc = {
 				trigger = { fh_constitution_zheng_government = yes }
-				desc = fh_reunification_events.4.zheng
+				desc = fh_reunification_events.4.zheng.f
 			}
-			desc = fh_reunification_events.4.d
+			desc = fh_reunification_events.4.f
 		}
 	}
 	duration = 3
@@ -173,6 +188,7 @@ fh_reunification_events.5 = {
 	placement = root
 	title = fh_reunification_events.5.t
 	desc = fh_reunification_events.5.d
+	flavor = fh_reunification_events.5.f
 	event_image = { texture = "gfx/event_pictures/fictional_history/reunification.dds" }
 	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 	duration = 3

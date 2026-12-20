@@ -5,6 +5,7 @@ fh_imperial_capitals.4 = {
 	placement = root
 	title = fh_move_imperial_capital
 	desc = fh_imperial_capitals.4.d
+	flavor = fh_imperial_capitals.4.f
 	event_image = { texture = "gfx/event_pictures/fictional_history/reunification.dds" }
 	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 	duration = 1
@@ -38,13 +39,14 @@ fh_imperial_capitals.1 = {
 	type = country_event
 	placement = root
 	title = fh_imperial_capitals.1.t
-	desc = {
+	desc = fh_imperial_capitals.1.d
+	flavor = {
 		first_valid = {
 			triggered_desc = {
 				trigger = { has_variable = fh_taiping_pact_ratified }
-				desc = fh_imperial_capitals.1.pact
+				desc = fh_imperial_capitals.1.pact.f
 			}
-			desc = fh_imperial_capitals.1.d
+			desc = fh_imperial_capitals.1.f
 		}
 	}
 	event_image = { texture = "gfx/event_pictures/fictional_history/beijing_keys.dds" }
@@ -74,6 +76,7 @@ fh_imperial_capitals.2 = {
 	placement = root
 	title = fh_imperial_capitals.2.t
 	desc = fh_imperial_capitals.2.d
+	flavor = fh_imperial_capitals.2.f
 	event_image = { texture = "gfx/event_pictures/fictional_history/nanjing_xiaoling.dds" }
 	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 	duration = 1
@@ -101,6 +104,7 @@ fh_imperial_capitals.3 = {
 	placement = root
 	title = fh_imperial_capitals.3.t
 	desc = fh_imperial_capitals.3.d
+	flavor = fh_imperial_capitals.3.f
 	event_image = { texture = "gfx/event_pictures/fictional_history/two_capitals.dds" }
 	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 	duration = 1

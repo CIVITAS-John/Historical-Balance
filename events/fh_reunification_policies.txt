@@ -6,6 +6,7 @@ fh_reunification_policies.1 = {
 	title = fh_reunification_policies.1.t
 	event_image = { texture = "gfx/event_pictures/fictional_history/constitutional_charter.dds" }
 	desc = fh_reunification_policies.1.d
+	flavor = fh_reunification_policies.1.f
 	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 	# The deadline cancels this event before native expiry can pick a policy.
 	duration = 3
@@ -38,6 +39,7 @@ fh_reunification_policies.2 = {
 	title = fh_reunification_policies.2.t
 	event_image = { texture = "gfx/event_pictures/fictional_history/mainland_registers.dds" }
 	desc = fh_reunification_policies.2.d
+	flavor = fh_reunification_policies.2.f
 	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 	duration = 1
 
