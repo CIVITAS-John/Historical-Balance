@@ -173,7 +173,7 @@ fh_constitution_confirm = {
 			}
 			else_if = {
 				limit = { $ROUTE$ = 2 }
-				fh_constitution_restore_ming = yes
+				fh_constitution_restore_ming = { TONE = $TONE$ }
 			}
 			if = {
 				limit = { $TONE$ = 2 }
@@ -261,7 +261,7 @@ fh_constitution_check_followup = {
 				NOT = { has_variable = fh_southern_ming_restored }
 				fh_constitution_ming_eligible = yes
 			}
-			fh_constitution_restore_ming = yes
+			fh_constitution_restore_ming = { TONE = var:fh_constitution_tone }
 		}
 		if = {
 			limit = { fh_constitution_followup_conditions = yes }

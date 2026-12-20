@@ -1,6 +1,36 @@
 ﻿# Ratification settles the succession. Cabinet confidence is a separate test.
 fh_constitution_restore_ming = {
 	hidden_effect = { set_variable = fh_constitution_founding_in_progress }
+	# Law changes can replace the incumbent or disinherit the Zheng heir.
+	if = {
+		limit = { NOT = { has_variable = fh_constitution_zhu_crowned } }
+		if = {
+			limit = { ruler ?= { fh_constitution_zheng_character = yes } }
+			if = {
+				limit = { $TONE$ = 1 }
+				ruler = { save_temporary_scope_as = fh_constitution_nominator }
+			}
+			ruler = {
+				# Keep an active office through the handover, before the cabinet vote.
+				if = {
+					limit = { exists = interest_group NOT = { interest_group.leader ?= this } }
+					set_as_interest_group_leader = yes
+				}
+			}
+		}
+		if = {
+			limit = { exists = ruler NOT = { has_variable = fh_constitution_outgoing_ruler } }
+			set_variable = { name = fh_constitution_outgoing_ruler value = ruler }
+		}
+		if = {
+			limit = { exists = heir NOT = { has_variable = fh_constitution_outgoing_heir } }
+			set_variable = { name = fh_constitution_outgoing_heir value = heir }
+		}
+	}
+	if = {
+		limit = { NOT = { c:MIG ?= { is_country_alive = yes } } }
+		change_tag = MIG
+	}
 	if = {
 		limit = { NOT = { has_law_or_variant = law_type:law_monarchy } }
 		activate_law = law_type:law_monarchy
@@ -38,14 +68,6 @@ fh_constitution_crown_zhu = {
 	}
 	if = {
 		limit = { NOT = { has_variable = fh_constitution_zhu_crowned } }
-		if = {
-			limit = { exists = ruler NOT = { has_variable = fh_constitution_outgoing_ruler } }
-			set_variable = { name = fh_constitution_outgoing_ruler value = ruler }
-		}
-		if = {
-			limit = { exists = heir NOT = { has_variable = fh_constitution_outgoing_heir } }
-			set_variable = { name = fh_constitution_outgoing_heir value = heir }
-		}
 		fh_constitution_prepare_zhu_crown = yes
 		fh_constitution_prepare_zhu_heir = yes
 	}
@@ -54,6 +76,24 @@ fh_constitution_crown_zhu = {
 			NOT = { has_variable = fh_constitution_zhu_crowned }
 			exists = scope:fh_constitution_zhu_monarch
 			exists = scope:fh_constitution_zhu_successor
+		}
+		# Only the first sovereign chosen under the compact takes the Zheng position.
+		if = {
+			limit = { exists = scope:fh_constitution_nominator }
+			scope:fh_constitution_zhu_monarch = {
+				if = {
+					limit = { NOT = { interest_group ?= scope:fh_constitution_nominator.interest_group } }
+					set_interest_group = scope:fh_constitution_nominator.interest_group
+				}
+				if = {
+					limit = { NOT = { has_ideology = scope:fh_constitution_nominator.ideology } }
+					set_ideology = scope:fh_constitution_nominator.ideology
+				}
+				if = {
+					limit = { NOT = { religion = scope:fh_constitution_nominator.religion } }
+					change_character_religion = scope:fh_constitution_nominator.religion
+				}
+			}
 		}
 		set_variable = { name = fh_constitution_prepared_zhu_heir value = scope:fh_constitution_zhu_successor }
 		if = {

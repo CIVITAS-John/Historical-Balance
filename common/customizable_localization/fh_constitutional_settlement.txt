@@ -7,6 +7,10 @@
 		localization_key = fh_constitution_ming_permanent_lock
 	}
 	text = {
+		trigger = { fh_constitution_rival_ming = yes }
+		localization_key = fh_constitution_ming_already_exists
+	}
+	text = {
 		trigger = { fh_constitution_ming_eligible = no }
 		localization_key = fh_constitution_ming_requirements
 	}

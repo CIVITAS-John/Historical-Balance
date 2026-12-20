@@ -3,7 +3,13 @@
 	NOT = { has_variable = fh_mainland_claim_renounced }
 }
 
+fh_constitution_rival_ming = {
+	c:MIG ?= { is_country_alive = yes }
+	NOT = { c:MIG ?= this }
+}
+
 fh_constitution_ming_eligible = {
+	fh_constitution_rival_ming = no
 	custom_tooltip = {
 		text = fh_constitution_ming_unlocked_tt
 		fh_constitution_ming_unlocked = yes

@@ -46,14 +46,42 @@ fh_constitution_ming_drift = {
 			}
 			add = { value = 1 desc = fh_support_academies }
 		}
+		# Credit one governing leader, preferring the estates when several qualify.
 		if = {
+			limit = {
+				ig:ig_landowners ?= {
+					is_in_government = yes
+					leader ?= { has_ideology = ideology:ideology_royalist }
+				}
+			}
+			add = { value = 1 desc = fh_support_estates_royalist }
+		}
+		else_if = {
+			limit = {
+				ig:ig_landowners ?= {
+					is_in_government = yes
+					leader ?= { has_ideology = ideology:ideology_traditionalist }
+				}
+			}
+			add = { value = 1 desc = fh_support_estates_traditionalist }
+		}
+		else_if = {
 			limit = {
 				any_interest_group = {
 					is_in_government = yes
-					leader ?= { fh_constitution_dynastic_leader = yes }
+					leader ?= { has_ideology = ideology:ideology_royalist }
 				}
 			}
-			add = { value = 1 desc = fh_support_loyalist }
+			add = { value = 1 desc = fh_support_royalist }
+		}
+		else_if = {
+			limit = {
+				any_interest_group = {
+					is_in_government = yes
+					leader ?= { has_ideology = ideology:ideology_traditionalist }
+				}
+			}
+			add = { value = 1 desc = fh_support_traditionalist }
 		}
 		if = {
 			limit = { is_subject = yes }

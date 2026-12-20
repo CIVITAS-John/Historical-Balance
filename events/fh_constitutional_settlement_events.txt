@@ -54,7 +54,15 @@ fh_constitution.2 = {
 	placement = root
 	title = fh_constitution.2.t
 	event_image = { texture = "gfx/event_pictures/fictional_history/constitutional_charter.dds" }
-	desc = fh_constitution.2.d
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { ruler ?= { fh_constitution_zheng_character = yes } }
+				desc = fh_constitution.2.zheng
+			}
+			desc = fh_constitution.2.d
+		}
+	}
 	flavor = fh_constitution.2.f
 	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 	duration = 30
