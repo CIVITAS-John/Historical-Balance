@@ -49,32 +49,47 @@ fh_constitution.1 = {
 	}
 }
 
+# Older saves can already have this audience open without any character scopes.
+# A fresh event runs immediate even when the original window came from a save.
 fh_constitution.2 = {
 	type = country_event
 	placement = root
 	title = fh_constitution.2.t
 	event_image = { texture = "gfx/event_pictures/fictional_history/constitutional_charter.dds" }
 	desc = fh_constitution.2.d
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	duration = 30
+	trigger = { fh_constitution_choose_tone = { ROUTE = 2 READY = fh_constitution_ming_ready } }
+	cancellation_trigger = { NOT = { fh_constitution_choose_tone = { ROUTE = 2 READY = fh_constitution_ming_ready } } }
+	option = {
+		name = fh_constitution.2.summon
+		default_option = yes
+		trigger_event = { id = fh_constitution.9 popup = yes }
+	}
+}
+
+fh_constitution.9 = {
+	type = country_event
+	placement = root
+	title = fh_constitution.2.t
+	event_image = { texture = "gfx/event_pictures/fictional_history/constitutional_charter.dds" }
+	desc = fh_constitution.9.d
 	flavor = fh_constitution.2.f
 	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 	duration = 30
 
-	trigger = {
-		fh_constitution_choose_tone = { ROUTE = 2 READY = fh_constitution_ming_ready }
-		has_variable = fh_constitution_patron
-		fh_constitution_has_young_prince = yes
-		has_variable = fh_constitution_reserved_zhu_crown
-	}
+	trigger = { fh_constitution_choose_tone = { ROUTE = 2 READY = fh_constitution_ming_ready } }
 	immediate = {
-		# Vanilla add_regency_modifier reads monarch_scope in both preview and execution.
-		var:fh_constitution_young_prince = { save_scope_as = monarch_scope }
+		fh_constitution_prepare_patron = yes
+		fh_constitution_prepare_young_prince = yes
+		fh_constitution_prepare_zhu_crown = yes
 	}
 	cancellation_trigger = {
 		NOT = {
 			fh_constitution_choose_tone = { ROUTE = 2 READY = fh_constitution_ming_ready }
-			var:fh_constitution_patron ?= { owner = root fh_constitution_zheng_character = yes is_adult = yes }
-			var:fh_constitution_young_prince ?= { owner = root fh_constitution_zhu_character = yes is_adult = no }
-			var:fh_constitution_reserved_zhu_crown ?= { owner = root is_character_alive = yes }
+			scope:zheng_patron ?= { owner = root fh_constitution_zheng_character = yes is_adult = yes }
+			scope:monarch_scope ?= { owner = root fh_constitution_zhu_character = yes is_adult = no }
+			scope:zhu_claimant ?= { owner = root is_character_alive = yes }
 		}
 	}
 
@@ -270,9 +285,20 @@ fh_constitution.8 = {
 				var:fh_constitution_route ?= 2
 				fh_constitution_ming_crown = yes
 				has_variable = fh_constitution_zheng_group
-				var:fh_constitution_zheng_group ?= { owner = root is_in_government = no }
+				var:fh_constitution_zheng_group ?= { owner = root }
 			}
-			fh_constitution_seat_zheng_group = yes
+			# Resolve membership after the change of franchise (after_revolution_technical.1).
+			update_party_support = yes
+			var:fh_constitution_zheng_group = {
+				if = {
+					limit = { is_in_government = no }
+					if = {
+						limit = { has_party = yes }
+						party ?= { set_ruling_party = yes }
+					}
+					else = { add_ruling_interest_group = yes }
+				}
+			}
 		}
 		remove_variable = fh_constitution_zheng_group
 	}
