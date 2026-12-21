@@ -15,7 +15,18 @@ on_new_interest_group_leader = {
 }
 
 on_character_death = {
-	on_actions = { fh_constitution_minister_left_play }
+	on_actions = { fh_constitution_minister_left_play fh_constitution_zheng_magnate_succession }
+}
+
+fh_constitution_zheng_magnate_succession = {
+	trigger = {
+		has_variable = fh_constitution_zheng_magnate
+		owner ?= { fh_is_tungning_founder = yes var:fh_constitution_route ?= 2 }
+	}
+	effect = {
+		save_scope_as = fh_late_zheng_magnate
+		owner = { fh_constitution_succeed_zheng_magnate = yes }
+	}
 }
 
 on_character_spawned_in_pool = {

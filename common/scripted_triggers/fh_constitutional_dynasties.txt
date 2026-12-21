@@ -46,6 +46,17 @@ fh_constitution_zhu_character = {
 	}
 }
 
+fh_constitution_has_young_prince = {
+	has_variable = fh_constitution_young_prince
+	var:fh_constitution_young_prince ?= {
+		owner = prev
+		fh_constitution_zhu_character = yes
+		is_ruler_of_own_country = no
+		is_adult = no
+		age < 15
+	}
+}
+
 fh_constitution_zhu_crown_candidate = {
 	NOT = { has_variable = fh_constitution_zheng_pick }
 	fh_constitution_zhu_character = yes
@@ -66,6 +77,13 @@ fh_constitution_zheng_character = {
 		var:dynasty_var ?= flag:fh_house_zheng
 		has_template = fh_zheng_wenhai_ruler
 	}
+}
+
+fh_constitution_zheng_magnate_candidate = {
+	owner = prev
+	fh_constitution_zheng_character = yes
+	is_adult = yes
+	NOT = { has_variable = fh_constitution_zheng_magnate }
 }
 
 fh_constitution_minister_candidate = {

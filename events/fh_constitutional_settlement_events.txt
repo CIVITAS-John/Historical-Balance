@@ -62,14 +62,18 @@ fh_constitution.2 = {
 	trigger = {
 		fh_constitution_choose_tone = { ROUTE = 2 READY = fh_constitution_ming_ready }
 		exists = scope:fh_constitution_patron
-		exists = scope:fh_constitution_zheng_nominee
+		fh_constitution_has_young_prince = yes
 		exists = scope:fh_constitution_ming_nominee
+	}
+	immediate = {
+		# Vanilla add_regency_modifier reads monarch_scope in both preview and execution.
+		var:fh_constitution_young_prince = { save_scope_as = monarch_scope }
 	}
 	cancellation_trigger = {
 		NOT = {
 			fh_constitution_choose_tone = { ROUTE = 2 READY = fh_constitution_ming_ready }
 			scope:fh_constitution_patron ?= { owner = root fh_constitution_zheng_character = yes is_adult = yes }
-			scope:fh_constitution_zheng_nominee ?= { owner = root fh_constitution_zhu_character = yes is_adult = no }
+			var:fh_constitution_young_prince ?= { owner = root fh_constitution_zhu_character = yes is_adult = no }
 			scope:fh_constitution_ming_nominee ?= { owner = root is_character_alive = yes }
 		}
 	}

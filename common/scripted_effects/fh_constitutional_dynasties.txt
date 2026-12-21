@@ -1,6 +1,17 @@
 ﻿# Ratification settles the succession. Cabinet confidence is a separate test.
 fh_constitution_restore_ming = {
 	hidden_effect = { set_variable = fh_constitution_founding_in_progress }
+	scope:fh_constitution_patron = { fh_constitution_designate_zheng_magnate = yes }
+	heir ?= {
+		if = {
+			limit = { fh_constitution_zheng_character = yes NOT = { this = scope:fh_constitution_patron } }
+			set_variable = fh_constitution_former_zheng_heir
+			if = {
+				limit = { NOT = { has_role = character_role_notable } }
+				add_character_role = character_role_notable
+			}
+		}
+	}
 	# Law changes can replace the incumbent or disinherit the Zheng heir.
 	if = {
 		limit = { NOT = { has_variable = fh_constitution_zhu_crowned } }
@@ -45,22 +56,9 @@ fh_constitution_restore_ming = {
 	# The native regency stores the reigning child in the heir slot.
 	if = {
 		limit = { $TONE$ = 1 }
-		if = {
-			limit = {
-				OR = {
-					NOT = { exists = scope:fh_constitution_patron }
-					NOT = { scope:fh_constitution_zheng_nominee ?= { is_adult = no } }
-				}
-			}
-			fh_constitution_prepare_young_prince = yes
-		}
 		fh_constitution_start_zheng_regency = yes
 	}
 	else = {
-		if = {
-			limit = { NOT = { exists = scope:fh_constitution_ming_nominee } }
-			fh_constitution_prepare_zhu_crown = yes
-		}
 		scope:fh_constitution_ming_nominee = {
 			if = {
 				limit = { NOT = { religion = owner.religion } }
@@ -81,8 +79,52 @@ fh_constitution_restore_ming = {
 	hidden_effect = { remove_variable = fh_constitution_founding_in_progress }
 }
 
+# One holder at a time. The family office is independent of cabinet confidence.
+fh_constitution_designate_zheng_magnate = {
+	set_variable = fh_constitution_zheng_magnate
+	set_variable = { name = dynasty_var value = flag:fh_house_zheng }
+	if = {
+		limit = { NOT = { has_role = character_role_magnate } }
+		add_character_role = character_role_magnate
+	}
+}
+
+# Country scope, called on the holder's death like the vanilla daimyo chains.
+fh_constitution_succeed_zheng_magnate = {
+	if = {
+		limit = { any_scope_character = { fh_constitution_zheng_magnate_candidate = yes } }
+		ordered_scope_character = {
+			limit = { fh_constitution_zheng_magnate_candidate = yes }
+			order_by = {
+				value = age
+				if = {
+					limit = { has_variable = fh_constitution_former_zheng_heir }
+					add = 200
+				}
+			}
+			position = 0
+			fh_constitution_designate_zheng_magnate = yes
+		}
+	}
+	else = {
+		create_character = {
+			last_name = Zheng
+			noble = yes
+			age = 30
+			culture = cu:min
+			role = character_role_magnate
+			interest_group = ig_landowners
+			save_scope_as = fh_new_zheng_magnate
+		}
+		scope:fh_new_zheng_magnate = {
+			fh_constitution_designate_zheng_magnate = yes
+			change_character_religion = scope:fh_late_zheng_magnate.religion
+		}
+	}
+}
+
 # Resolve the regent and his ward before opening the ratification window.
-fh_constitution_prepare_young_prince = {
+fh_constitution_prepare_patron = {
 	if = {
 		limit = { ruler ?= { fh_constitution_zheng_character = yes is_adult = yes } }
 		ruler = { save_scope_as = fh_constitution_patron }
@@ -96,46 +138,38 @@ fh_constitution_prepare_young_prince = {
 		fh_constitution_select_minister_fallback = yes
 		scope:fh_constitution_minister_fallback = { save_scope_as = fh_constitution_patron }
 	}
+}
 
-	# Reuse a deferred nomination only while the same compact still fits.
+fh_constitution_prepare_young_prince = {
+	# A notable stays in play while the event is open, even without a court office.
+	# Keep the actual character on the country across the event boundary.
 	if = {
-		limit = {
-			has_variable = fh_constitution_young_prince
-			var:fh_constitution_young_prince ?= {
-				owner = prev
-				fh_constitution_zhu_character = yes
-				is_ruler_of_own_country = no
-				is_adult = no
-				age < 15
-				interest_group ?= scope:fh_constitution_patron.interest_group
-				has_ideology = scope:fh_constitution_patron.ideology
-				religion = scope:fh_constitution_patron.religion
-			}
-		}
-		var:fh_constitution_young_prince = { save_scope_as = fh_constitution_zheng_nominee }
-	}
-	else = {
+		limit = { NOT = { fh_constitution_has_young_prince = yes } }
 		create_character = {
-			first_name = fh_zhu_yunheng
-			last_name = Zhu
-			age = 10
-			female = no
-			noble = yes
-			culture = cu:min
-			interest_group = scope:fh_constitution_patron.interest_group
-			ideology = scope:fh_constitution_patron.ideology
-			save_scope_as = fh_constitution_new_prince
+			template = fh_zhu_yunheng_prince
+			save_scope_as = monarch_scope
 		}
-		scope:fh_constitution_new_prince = {
-			save_scope_as = fh_constitution_zheng_nominee
-			set_variable = { name = dynasty_var value = flag:fh_house_zhu }
-			set_variable = fh_constitution_zheng_pick
-			change_character_religion = scope:fh_constitution_patron.religion
-		}
-		set_variable = { name = fh_constitution_young_prince value = scope:fh_constitution_new_prince }
+		set_variable = { name = fh_constitution_young_prince value = scope:monarch_scope }
 	}
-	# Vanilla's add_regency_modifier reads this scope, including in the preview.
-	scope:fh_constitution_zheng_nominee = { save_scope_as = monarch_scope }
+	var:fh_constitution_young_prince = {
+		save_scope_as = monarch_scope
+		fh_constitution_align_ward = yes
+	}
+}
+
+fh_constitution_align_ward = {
+	if = {
+		limit = { NOT = { interest_group ?= scope:fh_constitution_patron.interest_group } }
+		set_interest_group = scope:fh_constitution_patron.interest_group
+	}
+	if = {
+		limit = { NOT = { has_ideology = scope:fh_constitution_patron.ideology } }
+		set_ideology = scope:fh_constitution_patron.ideology
+	}
+	if = {
+		limit = { NOT = { religion = scope:fh_constitution_patron.religion } }
+		change_character_religion = scope:fh_constitution_patron.religion
+	}
 }
 
 fh_constitution_start_zheng_regency = {
@@ -152,24 +186,18 @@ fh_constitution_start_zheng_regency = {
 		designate_character_as_regent = { YEARS = 0 }
 	}
 	heir ?= { disinherit_character = yes }
-	set_heir = scope:fh_constitution_zheng_nominee
-	# Recheck the compact after succession and the change of tag.
-	scope:fh_constitution_zheng_nominee = {
-		if = {
-			limit = { NOT = { interest_group ?= scope:fh_constitution_patron.interest_group } }
-			set_interest_group = scope:fh_constitution_patron.interest_group
-		}
-		if = {
-			limit = { NOT = { has_ideology = scope:fh_constitution_patron.ideology } }
-			set_ideology = scope:fh_constitution_patron.ideology
-		}
-		if = {
-			limit = { NOT = { religion = scope:fh_constitution_patron.religion } }
-			change_character_religion = scope:fh_constitution_patron.religion
-		}
-	}
+	set_heir = var:fh_constitution_young_prince
 	if = {
-		limit = { heir ?= scope:fh_constitution_zheng_nominee }
+		limit = { heir ?= var:fh_constitution_young_prince }
+		# Native heir inheritance copies the ruler's house. The regent is not his father.
+		heir = {
+			set_variable = { name = dynasty_var value = flag:fh_house_zhu }
+			fh_constitution_align_ward = yes
+			if = {
+				limit = { has_role = character_role_notable }
+				remove_character_role = character_role_notable
+			}
+		}
 		set_variable = fh_constitution_zhu_crowned
 		remove_variable = fh_constitution_young_prince
 	}
