@@ -61,9 +61,9 @@ fh_constitution.2 = {
 
 	trigger = {
 		fh_constitution_choose_tone = { ROUTE = 2 READY = fh_constitution_ming_ready }
-		exists = scope:fh_constitution_patron
+		has_variable = fh_constitution_patron
 		fh_constitution_has_young_prince = yes
-		exists = scope:fh_constitution_ming_nominee
+		has_variable = fh_constitution_reserved_zhu_crown
 	}
 	immediate = {
 		# Vanilla add_regency_modifier reads monarch_scope in both preview and execution.
@@ -72,9 +72,9 @@ fh_constitution.2 = {
 	cancellation_trigger = {
 		NOT = {
 			fh_constitution_choose_tone = { ROUTE = 2 READY = fh_constitution_ming_ready }
-			scope:fh_constitution_patron ?= { owner = root fh_constitution_zheng_character = yes is_adult = yes }
+			var:fh_constitution_patron ?= { owner = root fh_constitution_zheng_character = yes is_adult = yes }
 			var:fh_constitution_young_prince ?= { owner = root fh_constitution_zhu_character = yes is_adult = no }
-			scope:fh_constitution_ming_nominee ?= { owner = root is_character_alive = yes }
+			var:fh_constitution_reserved_zhu_crown ?= { owner = root is_character_alive = yes }
 		}
 	}
 
@@ -258,6 +258,23 @@ fh_constitution.7 = {
 		name = fh_constitution.7.defer
 		default_option = yes
 		hidden_effect = { fh_constitution_defer = yes }
+	}
+}
+
+fh_constitution.8 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		if = {
+			limit = {
+				var:fh_constitution_route ?= 2
+				fh_constitution_ming_crown = yes
+				has_variable = fh_constitution_zheng_group
+				var:fh_constitution_zheng_group ?= { owner = root is_in_government = no }
+			}
+			fh_constitution_seat_zheng_group = yes
+		}
+		remove_variable = fh_constitution_zheng_group
 	}
 }
 

@@ -1,10 +1,13 @@
 ﻿# Ratification settles the succession. Cabinet confidence is a separate test.
 fh_constitution_restore_ming = {
-	hidden_effect = { set_variable = fh_constitution_founding_in_progress }
-	scope:fh_constitution_patron = { fh_constitution_designate_zheng_magnate = yes }
+	hidden_effect = {
+		set_variable = fh_constitution_founding_in_progress
+		set_variable = { name = fh_constitution_zheng_group value = var:fh_constitution_patron.interest_group }
+	}
+	var:fh_constitution_patron = { fh_constitution_designate_zheng_magnate = yes }
 	heir ?= {
 		if = {
-			limit = { fh_constitution_zheng_character = yes NOT = { this = scope:fh_constitution_patron } }
+			limit = { fh_constitution_zheng_character = yes NOT = { this = owner.var:fh_constitution_patron } }
 			set_variable = fh_constitution_former_zheng_heir
 			if = {
 				limit = { NOT = { has_role = character_role_notable } }
@@ -59,18 +62,13 @@ fh_constitution_restore_ming = {
 		fh_constitution_start_zheng_regency = yes
 	}
 	else = {
-		scope:fh_constitution_ming_nominee = {
-			if = {
-				limit = { NOT = { religion = owner.religion } }
-				change_character_religion = owner.religion
-			}
-		}
-		fh_constitution_enthrone_zhu = { CANDIDATE = fh_constitution_ming_nominee }
+		fh_constitution_enthrone_zhu = yes
 		fh_constitution_ensure_zhu_heir = yes
 	}
-	if = {
-		limit = { scope:fh_constitution_patron.interest_group ?= { is_in_government = no } }
-		fh_constitution_seat_zheng_group = yes
+	# Parties can reorganize after the franchise changes, even if the IG is seated today.
+	custom_tooltip = fh_constitution_zheng_cabinet_week_tt
+	hidden_effect = {
+		trigger_event = { id = fh_constitution.8 days = 7 }
 	}
 	if = {
 		limit = { fh_constitution_ming_crown = yes }
@@ -127,16 +125,16 @@ fh_constitution_succeed_zheng_magnate = {
 fh_constitution_prepare_patron = {
 	if = {
 		limit = { ruler ?= { fh_constitution_zheng_character = yes is_adult = yes } }
-		ruler = { save_scope_as = fh_constitution_patron }
+		set_variable = { name = fh_constitution_patron value = ruler }
 	}
 	else_if = {
 		limit = { heir ?= { fh_constitution_zheng_character = yes is_adult = yes } }
-		heir = { save_scope_as = fh_constitution_patron }
+		set_variable = { name = fh_constitution_patron value = heir }
 	}
 	else = {
 		fh_constitution_select_cabinet_bloc = yes
 		fh_constitution_select_minister_fallback = yes
-		scope:fh_constitution_minister_fallback = { save_scope_as = fh_constitution_patron }
+		set_variable = { name = fh_constitution_patron value = scope:fh_constitution_minister_fallback }
 	}
 }
 
@@ -159,16 +157,20 @@ fh_constitution_prepare_young_prince = {
 
 fh_constitution_align_ward = {
 	if = {
-		limit = { NOT = { interest_group ?= scope:fh_constitution_patron.interest_group } }
-		set_interest_group = scope:fh_constitution_patron.interest_group
+		limit = { NOT = { interest_group ?= owner.var:fh_constitution_patron.interest_group } }
+		set_interest_group = owner.var:fh_constitution_patron.interest_group
 	}
 	if = {
-		limit = { NOT = { has_ideology = scope:fh_constitution_patron.ideology } }
-		set_ideology = scope:fh_constitution_patron.ideology
+		limit = { NOT = { has_ideology = owner.var:fh_constitution_patron.ideology } }
+		set_ideology = owner.var:fh_constitution_patron.ideology
 	}
+	fh_constitution_profess_state_faith = yes
+}
+
+fh_constitution_profess_state_faith = {
 	if = {
-		limit = { NOT = { religion = scope:fh_constitution_patron.religion } }
-		change_character_religion = scope:fh_constitution_patron.religion
+		limit = { NOT = { religion = owner.religion } }
+		change_character_religion = owner.religion
 	}
 }
 
@@ -178,7 +180,7 @@ fh_constitution_start_zheng_regency = {
 		remove_regency_modifier = yes
 	}
 	add_regency_modifier = yes
-	scope:fh_constitution_patron = {
+	var:fh_constitution_patron = {
 		if = {
 			limit = { is_ruler_of_own_country = no }
 			set_character_as_ruler = yes
@@ -206,35 +208,35 @@ fh_constitution_start_zheng_regency = {
 # Government formation takes an IG type, not the character's IG instance.
 fh_constitution_seat_zheng_group = {
 	if = {
-		limit = { scope:fh_constitution_patron = { is_interest_group_type = ig_landowners } }
+		limit = { var:fh_constitution_zheng_group = { is_interest_group_type = ig_landowners } }
 		try_form_government_with = { value = 0 interest_group_type = ig_landowners }
 	}
 	else_if = {
-		limit = { scope:fh_constitution_patron = { is_interest_group_type = ig_industrialists } }
+		limit = { var:fh_constitution_zheng_group = { is_interest_group_type = ig_industrialists } }
 		try_form_government_with = { value = 0 interest_group_type = ig_industrialists }
 	}
 	else_if = {
-		limit = { scope:fh_constitution_patron = { is_interest_group_type = ig_armed_forces } }
+		limit = { var:fh_constitution_zheng_group = { is_interest_group_type = ig_armed_forces } }
 		try_form_government_with = { value = 0 interest_group_type = ig_armed_forces }
 	}
 	else_if = {
-		limit = { scope:fh_constitution_patron = { is_interest_group_type = ig_devout } }
+		limit = { var:fh_constitution_zheng_group = { is_interest_group_type = ig_devout } }
 		try_form_government_with = { value = 0 interest_group_type = ig_devout }
 	}
 	else_if = {
-		limit = { scope:fh_constitution_patron = { is_interest_group_type = ig_intelligentsia } }
+		limit = { var:fh_constitution_zheng_group = { is_interest_group_type = ig_intelligentsia } }
 		try_form_government_with = { value = 0 interest_group_type = ig_intelligentsia }
 	}
 	else_if = {
-		limit = { scope:fh_constitution_patron = { is_interest_group_type = ig_petty_bourgeoisie } }
+		limit = { var:fh_constitution_zheng_group = { is_interest_group_type = ig_petty_bourgeoisie } }
 		try_form_government_with = { value = 0 interest_group_type = ig_petty_bourgeoisie }
 	}
 	else_if = {
-		limit = { scope:fh_constitution_patron = { is_interest_group_type = ig_rural_folk } }
+		limit = { var:fh_constitution_zheng_group = { is_interest_group_type = ig_rural_folk } }
 		try_form_government_with = { value = 0 interest_group_type = ig_rural_folk }
 	}
 	else_if = {
-		limit = { scope:fh_constitution_patron = { is_interest_group_type = ig_trade_unions } }
+		limit = { var:fh_constitution_zheng_group = { is_interest_group_type = ig_trade_unions } }
 		try_form_government_with = { value = 0 interest_group_type = ig_trade_unions }
 	}
 }
@@ -244,7 +246,8 @@ fh_constitution_enthrone_zhu = {
 		limit = { has_gov_regency = yes }
 		remove_regency_modifier = yes
 	}
-	scope:$CANDIDATE$ = {
+	var:fh_constitution_reserved_zhu_crown = {
+		fh_constitution_profess_state_faith = yes
 		set_variable = { name = dynasty_var value = flag:fh_house_zhu }
 		if = {
 			limit = { is_ruler_of_own_country = no }
@@ -252,7 +255,7 @@ fh_constitution_enthrone_zhu = {
 		}
 	}
 	if = {
-		limit = { ruler ?= scope:$CANDIDATE$ }
+		limit = { ruler ?= var:fh_constitution_reserved_zhu_crown }
 		set_variable = fh_constitution_zhu_crowned
 		remove_variable = fh_constitution_young_prince
 	}
@@ -296,7 +299,7 @@ fh_constitution_install_ming = {
 				NOT = { ruler ?= { fh_constitution_zhu_character = yes } }
 			}
 			fh_constitution_prepare_zhu_crown = yes
-			fh_constitution_enthrone_zhu = { CANDIDATE = fh_constitution_ming_nominee }
+			fh_constitution_enthrone_zhu = yes
 		}
 		# The young prince leaves succession to the normal birth mechanics.
 		if = {
@@ -346,12 +349,12 @@ fh_constitution_prepare_zhu_crown = {
 				fh_constitution_zhu_crown_candidate = yes
 				has_variable = fh_tungning_ming_claimant
 			}
-			save_scope_as = fh_constitution_ming_nominee
+			save_temporary_scope_as = fh_constitution_ming_nominee
 		}
 	}
 	else_if = {
 		limit = { ruler ?= { fh_constitution_zhu_character = yes is_adult = yes } }
-		ruler = { save_scope_as = fh_constitution_ming_nominee }
+		ruler = { save_temporary_scope_as = fh_constitution_ming_nominee }
 	}
 	else_if = {
 		limit = {
@@ -360,27 +363,24 @@ fh_constitution_prepare_zhu_crown = {
 				fh_constitution_zhu_crown_candidate = yes
 			}
 		}
-		var:fh_constitution_reserved_zhu_crown = { save_scope_as = fh_constitution_ming_nominee }
+		var:fh_constitution_reserved_zhu_crown = { save_temporary_scope_as = fh_constitution_ming_nominee }
 	}
 	else_if = {
 		limit = { any_scope_character = { owner = prev fh_constitution_zhu_crown_candidate = yes } }
 		random_scope_character = {
 			limit = { owner = prev fh_constitution_zhu_crown_candidate = yes }
-			save_scope_as = fh_constitution_ming_nominee
+			save_temporary_scope_as = fh_constitution_ming_nominee
 		}
 	}
 	else = {
 		# One reserve at a time. Only replace it if no living local Zhu can take the throne.
 		create_character = {
 			template = fh_zhu_chengyuan_cadet
-			save_scope_as = fh_constitution_new_zhu_monarch
-		}
-		if = {
-			limit = { exists = scope:fh_constitution_new_zhu_monarch }
-			set_variable = { name = fh_constitution_reserved_zhu_crown value = scope:fh_constitution_new_zhu_monarch }
-			scope:fh_constitution_new_zhu_monarch = { save_scope_as = fh_constitution_ming_nominee }
+			save_scope_as = fh_constitution_ming_nominee
 		}
 	}
+	set_variable = { name = fh_constitution_reserved_zhu_crown value = scope:fh_constitution_ming_nominee }
+	var:fh_constitution_reserved_zhu_crown = { fh_constitution_profess_state_faith = yes }
 }
 
 fh_constitution_prepare_zhu_heir = {
