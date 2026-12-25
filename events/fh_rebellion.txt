@@ -120,6 +120,15 @@ fh_rebellion.5 = {
 	duration = 1
 	option = {
 		name = fh_rebellion.5.a
+		c:CHI ?= {
+			show_as_tooltip = {
+				every_scope_war = {
+					limit = { diplomatic_play ?= { fh_rebellion_front = yes } }
+					add_war_war_support = { target = c:CHI value = 20 }
+				}
+				add_modifier = { name = fh_provincial_recovery months = 3 }
+			}
+		}
 		custom_tooltip = fh_provincial_recovery_tt
 	}
 }
@@ -134,6 +143,15 @@ fh_rebellion.6 = {
 	duration = 1
 	option = {
 		name = fh_rebellion.6.a
+		c:TPG ?= {
+			show_as_tooltip = {
+				every_scope_war = {
+					limit = { diplomatic_play ?= { fh_rebellion_front = yes } }
+					add_war_war_support = { target = c:TPG value = 20 }
+				}
+				add_modifier = { name = fh_provincial_recovery months = 3 }
+			}
+		}
 		custom_tooltip = fh_provincial_recovery_tt
 	}
 }

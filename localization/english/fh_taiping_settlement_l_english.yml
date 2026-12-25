@@ -1,11 +1,10 @@
 ﻿l_english:
  fh_taiping_trade_treaty_name: "The Strait Bargain"
  fh_taiping_cession_treaty_name: "The Day of Reckoning"
- fh_taiping_cession_honor_tt: "Cede only eligible, pledged ordinary land we own. Recheck borders after each state."
- fh_taiping_cession_refuse_tt: "Refusing an earned, legal transfer breaks the pact. Both courts lose 10% Influence for 3 years."
+ fh_taiping_cession_honor_tt: "Cede the promised land we still hold."
  fh_taiping_settlement.1.t: "A Map and a Promise"
  fh_taiping_settlement.1.d: "From a long case of oiled bamboo the envoy of [SCOPE.sCountry('fh_taiping_cession_recipient').GetName] draws the map to which we put our seal during the rebellion. With it come the receipts for the aid that has earned his country the promised lands.\n\nHe makes no claim upon the treaty ports, the lands of the capital or any district beyond the bounds marked on that map."
- fh_taiping_settlement.1.a: "Yield what we can lawfully cede."
+ fh_taiping_settlement.1.a: "The map will be honored."
  fh_taiping_settlement.1.b: "They may come for it themselves."
  fh_taiping_settlement.4.t: "Two Courts, One China"
  fh_taiping_settlement.4.d: "The last Qing banner has fallen. For the victory feast, the stewards have provided two chairs of identical height, one for the Heavenly Kingdom and one for $fh_tungning_name$.\n\nNeither delegation will be the first to sit."

@@ -92,7 +92,7 @@ Both actions share a six-month cooldown. The starting government can use either 
 - Apply the matching [renunciation aftermath](outcome-modifiers.md#mainland-claim) after the offer’s final status is known.
 - Unlock the constitutional debate with the Ming track permanently closed.
 - On refusal, expiry, or failure to agree, record the reason and leave existing diplomacy intact.
-- **Taiping abandonment:** Use the fork’s renunciation result without making another Qing offer. Also permanently close the scripted foothold, reunification, and Taiping-aid routes. This leaves ordinary diplomacy and war goals available.
+- **Taiping abandonment:** Use the fork’s renunciation result without making another Qing offer. Also permanently close the scripted foothold and Taiping-aid routes. Reunification closes after any final renunciation. This leaves ordinary diplomacy and war goals available.
 
 ### Terms on ratification
 

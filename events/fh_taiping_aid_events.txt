@@ -111,7 +111,13 @@ fh_taiping_aid.5 = {
 
 	option = {
 		name = fh_taiping_aid.5.agree
-		custom_tooltip = fh_taiping_shanghai_guarantees_tt
+		show_as_tooltip = {
+			add_modifier = {
+				name = fh_taiping_shanghai_offensive
+				multiplier = scope:fh_shanghai_sender.fh_taiping_shanghai_steps
+				days = 182
+			}
+		}
 		ai_chance = { base = 85 }
 		hidden_effect = {
 			scope:fh_shanghai_sender ?= {

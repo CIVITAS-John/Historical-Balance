@@ -397,7 +397,11 @@ fh_taiping_preview_region = {
 fh_taiping_preview_schedule = {
 	if = {
 		limit = { always = $EXPANDED$ }
-		custom_tooltip = fh_taiping_expanded_cost_preview
+		custom_tooltip = fh_taiping_heavy_arms_preview
+		fh_taiping_preview_arms = { TIER = 2 }
+		custom_tooltip = fh_taiping_heavy_fleet_preview
+		fh_taiping_preview_heavy_squadron = yes
+		custom_tooltip = fh_taiping_land_preview
 		fh_taiping_preview_region = { REGION = STATE_SOUTHERN_ANHUI EXPANDED = yes RECORDED = $RECORDED$ }
 		fh_taiping_preview_region = { REGION = STATE_JIANGXI EXPANDED = yes RECORDED = $RECORDED$ }
 		fh_taiping_preview_region = { REGION = STATE_HUNAN EXPANDED = yes RECORDED = $RECORDED$ }
@@ -409,18 +413,22 @@ fh_taiping_preview_schedule = {
 		if = {
 			limit = { fh_taiping_heavy_arms = yes }
 			custom_tooltip = fh_taiping_heavy_arms_preview
+			fh_taiping_preview_arms = { TIER = 2 }
 		}
 		else_if = {
 			limit = { has_variable = fh_taiping_pledge_arms }
 			custom_tooltip = fh_taiping_ordinary_arms_preview
+			fh_taiping_preview_arms = { TIER = 1 }
 		}
 		if = {
 			limit = { fh_taiping_heavy_fleet = yes }
 			custom_tooltip = fh_taiping_heavy_fleet_preview
+			fh_taiping_preview_heavy_squadron = yes
 		}
 		else_if = {
 			limit = { has_variable = fh_taiping_pledge_fleet }
 			custom_tooltip = fh_taiping_ordinary_fleet_preview
+			fh_taiping_preview_ordinary_squadron = yes
 		}
 		if = {
 			limit = { OR = { always = $RECORDED$ has_variable = fh_taiping_demand_FUJIAN } }

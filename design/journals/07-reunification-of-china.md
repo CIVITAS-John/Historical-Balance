@@ -12,9 +12,9 @@ An independent Tungning can offer provincial terms once it directly owns any one
 
 | Core district | State regions |
 | --- | --- |
-| Strait coast | Fujian, Guangdong, Zhejiang |
+| Strait coast | Fujian, Eastern Guangdong, Zhejiang |
 | Lower Yangtze and central provinces | Suzhou, Nanjing, Jiangsu, Northern Anhui, Southern Anhui, Jiangxi, Hunan, Eastern Hubei, Western Hubei |
-| Southwest | Guangxi, Shaozhou, Guizhou, Yunnan, Sichuan, Chongqing |
+| Southwest | Guangxi, Western Guangdong, Guizhou, Yunnan, Sichuan, Chongqing |
 | North China | Beijing, Zhili, Shandong, Henan, Shanxi, Xi'an, Ningxia, Gansu |
 | Manchuria | Shengjing, Southern Manchuria, Northern Manchuria |
 

@@ -22,19 +22,21 @@
 				add_modifier = { name = fh_mainland_mobilization_officer_protest years = 3 }
 			}
 		}
-		if = {
-			limit = { is_ai = yes }
-			set_strategy = fh_mainland_mobilization_strategy
-		}
-		if = {
-			limit = {
-				has_variable = fh_mainland_from_taiping
-				fh_mainland_taiping_active = yes
+		hidden_effect = {
+			if = {
+				limit = { is_ai = yes }
+				set_strategy = fh_mainland_mobilization_strategy
 			}
-			set_variable = fh_mainland_mobilization_taiping
+			if = {
+				limit = {
+					has_variable = fh_mainland_from_taiping
+					fh_mainland_taiping_active = yes
+				}
+				set_variable = fh_mainland_mobilization_taiping
+			}
+			fh_mainland_find_active_war = yes
+			trigger_event = { id = fh_mainland_mobilization.5 years = 3 }
 		}
-		fh_mainland_find_active_war = yes
-		trigger_event = { id = fh_mainland_mobilization.5 years = 3 }
 	}
 }
 

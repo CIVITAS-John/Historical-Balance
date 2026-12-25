@@ -401,17 +401,14 @@ fh_court_faith_spread_faith = {
 		limit = { owner = { country_has_state_religion = rel:$FAITH$ } }
 		add_modifier = { name = fh_court_faith_event_conversion months = 6 }
 	}
-	else = {
-		custom_tooltip = fh_court_faith_convert_$FAITH$_tt
-		hidden_effect = { convert_population = { target = rel:$FAITH$ value = 0.005 } }
-	}
+	else = { convert_population = { target = rel:$FAITH$ value = 0.005 } }
 }
 
 # Apply the reaction before conversions, once for each faith present.
 fh_court_faith_mission_school_reaction = {
+	add_radicals_in_state = { value = -0.02 religion = rel:catholic }
 	custom_tooltip = fh_court_faith_mission_school_reaction_tt
 	hidden_effect = {
-		add_radicals_in_state = { value = -0.02 religion = rel:catholic }
 		every_scope_pop = {
 			limit = { NOT = { has_pop_religion = catholic } }
 			religion = {
@@ -555,10 +552,16 @@ fh_court_faith_reward_preview = {
 	custom_tooltip = fh_court_faith_convert_court_tt
 	show_as_tooltip = {
 		var:fh_court_faith_proposed_religion = { save_temporary_scope_as = fh_court_faith_adopted_religion }
+		set_state_religion = scope:fh_court_faith_adopted_religion
 		fh_court_faith_prepare_settlement_sponsor = yes
 		fh_court_faith_settlement_rewards = yes
 		fh_court_faith_apply_faith_reward = { YEARS = $YEARS$ }
 	}
+}
+
+fh_court_faith_recognition_preview = {
+	var:fh_court_faith_proposed_religion = { save_temporary_scope_as = fh_court_faith_adopted_religion }
+	add_radicals = { value = $CHANGE$ religion = scope:fh_court_faith_adopted_religion }
 }
 
 fh_court_faith_settlement_rewards = {

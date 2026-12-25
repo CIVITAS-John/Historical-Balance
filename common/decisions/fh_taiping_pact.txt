@@ -37,7 +37,10 @@ fh_taiping_repudiate_as_recipient = {
 				}
 			}
 			add_modifier = { name = fh_taiping_promises_broken years = 3 }
-			global_var:fh_tungning_founder = { fh_taiping_repudiate = yes }
+			global_var:fh_tungning_founder = {
+				show_as_tooltip = { fh_taiping_broken_aftermath = yes }
+				hidden_effect = { fh_taiping_repudiate = yes }
+			}
 		}
 	}
 	ai_chance = { value = 0 }

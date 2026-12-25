@@ -14,6 +14,11 @@
 	selected = { has_variable = fh_taiping_pledge_arms NOT = { has_variable = fh_taiping_tier2_arms } }
 	ai_chance = { value = 0 }
 	effect = {
+		if = {
+			limit = { NAND = { has_variable = fh_taiping_pledge_arms NOT = { has_variable = fh_taiping_tier2_arms } } }
+			custom_tooltip = fh_taiping_at_signing_tt
+			fh_taiping_preview_arms = { TIER = 1 }
+		}
 		hidden_effect = {
 			fh_taiping_select_aid = { AID = arms HEAVY = no ADD = 13 DROP = 14 }
 		}
@@ -36,6 +41,11 @@ fh_taiping_upgrade_arms = {
 	selected = { has_variable = fh_taiping_pledge_arms has_variable = fh_taiping_tier2_arms }
 	ai_chance = { value = 0 }
 	effect = {
+		if = {
+			limit = { NAND = { has_variable = fh_taiping_pledge_arms has_variable = fh_taiping_tier2_arms } }
+			custom_tooltip = fh_taiping_at_signing_tt
+			fh_taiping_preview_arms = { TIER = 2 }
+		}
 		hidden_effect = {
 			fh_taiping_select_aid = { AID = arms HEAVY = yes ADD = 13 DROP = 14 }
 		}
@@ -58,6 +68,11 @@ fh_taiping_add_fleet = {
 	selected = { has_variable = fh_taiping_pledge_fleet NOT = { has_variable = fh_taiping_tier2_fleet } }
 	ai_chance = { value = 0 }
 	effect = {
+		if = {
+			limit = { NAND = { has_variable = fh_taiping_pledge_fleet NOT = { has_variable = fh_taiping_tier2_fleet } } }
+			custom_tooltip = fh_taiping_at_signing_tt
+			fh_taiping_preview_ordinary_squadron = yes
+		}
 		hidden_effect = {
 			fh_taiping_select_aid = { AID = fleet HEAVY = no ADD = 15 DROP = 16 }
 		}
@@ -80,6 +95,11 @@ fh_taiping_upgrade_fleet = {
 	selected = { has_variable = fh_taiping_pledge_fleet has_variable = fh_taiping_tier2_fleet }
 	ai_chance = { value = 0 }
 	effect = {
+		if = {
+			limit = { NAND = { has_variable = fh_taiping_pledge_fleet has_variable = fh_taiping_tier2_fleet } }
+			custom_tooltip = fh_taiping_at_signing_tt
+			fh_taiping_preview_heavy_squadron = yes
+		}
 		hidden_effect = {
 			fh_taiping_select_aid = { AID = fleet HEAVY = yes ADD = 15 DROP = 16 }
 		}

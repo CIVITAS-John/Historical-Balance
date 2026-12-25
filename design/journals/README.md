@@ -1,6 +1,6 @@
 # Tungning journal entries
 
-Design drafts for Tungning’s campaigns, set in the world described in [storyline.md](../../storyline.md). Numbers are starting balance targets.
+Reference for Tungning’s campaigns, set in the world described in [storyline.md](../../storyline.md). The scripts are authoritative; when a page and a script disagree, correct the page.
 
 The [aftermath tables](outcome-modifiers.md) hold the immediate effects and timed modifiers for every final outcome, including early closures and the three constitutional follow-ups.
 
@@ -25,7 +25,7 @@ The [aftermath tables](outcome-modifiers.md) hold the immediate effects and time
 - All four bargaining regions give Tungning a choice of Taiping deals: ordinary recognition with trade, or a heavier wartime commitment for the southern interior outside Taiping’s launch territory.
 - Inland gains and religious support can build a Ming mandate, but losing Taiwan makes it decline. Holding the southern passage or the Philippines builds the Zheng mandate. Under a Ming restoration the Zhu wear the crown and a Zheng heads the cabinet through the stronger of the landed and maritime blocs.
 - Becoming a Qing tributary does not by itself remove Tungning’s southern subjects or pause the other journals. Native subject restrictions still apply.
-- Any final renunciation permanently closes the Ming track. Only the explicit abandonment at the Taiping fork also closes the scripted mainland campaign.
+- Any final renunciation permanently closes the Ming track, reunification, Tungning’s separate civil war fronts, and the imperial capital move. The Return to the Mainland can still open on a foothold after an ordinary renunciation; abandonment at the Taiping fork closes it too.
 
 ## Interest groups
 

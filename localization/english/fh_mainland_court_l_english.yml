@@ -22,17 +22,17 @@
  fh_mainland_court.1.t: "Camphor and Old Rain"
  fh_mainland_court.1.d: "As the clerk cuts the cord about the bundle, a smell of camphor and old rain spreads through the hall. For four generations the descendants of the first exiles have read these memorials at home, in low voices, but no one present can remember hearing them read in open court.\n\nThe reader asks leave to break the first seal."
  fh_mainland_court.1.confirm: "Read every name aloud."
- fh_mainland_court.1.confirm_tt: "#P +12#! toward reassertion. Another hearing can be held in 6 months."
+ fh_mainland_court.1.confirm_tt: "#P +12#! toward reassertion"
  fh_mainland_court.1.cancel: "Tie the bundle up again."
 
  fh_mainland_court.2.t: "Rent Falls Due on the Eighth"
  fh_mainland_court.2.d: "The merchant spreads the invoices flat and sets a warehouse key on one corner. Every sheet lists goods that once crossed the strait: sugar, rattan, a hundred bolts of cloth. The space for the buyer’s seal is still blank. ‘The rent falls due on the eighth,’ he says, ‘and not one floor of the warehouse has cleared since spring.’"
  fh_mainland_court.2.confirm: "Give the merchants the floor."
- fh_mainland_court.2.confirm_tt: "#N −12#! toward renunciation. Another hearing can be held in 6 months."
+ fh_mainland_court.2.confirm_tt: "#N −12#! toward renunciation"
  fh_mainland_court.2.cancel: "Return the warehouse key."
 
- fh_mainland_petition_plus_tt: "#P +5#! toward reassertion. No petitions for 12 months."
- fh_mainland_petition_minus_tt: "#N −5#! toward renunciation. No petitions for 12 months."
+ fh_mainland_petition_plus_tt: "#P +5#! toward reassertion"
+ fh_mainland_petition_minus_tt: "#N −5#! toward renunciation"
 
  fh_mainland_court.11.t: "A Broker’s Favor"
  fh_mainland_court.11.d: "The man from Canton sets down a jar of tea, the last of a cargo which had lain sweating in the hold throughout the passage. The brokers found buyers in three days, he says, and begs the court to remember the service they have done us.\n\nAs the collector reaches for the seal a shipowner lays his hand upon the paper. ‘There are ways, sir, of repaying a merchant’s favor without troubling the court for its seal.’"

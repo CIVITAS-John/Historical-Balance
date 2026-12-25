@@ -1,6 +1,8 @@
 # Event art
 
-The 22 illustrations in `gfx/event_pictures/fictional_history/` were generated with the built-in image generation tool. The 2220 × 1200 DXT1 textures match the proportions of the standard popup at its minimum height (1120 × 606). The original 1700 × 1200 artwork sits on the left; its right edge extends behind the description and options. Use the standard event window, which still scales the background if longer text makes the popup taller.
+The 25 illustrations in `gfx/event_pictures/fictional_history/` were generated with the built-in image generation tool. The 2220 × 1200 DXT1 textures match the proportions of the standard popup at its minimum height (1120 × 606). The original 1700 × 1200 artwork sits on the left; its right edge extends behind the description and options. Use the standard event window, which still scales the background if longer text makes the popup taller.
+
+`beijing_keys.dds`, `nanjing_xiaoling.dds`, and `two_capitals.dds` illustrate the three imperial capital events in `events/fh_imperial_capitals.txt`. Their prompts were not recorded.
 
 ## Prompts
 
@@ -26,7 +28,7 @@ Each prompt used the shared direction below followed by its scene description.
 
 **`manila_waterfront.dds`** — The Future of Manila, embassy and protection offer. Historically grounded 1830s–1850s Manila, riverfront near Intramuros: two local Filipino merchants in simple period attire and a Chinese-Filipino factor talk near baskets and rice sacks while small wooden bancas and cascos lie at the Pasig landing. At right the river and soft silhouette of the stone wall and low tiled arcades. Humid tropical morning, cream limestone, muted green and ochre.
 
-**`manila_mission.dds`** — The Sisters Ask for the Old Quarantine Station. A modest 19th-century Philippine stone-and-timber quarantine house set back from Manila's harbor, with two Catholic sisters in sober habit conversing at the left entrance with a local Filipino woman holding a basket. A simple bench and shuttered shutters, river haze and natural tropical foliage to the right. Compassionate and practical, soft sun; no modern medical equipment.
+**`manila_mission.dds`** — Unused; no event references it. The Sisters Ask for the Old Quarantine Station. A modest 19th-century Philippine stone-and-timber quarantine house set back from Manila's harbor, with two Catholic sisters in sober habit conversing at the left entrance with a local Filipino woman holding a basket. A simple bench and shuttered shutters, river haze and natural tropical foliage to the right. Compassionate and practical, soft sun; no modern medical equipment.
 
 **`southern_passage.dds`** — The Southern Passage, 19th-century naval competition off western Borneo. From a quiet shoreline watch point at left, see two wooden sailing ships off a lush low river mouth, a small Fujianese junk and a three-masted European sailing frigate, with one prominent silhouette and rigging left of center. Gulf squall beginning to break, slate-blue sea and olive coast, reserved tension. No firing, explosions, readable text or modern flags.
 

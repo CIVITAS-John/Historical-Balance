@@ -28,7 +28,7 @@ fh_manila_charter.1 = {
 
 	option = {
 		name = fh_manila_charter.1.accept
-		custom_tooltip = fh_manila_charter_market_terms_tt
+		scope:fh_manila_charter_proposer ?= { fh_manila_preview_charter = yes }
 		if = {
 			limit = {
 				NOT = {
@@ -140,5 +140,11 @@ fh_manila_charter.3 = {
 		}
 	}
 	icon = "gfx/interface/icons/event_icons/event_trade.dds"
-	option = { name = fh_manila_charter.3.a }
+	option = {
+		name = fh_manila_charter.3.a
+		if = {
+			limit = { var:fh_manila_charter_result ?= 2 has_variable = fh_future_refused }
+			show_as_tooltip = { change_relations = { country = c:PHI value = -10 } }
+		}
+	}
 }

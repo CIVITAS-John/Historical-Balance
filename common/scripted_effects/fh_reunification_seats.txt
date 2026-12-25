@@ -38,6 +38,13 @@ fh_reunification_start_transfer = {
 		set_variable = { name = fh_reunification_transfer_origin value = capital }
 		set_variable = { name = fh_reunification_transfer_preparing days = 182 }
 		add_modifier = { name = fh_reunification_transfer_cost days = 182 }
+		if = {
+			limit = { NOT = { has_variable = fh_reunification_seat_rewarded } }
+			every_scope_state = {
+				limit = { state_region = s:$REGION$ is_treaty_port = no }
+				show_as_tooltip = { fh_arrival_reward = yes }
+			}
+		}
 		hidden_effect = { trigger_event = { id = fh_reunification_seats.3 days = 182 } }
 	}
 }

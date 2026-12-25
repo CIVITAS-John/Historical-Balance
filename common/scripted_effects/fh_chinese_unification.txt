@@ -50,11 +50,24 @@ fh_civil_war_open_front = {
 			limit = { $TARGET$ ?= c:CHI }
 			c:CHI = { je:je_taiping ?= { fh_taiping_suspend_vassal_service = yes } }
 		}
-		create_diplomatic_play = {
-			name = dp_fh_chinese_civil_war
-			type = dp_fh_chinese_civil_war
-			target_country = $TARGET$
-			target_state = $TARGET$.capital
-		}
+		fh_civil_war_create_play = { TARGET = $TARGET$ }
+	}
+}
+
+fh_civil_war_create_play = {
+	create_diplomatic_play = {
+		name = dp_fh_chinese_civil_war
+		type = dp_fh_chinese_civil_war
+		target_country = $TARGET$
+		target_state = $TARGET$.capital
+	}
+}
+
+# Tooltip only. The crossing costs apply when the play starts.
+fh_civil_war_preview_front = {
+	show_as_tooltip = {
+		fh_civil_war_create_play = { TARGET = $TARGET$ }
+		fh_mainland_start_mobilization = yes
+		add_modifier = { name = fh_mainland_expedition_contracts years = 1 }
 	}
 }

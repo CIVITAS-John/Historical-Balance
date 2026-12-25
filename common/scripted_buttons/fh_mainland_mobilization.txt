@@ -4,7 +4,7 @@
 	visible = { fh_civil_war_front_visible = yes }
 	possible = { fh_civil_war_can_fight = { TARGET = var:fh_mainland_qing } }
 	effect = {
-		custom_tooltip = fh_civil_war_front_tt
+		fh_civil_war_preview_front = { TARGET = var:fh_mainland_qing }
 		hidden_effect = { fh_civil_war_open_front = { TARGET = var:fh_mainland_qing } }
 	}
 	ai_chance = { value = 0 }
@@ -16,7 +16,7 @@ fh_civil_war_fight_taiping = {
 	visible = { fh_civil_war_front_visible = yes }
 	possible = { fh_civil_war_can_fight = { TARGET = var:fh_mainland_taiping } }
 	effect = {
-		custom_tooltip = fh_civil_war_front_tt
+		fh_civil_war_preview_front = { TARGET = var:fh_mainland_taiping }
 		hidden_effect = { fh_civil_war_open_front = { TARGET = var:fh_mainland_taiping } }
 	}
 	ai_chance = { value = 0 }

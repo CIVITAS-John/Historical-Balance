@@ -77,7 +77,7 @@ Show the costs before signing. Signing makes the aid actions available; it does 
 
 | Commitment | Requirement and cost | Effect |
 | --- | --- | --- |
-| **Supply the arsenals** | Send 10 or 20 Artillery weekly for 26 weeks. Prefer a Goods Transfer treaty; otherwise pay £18,200 or £36,400 upfront for direct procurement at base price. | +10% or +20% army offense. Only one shipment at a time. A direct order grants the combat benefit without creating market goods. |
+| **Supply the arsenals** | Send 10 or 20 Artillery weekly for 26 weeks. Prefer a Goods Transfer treaty; otherwise pay £18,200 or £36,400 upfront for direct procurement at base price. | +10% or +20% army offense and defense. Only one shipment at a time. A direct order grants the combat benefit without creating market goods. |
 | **Commit a squadron** | Detach 3 or 6 combat ships from port for 6 or 12 months respectively. Tier I also permits donating one eligible combat ship permanently instead. | Escorts reduce Tungning’s naval projection by 15% or 30% and Taiping’s supply consumption by 10% or 20%. Loss of the route or ships ends these effects. |
 | **Back the Heavenly Kingdom** | Pledge at launch. If the original play still accepts backers and Tungning meets its involvement rules, offer to join the initiator with the normal risks of war. | Tungning can fight on the agreed front. Fleet commitments still require a separate detachment from port or an eligible donation. Do not enter a war by script after the play closes. |
 
@@ -87,7 +87,7 @@ Tungning may send artillery and offer Shanghai support independently throughout 
 
 ## The Shanghai question
 
-Offer **The Shanghai Roads** once, regardless of prior shipments, fleet deployment, city control or other wars. Taiping can decline or guarantee the concessions for up to six months of +15% army offense (+30% with a signed Tier II naval commitment). This bonus is independent of artillery deliveries and ends when support closes.
+Offer **The Shanghai Roads** once, regardless of prior shipments, fleet deployment, city control or other wars. Taiping can decline or guarantee the concessions for up to six months of +15% army offense and defense (+30% with a signed Tier II naval commitment). This bonus is independent of artillery deliveries and ends when support closes.
 
 Even with full aid, Taiping must take the city through normal war and peace. Neither choice transfers treaty ports, compels neutrality, or opens a war against foreign powers. The fictional guarantee takes its cue from [Anson Burlingame’s 1862 dispatch on Shanghai and the treaty settlements](https://history.state.gov/historicaldocuments/frus1862/d671).
 

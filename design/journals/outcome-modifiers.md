@@ -20,7 +20,7 @@ Radical changes are one-time adjustments using the vanilla small (2%), medium (5
 
 The Ming Estates and mainland-first Army and Fleet back the claim. The Maritime Houses and southern-expedition Army and Fleet back accommodation. A neutral officer leader places the Army and Fleet in neither camp. Qing relations changes apply only while Qing exists.
 
-On either reassertion, give the Ming Estates +3 approval and the Maritime Houses −3 for the mobilization term. Give the Army and Fleet +3 under a mainland-first leader, −2 under a southern-expedition leader, or zero otherwise. On any renunciation, give the Maritime Houses +2 for three years and give the Army and Fleet −2 under a mainland-first leader, +2 under a southern-expedition leader, or zero otherwise. Read the officer stance at resolution; succession does not rewrite the effects.
+Reassertion itself changes no approval. When Tungning opens its first **Fight Qing** or **Fight Taiping** front, [mobilization](06-mainland-reconquest.md#mobilization-after-reassertion) gives the Ming Estates +3 approval and the Maritime Houses −3 for three years. It gives the Army and Fleet +3 under a mainland-first leader, −2 under a southern-expedition leader, or zero otherwise. On any renunciation, give the Maritime Houses +2 for three years and give the Army and Fleet −2 under a mainland-first leader, +2 under a southern-expedition leader, or zero otherwise. Read the officer stance when each effect starts; succession does not rewrite the effects.
 
 ## [Court faith](02-court-faith.md#settlement)
 

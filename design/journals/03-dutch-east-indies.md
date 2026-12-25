@@ -31,14 +31,14 @@ Start at **10/200**. Warn once at **50** and **125**, the first two settlement t
 
 Use nominal trade center levels. Tungning needs a trade center above level zero; a rival with no trade center in Indonesia has level zero for the comparison.
 
-The effective Dutch squadron is the force the Dutch can keep in the Indies. Use the rival’s own naval projection, plus **20%** of the Netherlands’ while the Netherlands is its direct overlord. If the Netherlands is the rival itself, use **40%** of its projection. When Tungning’s history starts, the DEI’s Koloniale Marine also receives **five frigates and five troopships** on top of vanilla’s one frigate and six troopships; troopships add no projection. At the 1836 start the squadron is 600 + 480 = **1,080** against Tungning’s **500**. That is more than 150% of Tungning’s fleet, so Tungning begins well behind. It needs **750** to stop the second fleet factor, **1,080** for parity and the Military Challenge, and **1,620** to outgun the squadron by half. The Dutch home navy grows, so parity has to be maintained. Save Tungning’s projection at opening.
+The effective Dutch squadron is the force the Dutch can keep in the Indies. Use the rival’s own naval projection, plus **10%** of the Netherlands’ while the Netherlands is its direct overlord. If the Netherlands is the rival itself, use **20%** of its projection. When Tungning’s history starts, the DEI’s Koloniale Marine also receives **five frigates and five troopships** on top of vanilla’s one frigate and six troopships; troopships add no projection. At the 1836 start the squadron is 600 + 240 = **840** against Tungning’s **500**. That is more than 150% of Tungning’s fleet, so Tungning begins well behind. It needs **560** to stop the second fleet factor, **840** for parity and the Military Challenge, and **1,260** to outgun the squadron by half. The Dutch home navy grows, so parity has to be maintained. Save Tungning’s projection at opening.
 
 From the 1836 start, over the ten-year window:
 
 | The court’s course | Net monthly drift | Pressure at the deadline | Settlement |
 | --- | --- | --- | --- |
 | Nothing changes | +3 | 200 by about month 64 | Every parcel ceded |
-| Fleet above 750, below parity | +2 | 200 by about month 95 | Every parcel ceded |
+| Fleet above 560, below parity | +2 | 200 by about month 95 | Every parcel ceded |
 | Reaches and keeps fleet parity | +1 | 130 | Cession demand |
 | Parity, Tariff Challenge every other year | +1; −60 in total | 70 | Dutch terms |
 | Parity, Tariff Challenge every year | +1; −120 in total | 10 | The Dutch drop the matter |

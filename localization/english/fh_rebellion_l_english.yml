@@ -1,7 +1,7 @@
 ﻿l_english:
  fh_provincial_recovery: "Provincial Reinforcements"
  fh_rebellion_campaign: "War Across the Provinces"
- fh_provincial_recovery_tt: "The first muster grants #positive_value +20#! War Support in each active rebellion war. Each lost region calls up the remaining conscripts and grants another #v 3 months#! of #bold Provincial Reinforcements#!: #positive_value +50%#! Training Rate and #positive_value +10%#! Army Offense and Defense. The timer renews for each additional region lost."
+ fh_provincial_recovery_tt: "Each region lost calls up the remaining conscripts and adds another #v 3 months#! of reinforcements."
  fh_rebellion.5.t: "The Xiang Army"
  fh_rebellion.5.zeng: "Zeng Guofan’s dispatch from Hunan asks for leave to recruit by district. A captain who knows the fathers of his men, he writes, will have less trouble finding the sons when the drums sound. The court has agreed to let the provincial gentry collect the money and the captains choose their men."
  fh_rebellion.5.d: "The news of defeat has reached the gentry before the official couriers. In Hunan, men who once met to mark examination papers now draw up lists of recruits. Officers are to answer for the men they bring from their own districts, and the district treasuries for their pay. The Qing court has put its seal to the arrangement."

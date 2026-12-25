@@ -33,7 +33,10 @@
 				var:fh_future_result ?= 1
 			}
 		}
-		effect = { fh_queue_journal_report = { EVENT = 31 } }
+		effect = {
+			show_as_tooltip = { add_modifier = { name = fh_future_alliance years = 10 } }
+			fh_queue_journal_report = { EVENT = 31 }
+		}
 	}
 
 	outcome = {
@@ -47,7 +50,10 @@
 				var:fh_future_result ?= 2
 			}
 		}
-		effect = { fh_queue_journal_report = { EVENT = 32 } }
+		effect = {
+			show_as_tooltip = { add_modifier = { name = fh_future_dominion years = 10 } }
+			fh_queue_journal_report = { EVENT = 32 }
+		}
 	}
 
 	outcome = {

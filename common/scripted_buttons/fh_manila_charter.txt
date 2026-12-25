@@ -11,7 +11,9 @@
 	selected = { has_variable = fh_manila_charter_pending }
 	effect = {
 		custom_tooltip = fh_manila_charter_offer_tt
-		custom_tooltip = fh_manila_charter_market_terms_tt
+		fh_manila_preview_charter = yes
+		custom_tooltip = fh_manila_charter_refusal_tt
+		show_as_tooltip = { change_relations = { country = c:PHI value = -10 } }
 		hidden_effect = { fh_manila_send_charter = yes }
 	}
 	ai_chance = {

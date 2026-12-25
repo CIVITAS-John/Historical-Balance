@@ -18,6 +18,24 @@
 	}
 }
 
+# Tooltip only. A pending offer keeps the terms it was sent with.
+fh_manila_preview_charter = {
+	show_as_tooltip = {
+		if = {
+			limit = {
+				trigger_if = {
+					limit = { has_variable = fh_manila_charter_pending }
+					var:fh_manila_charter_kind ?= 1
+				}
+				trigger_else = { fh_manila_charter_tributary_legal = yes }
+			}
+			create_diplomatic_pact = { country = c:PHI type = tributary }
+		}
+		else = { create_diplomatic_pact = { country = c:PHI type = protectorate } }
+		create_diplomatic_pact = { country = c:PHI type = grant_own_market }
+	}
+}
+
 fh_manila_clear_pending_charter = {
 	remove_variable = fh_manila_charter_pending
 	if = {

@@ -480,6 +480,30 @@ fh_taiping_offer_shanghai = {
 	}
 }
 
+# Tooltip only. The founder's scope, with the same modifiers the aid applies.
+fh_taiping_preview_arms = {
+	var:fh_mainland_taiping ?= {
+		show_as_tooltip = {
+			add_modifier = { name = fh_taiping_procurement_bonus multiplier = $TIER$ days = 182 }
+		}
+	}
+}
+
+fh_taiping_preview_squadron = {
+	show_as_tooltip = { add_modifier = { name = $COST$ days = $DAYS$ } }
+	var:fh_mainland_taiping ?= {
+		show_as_tooltip = { add_modifier = { name = $SUPPLY$ days = $DAYS$ } }
+	}
+}
+
+fh_taiping_preview_ordinary_squadron = {
+	fh_taiping_preview_squadron = { COST = fh_taiping_escort_detachment SUPPLY = fh_taiping_escort_supply DAYS = 182 }
+}
+
+fh_taiping_preview_heavy_squadron = {
+	fh_taiping_preview_squadron = { COST = fh_taiping_heavy_convoys SUPPLY = fh_taiping_heavy_supply DAYS = 365 }
+}
+
 # Recipient-side fallback when the founder's journal cannot pulse.
 fh_taiping_clear_recipient_aid = {
 	if = {

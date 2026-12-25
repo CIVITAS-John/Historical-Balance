@@ -339,7 +339,11 @@ fh_journal_action_report.31 = {
 	title = fh_journal_action_report.31.t
 	desc = fh_journal_action_report.31.d
 	event_image = { texture = "gfx/event_pictures/fictional_history/manila_waterfront.dds" }
-	option = { name = fh_journal_action_report.31.a default_option = yes }
+	option = {
+		name = fh_journal_action_report.31.a
+		default_option = yes
+		show_as_tooltip = { add_modifier = { name = fh_future_alliance years = 10 } }
+	}
 }
 
 fh_journal_action_report.32 = {
@@ -350,7 +354,11 @@ fh_journal_action_report.32 = {
 	title = fh_journal_action_report.32.t
 	desc = fh_journal_action_report.32.d
 	event_image = { texture = "gfx/event_pictures/fictional_history/manila_waterfront.dds" }
-	option = { name = fh_journal_action_report.32.a default_option = yes }
+	option = {
+		name = fh_journal_action_report.32.a
+		default_option = yes
+		show_as_tooltip = { add_modifier = { name = fh_future_dominion years = 10 } }
+	}
 }
 
 fh_journal_action_report.33 = {

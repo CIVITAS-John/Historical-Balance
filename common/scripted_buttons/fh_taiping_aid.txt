@@ -9,7 +9,20 @@
 			has_variable = fh_taiping_arms_cooldown
 		}
 	}
-	effect = { hidden_effect = { fh_taiping_send_arms = yes } }
+	effect = {
+		# Without a treaty for the full shipment, we buy the guns ourselves.
+		if = {
+			limit = {
+				NOR = {
+					AND = { fh_taiping_artillery_tier = 2 fh_taiping_heavy_arms_credible = yes }
+					AND = { fh_taiping_artillery_tier = 1 fh_taiping_arms_credible = yes }
+				}
+			}
+			show_as_tooltip = { add_treasury = { value = fh_taiping_order_cost multiply = -1 } }
+		}
+		fh_taiping_preview_arms = { TIER = prev.fh_taiping_artillery_tier }
+		hidden_effect = { fh_taiping_send_arms = yes }
+	}
 	ai_chance = { value = 0 }
 }
 
@@ -29,7 +42,14 @@ fh_taiping_commit_squadron = {
 			has_variable = fh_taiping_fleet_window
 		}
 	}
-	effect = { hidden_effect = { fh_taiping_send_squadron = yes } }
+	effect = {
+		if = {
+			limit = { fh_taiping_heavy_fleet = yes }
+			fh_taiping_preview_heavy_squadron = yes
+		}
+		else = { fh_taiping_preview_ordinary_squadron = yes }
+		hidden_effect = { fh_taiping_send_squadron = yes }
+	}
 	ai_chance = { value = 0 }
 }
 
@@ -66,7 +86,10 @@ fh_taiping_back_rebellion = {
 			fh_taiping_can_join_signed_pact = yes
 		}
 	}
-	effect = { hidden_effect = { fh_taiping_back_original_play = yes } }
+	effect = {
+		show_as_tooltip = { var:fh_mainland_taiping_play = { add_initiator_backers = { prev } } }
+		hidden_effect = { fh_taiping_back_original_play = yes }
+	}
 	ai_chance = { value = 0 }
 }
 
@@ -83,6 +106,14 @@ fh_taiping_shanghai_roads = {
 			fh_taiping_shanghai_opportunity = yes
 		}
 	}
-	effect = { hidden_effect = { fh_taiping_offer_shanghai = yes } }
+	effect = {
+		custom_tooltip = fh_taiping_shanghai_accepted_tt
+		var:fh_mainland_taiping ?= {
+			show_as_tooltip = {
+				add_modifier = { name = fh_taiping_shanghai_offensive multiplier = prev.fh_taiping_shanghai_steps days = 182 }
+			}
+		}
+		hidden_effect = { fh_taiping_offer_shanghai = yes }
+	}
 	ai_chance = { value = 0 }
 }
